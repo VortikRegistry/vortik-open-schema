@@ -1,5 +1,13 @@
 # Source review and interface history
 
+## 2026-11-29 — Hoodi schedule and contract compatibility
+
+The [network review](research/protocol-freshness-2026-11-29.md) records the December 15 Hoodi configuration and the blank EIP-7773 row. The [compatibility note](research/glamsterdam-contract-compatibility-2026-11-29.md) separates EIP-8037 state creation and gas metering from EIP-8038 repricing. The homepage, explorer and affected source notes now point to this evidence. The catalog was not reimported.
+
+## 2026-11-25 — public directory, homepage example and mobile layout
+
+The [schema directory](https://github.com/VortikRegistry/vortik-open-schema/pull/178) was aligned with the registry; the [homepage FOCIL example](https://github.com/VortikRegistry/vortik-open-schema/pull/179) made the document, assignment and network evidence visible together. The [mobile layout and Pages publication check](https://github.com/VortikRegistry/vortik-open-schema/pull/180) followed. These were interface and publication changes, not a new protocol review.
+
 ## 2026-11-19 — proposed Hoodi window and catalog refresh
 
 The [source review](research/protocol-freshness-2026-11-19.md) separates ACDE's proposed Hoodi window and conditional mainnet estimate from confirmed network schedules. It reconciles EIP-7773 and the Gloas P2P changes in [alert #176](research/protocol-watch-alert-176-review-2026-11-19.md). The catalog adds ERC-8501 and updates eight ERC lifecycle states and one description: 1,233 proposals, no removals.

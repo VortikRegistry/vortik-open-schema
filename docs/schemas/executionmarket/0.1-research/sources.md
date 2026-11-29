@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-10-30
+## Current follow-up — 2026-11-29
+
+Read the [EIP-8037/8038 compatibility cases](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md) for the limits of gas-based metering, fixed-limit factory deployment and the distinction between creating and accessing state. The [network review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) documents the new Hoodi schedule separately; neither proposal defines an execution-market object.
+
+## Previous follow-up — 2026-10-30
 
 The [October 30 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-10-30.md) supersedes earlier Hoodi scheduling notes: the [Foundation postponement](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay) removes the October 26 activation with no replacement date. Selected EIP document states and fork assignments remain unchanged. EIP-7928 now explicitly requires minimal unsigned-integer RLP encoding for integer fields; addresses remain 20-byte strings. The dated notes below remain historical.
 

@@ -37,16 +37,17 @@ test("reviewed EIP status and fork assignment retain distinct meanings", () => {
   }
 });
 
-test("reported Sepolia activation and postponed Hoodi schedule do not imply mainnet activation", () => {
+test("reported Sepolia activation and a configured Hoodi date do not imply mainnet activation", () => {
   const fork = snapshot.forks.find((entry) => entry.name === "Glamsterdam");
   assert.deepEqual(fork.activations.find((entry) => entry.network === "Sepolia"), {
     network: "Sepolia", status: "active", activation_at: "2026-10-06T13:53:36Z", epoch: 353024, slot: 11296768
   });
   assert.deepEqual(fork.activations.find((entry) => entry.network === "Hoodi"), {
-    network: "Hoodi", status: "not_scheduled", activation_at: null, epoch: null, slot: null
+    network: "Hoodi", status: "scheduled", activation_at: "2026-12-15T19:12:24Z", epoch: 143616, slot: 4595712
   });
-  assert.ok(fork.source_refs.includes("glamsterdam-hoodi-delay"));
-  assert.ok(fork.source_refs.includes("acde-249"));
+  for (const source of ["acdc-192", "hoodi-amsterdam-config", "hoodi-gloas-config"]) {
+    assert.ok(fork.source_refs.includes(source), `Missing schedule evidence: ${source}`);
+  }
   const mainnet = fork.activations.find((entry) => entry.network === "Mainnet");
   assert.equal(mainnet.status, "not_scheduled");
   assert.equal(mainnet.activation_at, null);
@@ -66,6 +67,18 @@ test("unreviewed historical fork context stays null instead of becoming not depl
   assert.equal(fee.document_status, "Final");
   assert.equal(fee.fork, null);
   assert.deepEqual(getAnchorContext(snapshot, "blockspacemarket").related_forks, []);
+});
+
+test("homepage Hoodi schedule and the explorer's fallback point to the same dated evidence", async () => {
+  const [home, explorer] = await Promise.all(["index.html", "app.html"].map(
+    path => readFile(new URL(`../docs/${path}`, import.meta.url), "utf8")
+  ));
+  const hoodi = snapshot.forks.find(f => f.name === "Glamsterdam").activations.find(a => a.network === "Hoodi");
+  const card = home.match(/<article\b[^>]*\bid="hoodi-schedule"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card?.includes(`datetime="${hoodi.activation_at}"`));
+  assert.ok(card.includes(`Hoodi is ${hoodi.status}`));
+  for (const page of [card, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
+  assert.ok(explorer.includes(`id="reviewedDate">${snapshot.reviewed_at}</strong>`));
 });
 
 test("homepage FOCIL example still reflects the cited review and empty activation table", async () => {
@@ -154,13 +167,15 @@ test("activation requires a date while unknown and unscheduled states require ex
 });
 
 test("GitHub evidence accepts only the reviewed immutable primary records", () => {
-  const source = snapshot.sources.find((item) => item.id === "acde-249");
-  assert.ok(source);
-  for (const url of [source.url.replace(/blob\/[a-f0-9]{40}/, "blob/main"),
-    source.url.replace("/ethereum/pm/", "/unrelated/pm/"), source.url + "?raw=1"]) {
-    assert.throws(() => assertProtocolContext(mutate((data) => {
-      data.sources.find((item) => item.id === source.id).url = url;
-    }), registry), /allowed HTTPS primary source/);
+  for (const source of snapshot.sources.filter(s => new URL(s.url).hostname === "github.com")) {
+    const parsed = new URL(source.url);
+    for (const url of [source.url.replace(/blob\/[a-f0-9]{40}/, "blob/main"),
+      source.url.replace(parsed.pathname.split("/").slice(0, 3).join("/") + "/", "/unrelated/repo/"),
+      source.url + "?raw=1"]) {
+      assert.throws(() => assertProtocolContext(mutate((data) => {
+        data.sources.find((item) => item.id === source.id).url = url;
+      }), registry), /allowed HTTPS primary source/);
+    }
   }
 });
 

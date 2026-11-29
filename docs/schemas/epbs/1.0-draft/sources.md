@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-11-19
+## Current follow-up — 2026-11-29
+
+The [Hoodi network configuration](https://github.com/eth-clients/hoodi/commit/615af5e5c734f1515f1ee1b9f935220bb2601b50) schedules Glamsterdam for 15 December at 19:12:24 UTC, epoch 143616. The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) explains why the meta-EIP row is still blank and why a configured date is not proof of activation. No mainnet date was verified.
+
+## Previous follow-up — 2026-11-19
 
 The [Gloas P2P specification](https://github.com/ethereum/consensus-specs/blob/6ea84333433a840fbd534f8ebbe9dd5e1b599115/specs/gloas/p2p-interface.md) distinguishes local proposer selection from the forwarding limit, which excludes pending builder withdrawals. EIP-8282 clarifies pre-fork deposits and exit initialization. The [November 19 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-19.md) links the separate network configurations and ACDE discussion; Hoodi and mainnet remain unscheduled.
 

@@ -34,13 +34,11 @@ The website uses static artifacts from this repository. Searching and comparing 
 
 The [protocol context contract](docs/protocol-context.md) keeps these concepts separate. A source review date is also separate from the canonical registry's last-change date.
 
-## Protocol source follow-up — 2026-11-19
+## Protocol source follow-up — 2026-11-29
 
-The catalog contains **1,233 proposals (607 EIPs and 626 ERCs)**. ERC-8501 is new; eight ERCs changed document status. Search [the catalog](docs/ethereum-catalog.md) independently of the 12 curated terms.
+Hoodi's execution and consensus configurations schedule Glamsterdam for **15 December 2026 at 19:12:24 UTC**. The reviewed EIP-7773 still leaves Hoodi and mainnet blank. The Foundation reports that Sepolia activated on 6 October. We found no mainnet date. FOCIL and Frame Transaction remain separately scheduled for Hegotá, with no network dates in EIP-8081.
 
-Sepolia activated Glamsterdam on October 6 according to the Ethereum Foundation. On November 19, ACDE #249 discussed the week of December 14 for Hoodi and mid-January 2027 as the earliest mainnet estimate if the specification stays unchanged. Neither network has a confirmed activation. EIP-7773 now leaves both rows blank. EIP-8081 still lists FOCIL and Frame Transaction for Hegotá; the call did not remove either.
-
-See the [dated evidence and network configurations](docs/research/protocol-freshness-2026-11-19.md), the [Gloas networking review](docs/research/protocol-watch-alert-176-review-2026-11-19.md), and [review history](docs/changes.md). Registry labels and historical releases retain their original meaning.
+Read the [network evidence](docs/research/protocol-freshness-2026-11-29.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [catalog](docs/ethereum-catalog.md) remains the 19 November metadata snapshot: **1,233 proposals (607 EIPs and 626 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
 
 ## 30-second developer quickstart
 

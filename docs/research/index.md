@@ -1,5 +1,7 @@
 # Vortik Registry research notes index
 
+- [Hoodi: from a proposed week to a configured date — 29 November 2026](protocol-freshness-2026-11-29.md)
+- [Glamsterdam contract compatibility: gas readings, deployment limits and storage costs](glamsterdam-contract-compatibility-2026-11-29.md)
 - [Protocol and catalog review — November 19, 2026](protocol-freshness-2026-11-19.md) · [alert #176 review](protocol-watch-alert-176-review-2026-11-19.md)
 - [Protocol and catalog review — November 5, 2026](protocol-freshness-2026-11-05.md) · [alert #173 review](protocol-watch-alert-173-review-2026-11-05.md)
 - [Protocol and catalog review — October 30, 2026](protocol-freshness-2026-10-30.md)
