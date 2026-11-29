@@ -12,7 +12,9 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
-[November 19, 2026 — Glamsterdam network timing, Hegotá scope and catalog changes](./research/protocol-freshness-2026-11-19.md).
+[29 November 2026 — the Hoodi configuration and the empty meta-EIP row](./research/protocol-freshness-2026-11-29.md) · [EIP-8037/8038 contract compatibility cases](./research/glamsterdam-contract-compatibility-2026-11-29.md).
+
+[19 November — earlier planning window and latest catalog import](./research/protocol-freshness-2026-11-19.md).
 
 Original [September 30 review of all 12 anchors, Glamsterdam, Hegotá, and ENSv2](./research/protocol-freshness-2026-09-30.md).
 

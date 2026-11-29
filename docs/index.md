@@ -42,7 +42,9 @@ Recommended reading path:
 
 ## Research notes
 
-- [Latest protocol and catalog review — 2026-11-19](research/protocol-freshness-2026-11-19.md) — network timing, scope and updated proposal metadata.
+- [Latest protocol review — 2026-11-29](research/protocol-freshness-2026-11-29.md) — the configured Hoodi date and what remains unverified.
+- [Contract compatibility: gas readings, deployment limits and storage costs](research/glamsterdam-contract-compatibility-2026-11-29.md).
+- [Catalog import — 2026-11-19](research/protocol-freshness-2026-11-19.md) — scope and changes to proposal metadata.
 - [Protocol freshness review — 2026-09-30](research/protocol-freshness-2026-09-30.md) — original source context and a reference table for all 12 anchors.
 - [Fast Finality source audit](research/fast-finality-source-audit.md) — reconciles the official umbrella terminology with the existing SSF anchor.
 - [EIP-8146 BAL sidecars source audit](research/eip-8146-bal-sidecars-source-audit.md) — records the Draft design and its current Declined-for-Inclusion Hegotá state.

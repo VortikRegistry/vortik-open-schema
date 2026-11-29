@@ -6,7 +6,7 @@
 **Status:** eip-active  
 **Classification:** core  
 **Type:** constraint  
-**Protocol scope and calendar reviewed:** 2026-11-19
+**Protocol scope and calendar reviewed:** 2026-11-29
 
 ---
 
@@ -30,7 +30,7 @@ The relevant semantic object is the inclusion constraint itself: a mechanism by 
 
 FOCIL-style framing is tracked because it gives the broader inclusion-list concept a more precise fork-choice enforcement context.
 
-The [November 19 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-19.md) confirms that EIP-7805 remains Draft and Scheduled for Inclusion in Hegotá. ACDE discussed fork scope; it left FOCIL decisions to consensus developers. Frame Transaction is a separate scheduled EIP. No Hegotá activation is set.
+The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) confirms that EIP-7805 remains Draft and Scheduled for Inclusion in Hegotá. ACDC #192 deferred a decision on removing FOCIL. Frame Transaction is listed separately in EIP-8081. No Hegotá network date appears in the reviewed table.
 
 EIP-7805 remains the primary EIP source for FOCIL. As reviewed on 2026-10-20, EIP-7805 is **not in the EIP-7773 Glamsterdam Scheduled for Inclusion list**, while EIP-8081 lists it as **Scheduled for Inclusion** in Hegotá. These are fork-scoped source states, not deployment or activation claims. The October 21 meta-EIP correction removes the repeated dates: Sepolia, Hoodi and Mainnet schedules are now unset. See the [calendar follow-up](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-10-21.md). `inclusionlist.eth` remains a semantic anchor for the inclusion-list / FOCIL constraint surface, not a deployment claim.
 

@@ -1,6 +1,6 @@
 # Execution Market
 
-> October 30 follow-up: [BAL encoding and the Hoodi postponement](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-10-30.md). The canonical classification and earlier conceptual review below are unchanged.
+> 29 November follow-up: [which gas costs change for contracts](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md) and [the Hoodi schedule](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md). The earlier conceptual review and this term's classification are unchanged.
 
 
 **Associated ENS:** `executionmarket.eth`  
