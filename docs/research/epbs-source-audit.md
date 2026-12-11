@@ -1,6 +1,6 @@
 # ePBS source audit
 
-> Historical review: the dated findings below are preserved. For selected EIP states and ePBS/BAL changes, read the [October 20 follow-up](protocol-freshness-2026-10-20.md); the [October 21 calendar follow-up](protocol-freshness-2026-10-21.md) records the subsequent meta-EIP correction.
+> Historical review: the dated findings below are preserved. The [December 11 review](protocol-freshness-2026-12-11.md) supersedes this page's fork/calendar statements where they differ. For selected EIP states and ePBS/BAL changes, read the [October 20 follow-up](protocol-freshness-2026-10-20.md); the [October 21 calendar follow-up](protocol-freshness-2026-10-21.md) records the subsequent meta-EIP correction.
 
 **Reviewed:** 2026-09-13; updated 2026-09-30
 **Registry anchor:** `epbs.eth` / `epbs`  

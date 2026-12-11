@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-11 — Hoodi activation table and Hegotá source correction
+
+The [dated review](research/protocol-freshness-2026-12-11.md) records FOCIL as Declined for Inclusion in Hegotá, with its EIP still Draft. EIP-7773 now lists the configured Hoodi date. Mainnet remains undated in that table. The homepage, explorer and relevant source notes use the same evidence; canonical registry records and proposal-catalog imports are unchanged.
+
 ## 2026-11-29 — Hoodi schedule and contract compatibility
 
 The [network review](research/protocol-freshness-2026-11-29.md) records the December 15 Hoodi configuration and the blank EIP-7773 row. The [compatibility note](research/glamsterdam-contract-compatibility-2026-11-29.md) separates EIP-8037 state creation and gas metering from EIP-8038 repricing. The homepage, explorer and affected source notes now point to this evidence. The catalog was not reimported.

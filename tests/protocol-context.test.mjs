@@ -22,7 +22,7 @@ test("reviewed EIP status and fork assignment retain distinct meanings", () => {
   const records = new Map(snapshot.eips.map((entry) => [entry.number, entry]));
   for (const [number, status, fork, assignment] of [
     [7732, "Last Call", "Glamsterdam", "scheduled"],
-    [7805, "Draft", "Hegotá", "scheduled"],
+    [7805, "Draft", "Hegotá", "declined"],
     [7928, "Last Call", "Glamsterdam", "scheduled"],
     [8025, "Draft", "Hegotá", "declined"],
     [8037, "Last Call", "Glamsterdam", "scheduled"],
@@ -45,7 +45,7 @@ test("reported Sepolia activation and a configured Hoodi date do not imply mainn
   assert.deepEqual(fork.activations.find((entry) => entry.network === "Hoodi"), {
     network: "Hoodi", status: "scheduled", activation_at: "2026-12-15T19:12:24Z", epoch: 143616, slot: 4595712
   });
-  for (const source of ["acdc-192", "hoodi-amsterdam-config", "hoodi-gloas-config"]) {
+  for (const source of ["glamsterdam-meta", "acdc-193", "hoodi-amsterdam-config", "hoodi-gloas-config"]) {
     assert.ok(fork.source_refs.includes(source), `Missing schedule evidence: ${source}`);
   }
   const mainnet = fork.activations.find((entry) => entry.network === "Mainnet");
@@ -53,7 +53,7 @@ test("reported Sepolia activation and a configured Hoodi date do not imply mainn
   assert.equal(mainnet.activation_at, null);
 
   // The corrected Hegotá meta EIP leaves every activation row empty.
-  // Scheduled FOCIL inclusion must not become a network activation date.
+  // Declining FOCIL does not change the network schedule.
   const hegota = getAnchorContext(snapshot, "inclusionlist").related_forks.find((entry) => entry.name === "Hegotá");
   for (const network of ["Sepolia", "Hoodi", "Mainnet"]) {
     assert.deepEqual(hegota.activations.find((entry) => entry.network === network), {
@@ -77,6 +77,8 @@ test("homepage Hoodi schedule and the explorer's fallback point to the same date
   const card = home.match(/<article\b[^>]*\bid="hoodi-schedule"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card?.includes(`datetime="${hoodi.activation_at}"`));
   assert.ok(card.includes(`Hoodi is ${hoodi.status}`));
+  assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#activation"));
+  assert.ok(card.includes("mainnet has no date in that table"));
   for (const page of [card, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
   assert.ok(explorer.includes(`id="reviewedDate">${snapshot.reviewed_at}</strong>`));
 });
@@ -89,10 +91,12 @@ test("homepage FOCIL example still reflects the cited review and empty activatio
   const proposal = related_eips.find(e => e.number === 7805);
   const source = id => snapshot.sources.find(s => s.id === id).url;
   assert.ok(card.includes(`href="${source(proposal.source_ref)}">EIP-7805 · ${proposal.document_status}</a>`));
-  assert.equal(proposal.fork.assignment, "scheduled");
-  assert.ok(card.includes(`href="${source(proposal.fork.source_ref)}#eips-scheduled-for-inclusion">Scheduled for inclusion in ${proposal.fork.name}</a>`));
+  assert.equal(proposal.fork.assignment, "declined");
+  assert.ok(card.includes(`href="${source(proposal.fork.source_ref)}#declined-for-inclusion">Declined for inclusion in ${proposal.fork.name}</a>`));
   assert.ok(card.includes(`href="${source(proposal.fork.source_ref)}#activation"`));
-  const networks = related_forks.find(f => f.name === proposal.fork.name).activations;
+  const hegota = related_forks.find(f => f.name === proposal.fork.name);
+  assert.ok(hegota.source_refs.includes("acdc-193"));
+  const networks = hegota.activations;
   for (const name of ["Sepolia", "Hoodi", "Mainnet"]) {
     const network = networks.find(n => n.network === name);
     assert.equal(network?.status, "not_scheduled", `Revisit the homepage activation claim for ${name}`);

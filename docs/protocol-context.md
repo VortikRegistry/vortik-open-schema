@@ -31,17 +31,17 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 ## Independent facts
 
-| Field | Meaning | Example in the November 29 follow-up |
+| Field | Meaning | Example in the December 11 follow-up |
 | --- | --- | --- |
-| `reviewed_at` | Date of this editorial source review | `2026-11-29` |
+| `reviewed_at` | Date of this editorial source review | `2026-12-11` |
 | `registry.last_updated` | Date of the referenced canonical registry | `2026-09-13` |
 | `anchors[].context_kind` | Vortik's description of the source context | `protocol`, `research`, `application`, or `editorial` |
 | `eips[].document_status` | Status on the EIP document | FOCIL: `Draft` |
-| `eips[].fork.assignment` | Assignment in the cited fork meta EIP | FOCIL: `scheduled` for Hegotá |
+| `eips[].fork.assignment` | Assignment in the cited fork meta EIP | FOCIL: `declined` for Hegotá |
 | `forks[].activations[].status` | Network state recorded by the reviewed schedule | Glamsterdam/Sepolia: `active`; Hoodi: `scheduled` |
 | `forks[].activations[].activation_at` | Explicit UTC activation time, if recorded | Hoodi: `2026-12-15T19:12:24Z`; mainnet: `null` |
 
-Sepolia is `active` because the Foundation reported the transition. Hoodi is `scheduled` because its execution and consensus configurations set a future timestamp and epoch. Its row in the reviewed meta EIP is blank. Mainnet stays `not_scheduled`: no date was verified in the sources examined. See the [per-network evidence](research/protocol-freshness-2026-11-29.md). The calendar alone never promotes a network to `active`.
+Sepolia is `active` because the Foundation reported the transition. Hoodi is `scheduled` because EIP-7773 now lists the timestamp and epoch already in the execution and consensus configurations. Mainnet stays `not_scheduled`: its row in EIP-7773 is blank. The indicative January 26 target discussed by developers is not an activation record. See the [per-network evidence](research/protocol-freshness-2026-12-11.md). The calendar alone never promotes a network to `active`.
 
 An EIP being `Draft` does not determine whether it is scheduled. A scheduled fork feature is not automatically active on mainnet. An anchor's `eip_refs` are contextual references: a related EIP does not standardize an entire umbrella term or assign a fork status to an ENS name. `getAnchorContext` preserves the names `related_eips` and `related_forks` for this reason.
 
@@ -72,4 +72,4 @@ The dataset is maintained directly under `docs/`; it is not a generated registry
 3. Change `reviewed_at` only after the source review. Preserve `registry.last_updated` unless the canonical registry itself changed.
 4. Update the dated regression assertions with the new evidence, then run the protocol-context checks, public-safety checks, and full repository validation.
 
-The [November 29 review](research/protocol-freshness-2026-11-29.md) documents the schedule and the limits of the [compatibility evidence](research/glamsterdam-contract-compatibility-2026-11-29.md). The [November 19 review](research/protocol-freshness-2026-11-19.md) retains the earlier planning window, Gloas networking notes and catalog import.
+The [December 11 review](research/protocol-freshness-2026-12-11.md) covers the new fork decision and Hoodi table. The [November 29 review](research/protocol-freshness-2026-11-29.md) documents the schedule and the limits of the [compatibility evidence](research/glamsterdam-contract-compatibility-2026-11-29.md). The [November 19 review](research/protocol-freshness-2026-11-19.md) retains the earlier planning window, Gloas networking notes and catalog import.

@@ -6,7 +6,7 @@
 **Status:** eip-active  
 **Classification:** core  
 **Type:** constraint  
-**Protocol scope and calendar reviewed:** 2026-11-29
+**Protocol scope and calendar reviewed:** 2026-12-11
 
 ---
 
@@ -30,11 +30,11 @@ The relevant semantic object is the inclusion constraint itself: a mechanism by 
 
 FOCIL-style framing is tracked because it gives the broader inclusion-list concept a more precise fork-choice enforcement context.
 
-The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) confirms that EIP-7805 remains Draft and Scheduled for Inclusion in Hegotá. ACDC #192 deferred a decision on removing FOCIL. Frame Transaction is listed separately in EIP-8081. No Hegotá network date appears in the reviewed table.
+The [December 11 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md) confirms EIP-7805 is **Draft** and [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) now lists FOCIL as **Declined for Inclusion** in Hegotá. Frame Transaction remains separately scheduled. EIP-7805 is also absent from [Glamsterdam’s scheduled set](https://eips.ethereum.org/EIPS/eip-7773#eips-scheduled-for-inclusion). Hegotá’s activation rows remain empty.
 
-EIP-7805 remains the primary EIP source for FOCIL. As reviewed on 2026-10-20, EIP-7805 is **not in the EIP-7773 Glamsterdam Scheduled for Inclusion list**, while EIP-8081 lists it as **Scheduled for Inclusion** in Hegotá. These are fork-scoped source states, not deployment or activation claims. The October 21 meta-EIP correction removes the repeated dates: Sepolia, Hoodi and Mainnet schedules are now unset. See the [calendar follow-up](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-10-21.md). `inclusionlist.eth` remains a semantic anchor for the inclusion-list / FOCIL constraint surface, not a deployment claim.
+The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) preserves the earlier assignment. The new decision concerns this fork; it does not settle a future fork’s scope or invalidate inclusion lists as a research concept. `inclusionlist.eth` remains a semantic anchor, not a deployment claim.
 
-The registry status is **eip-active** because the terminology and mechanism family have active specification relevance. This registry status should not be read as mainnet activation, official Ethereum endorsement, or a guarantee that scheduled fork content will be deployed. Hegotá scheduling is an upstream source fact recorded separately from Vortik's registry status.
+The registry status is **eip-active** because the terminology and mechanism family have active specification relevance. This registry status should not be read as mainnet activation, official Ethereum endorsement, or a guarantee that scheduled fork content will be deployed. The Hegotá decision is an upstream source fact recorded separately from Vortik's registry status.
 
 ---
 
@@ -105,7 +105,7 @@ This anchor should not be interpreted as saying that:
 
 - FOCIL is deployed or activated on Ethereum mainnet
 - FOCIL is included in Glamsterdam
-- Scheduled for Inclusion in Hegotá is equivalent to deployment, activation, or guaranteed final delivery
+- declining FOCIL for Hegotá decides its status for every future fork
 - this review verifies Hegotá testnet activation or establishes a mainnet date
 - `inclusionlist.eth` is an official Ethereum endpoint
 - `inclusionlist.eth` is controlled by the Ethereum Foundation
@@ -116,7 +116,7 @@ This anchor should not be interpreted as saying that:
 The accurate framing is narrower:
 
 ```txt
-FOCIL tracks protocol-facing inclusion constraints and censorship-resistance semantics. EIP-7805 is not scheduled for Glamsterdam and is Scheduled for Inclusion in Hegotá, without an activation claim.
+FOCIL tracks protocol-facing inclusion constraints and censorship-resistance semantics. EIP-7805 remains Draft, is not scheduled for Glamsterdam and was declined for Hegotá. No future-fork assignment or activation is implied.
 ```
 
 ---

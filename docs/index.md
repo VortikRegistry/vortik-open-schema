@@ -42,7 +42,7 @@ Recommended reading path:
 
 ## Research notes
 
-- [Latest protocol review — 2026-11-29](research/protocol-freshness-2026-11-29.md) — the configured Hoodi date and what remains unverified.
+- [Latest protocol review — 2026-12-11](research/protocol-freshness-2026-12-11.md) — Hoodi in the official activation table and FOCIL declined for Hegotá.
 - [Contract compatibility: gas readings, deployment limits and storage costs](research/glamsterdam-contract-compatibility-2026-11-29.md).
 - [Catalog import — 2026-11-19](research/protocol-freshness-2026-11-19.md) — scope and changes to proposal metadata.
 - [Protocol freshness review — 2026-09-30](research/protocol-freshness-2026-09-30.md) — original source context and a reference table for all 12 anchors.
@@ -57,7 +57,7 @@ Recommended reading path:
 - [`research/candidate-backlog.md`](research/candidate-backlog.md) — conservative monitoring backlog for public technical candidates that are not registry entries.
 - [`research/candidate-promotion-rules.md`](research/candidate-promotion-rules.md) — conservative process for moving a candidate from monitoring to possible future registry consideration.
 - [`research/epbs-source-audit.md`](research/epbs-source-audit.md) — public source-state audit for ePBS, EIP-7732, and Glamsterdam scheduled-inclusion boundaries.
-- [`research/inclusionlist-focil-source-audit.md`](research/inclusionlist-focil-source-audit.md) — public source-state audit for inclusion lists, FOCIL, EIP-7805, and Glamsterdam exclusion and Hegotá scheduling boundaries.
+- [`research/inclusionlist-focil-source-audit.md`](research/inclusionlist-focil-source-audit.md) — public source-state audit for inclusion lists, FOCIL, EIP-7805 and its historical fork assignment.
 - [`research/multi-agent-verification-2026-06-28.md`](research/multi-agent-verification-2026-06-28.md) — records a conservative verification pass over AI-surfaced Ethereum and ENS candidate terms using primary-source review.
 - [`research/repo-positioning-trust-audit.md`](research/repo-positioning-trust-audit.md) — reviews how the public repository appears to a technical Ethereum or ENS reader and identifies navigation and trust improvements.
 - [`research/bal-block-access-list-source-notes.md`](research/bal-block-access-list-source-notes.md) — records primary-source-backed notes about Block-Level Access Lists, `block_access_list_hash`, and related support surfaces.
