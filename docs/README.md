@@ -12,7 +12,9 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
-[29 November 2026 — the Hoodi configuration and the empty meta-EIP row](./research/protocol-freshness-2026-11-29.md) · [EIP-8037/8038 contract compatibility cases](./research/glamsterdam-contract-compatibility-2026-11-29.md).
+[11 December 2026: Hoodi in the activation table and the Hegotá decision on FOCIL](./research/protocol-freshness-2026-12-11.md) · [EIP-8037/8038 contract compatibility cases](./research/glamsterdam-contract-compatibility-2026-11-29.md).
+
+[29 November: how the network configuration established the Hoodi date](./research/protocol-freshness-2026-11-29.md).
 
 [19 November — earlier planning window and latest catalog import](./research/protocol-freshness-2026-11-19.md).
 

@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-11-29
+## Current follow-up — 2026-12-11
+
+The [EIP-7773 activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) now matches the Hoodi configuration: 15 December 2026 at 19:12:24 UTC, epoch 143616. Hoodi is scheduled, not verified active by this review. Mainnet remains blank. See the [December 11 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md).
+
+## Previous follow-up — 2026-11-29
 
 The [Hoodi network configuration](https://github.com/eth-clients/hoodi/commit/615af5e5c734f1515f1ee1b9f935220bb2601b50) schedules Glamsterdam for 15 December at 19:12:24 UTC, epoch 143616. The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) explains why the meta-EIP row is still blank and why a configured date is not proof of activation. No mainnet date was verified.
 

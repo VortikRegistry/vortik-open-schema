@@ -34,11 +34,11 @@ The website uses static artifacts from this repository. Searching and comparing 
 
 The [protocol context contract](docs/protocol-context.md) keeps these concepts separate. A source review date is also separate from the canonical registry's last-change date.
 
-## Protocol source follow-up — 2026-11-29
+## Protocol source follow-up — 2026-12-11
 
-Hoodi's execution and consensus configurations schedule Glamsterdam for **15 December 2026 at 19:12:24 UTC**. The reviewed EIP-7773 still leaves Hoodi and mainnet blank. The Foundation reports that Sepolia activated on 6 October. We found no mainnet date. FOCIL and Frame Transaction remain separately scheduled for Hegotá, with no network dates in EIP-8081.
+The [Glamsterdam activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) now records Hoodi for **15 December 2026 at 19:12:24 UTC**, matching the execution and consensus configurations. The Foundation reports that Sepolia activated on 6 October. The mainnet row is still empty. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
 
-Read the [network evidence](docs/research/protocol-freshness-2026-11-29.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [catalog](docs/ethereum-catalog.md) remains the 19 November metadata snapshot: **1,233 proposals (607 EIPs and 626 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
+Read the [current source review](docs/research/protocol-freshness-2026-12-11.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [catalog](docs/ethereum-catalog.md) remains the 19 November metadata snapshot: **1,233 proposals (607 EIPs and 626 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
 
 ## 30-second developer quickstart
 

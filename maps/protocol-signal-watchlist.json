@@ -8,7 +8,7 @@
     "ethereum_foundation": "Do not present Ethereum Foundation as a direct buyer.",
     "public_narrative": "Do not use this file to modify public narrative, public market pages, anchors, slugs, schemas, or registry structure.",
     "mainnet_status": "Do not claim ePBS is deployed on Ethereum mainnet unless independently verified in a future update.",
-    "fork_status": "Do not claim FOCIL is included in Glamsterdam. EIP-7805 is Scheduled for Inclusion in Hegotá, which is not activation, deployment, or a confirmed activation date.",
+    "fork_status": "As reviewed on 2026-12-11, EIP-7805 remains Draft, is absent from Glamsterdam’s scheduled set, and was declined for Hegotá. Do not infer a future assignment, activation or deployment.",
     "evidence_split": "Separate verifiable protocol or implementation evidence from non-registry interpretation; keep this file technical and non-commercial.",
     "allowed_language": "Prefer prudent language such as scheduled, implementation-facing, protocol-relevant, research-aligned, candidate signal, or watch-only."
   },
@@ -79,11 +79,11 @@
       "related_eips": [
         "EIP-7805"
       ],
-      "status": "scheduled_for_hegota",
+      "status": "declined_for_hegota",
       "evidence_level": "high",
-      "public_claim_allowed": "EIP-7805 is Scheduled for Inclusion in Hegotá; do not claim Glamsterdam inclusion, activation, or deployment.",
-      "internal_notes": "As reviewed on 2026-09-30, EIP-8081 schedules FOCIL for Hegotá and EIP-7773 does not include it in the Glamsterdam scheduled set. Earlier prototype reports are dated implementation history; activation values remain unset.",
-      "risk_notes": "Do not collapse Scheduled for Inclusion into activation, deployment, guaranteed final delivery, or a confirmed testnet/mainnet date."
+      "public_claim_allowed": "EIP-8081 records EIP-7805 as Declined for Inclusion in Hegotá. EIP-7805 remains Draft.",
+      "internal_notes": "December 11 recheck: EIP-7805 is absent from the Glamsterdam scheduled set. Prior FOCIL scheduling and prototype reports are dated history.",
+      "risk_notes": "Do not infer assignment to a future fork, activation or deployment."
     },
     {
       "term": "fork-choice enforced inclusion lists",
@@ -91,11 +91,11 @@
       "related_eips": [
         "EIP-7805"
       ],
-      "status": "scheduled_for_hegota",
+      "status": "declined_for_hegota",
       "evidence_level": "high",
-      "public_claim_allowed": "EIP-7805 is Scheduled for Inclusion in Hegotá; do not claim Glamsterdam inclusion, activation, or deployment.",
-      "internal_notes": "As reviewed on 2026-09-30, EIP-8081 schedules FOCIL for Hegotá and EIP-7773 does not include it in the Glamsterdam scheduled set. Earlier prototype reports are dated implementation history; activation values remain unset.",
-      "risk_notes": "Do not collapse Scheduled for Inclusion into activation, deployment, guaranteed final delivery, or a confirmed testnet/mainnet date."
+      "public_claim_allowed": "EIP-8081 records EIP-7805 as Declined for Inclusion in Hegotá. EIP-7805 remains Draft.",
+      "internal_notes": "December 11 recheck: EIP-7805 is absent from the Glamsterdam scheduled set. Prior FOCIL scheduling and prototype reports are dated history.",
+      "risk_notes": "Do not infer assignment to a future fork, activation or deployment."
     },
     {
       "term": "inclusion lists",
@@ -199,11 +199,11 @@
       "related_eips": [
         "EIP-7805"
       ],
-      "status": "scheduled_for_hegota",
+      "status": "declined_for_hegota",
       "evidence_level": "high",
-      "public_claim_allowed": "FOCIL EIP scheduled for inclusion in Hegotá; do not claim Glamsterdam inclusion or network activation.",
-      "internal_notes": "Track EIP-7805 as the primary FOCIL specification and as Scheduled for Inclusion in Hegotá under EIP-8081.",
-      "risk_notes": "Preserve fork-scoped context: absent from the current Glamsterdam scheduled set, scheduled for Hegotá, and no activation date set."
+      "public_claim_allowed": "EIP-8081 records EIP-7805 as Declined for Inclusion in Hegotá. EIP-7805 remains Draft.",
+      "internal_notes": "December 11 recheck: EIP-7805 is absent from the Glamsterdam scheduled set. Prior FOCIL scheduling and prototype reports are dated history.",
+      "risk_notes": "Do not infer assignment to a future fork, activation or deployment."
     },
     {
       "term": "EIP-7732",
@@ -238,8 +238,8 @@
       ],
       "status": "watch_only",
       "evidence_level": "high",
-      "public_claim_allowed": "May be cited as the Draft Hegotá meta EIP; it lists EIP-7805 as Scheduled for Inclusion while activation values remain unset.",
-      "internal_notes": "Track EIP-8081 as the Hegotá fork meta and current fork-status source for FOCIL scheduling.",
+      "public_claim_allowed": "Hegotá meta-EIP. It records FOCIL as Declined for Inclusion and leaves network activation dates blank.",
+      "internal_notes": "Track the current Hegotá table independently of the EIP-7805 lifecycle and from Glamsterdam scheduling.",
       "risk_notes": "Do not infer activation, deployment, pricing, buyer relevance, or guaranteed final delivery from the meta-EIP alone."
     },
     {
@@ -333,7 +333,7 @@
       "status": "scheduled",
       "evidence_level": "high",
       "public_claim_allowed": "Roadmap/fork-context signal only; do not claim FOCIL inclusion.",
-      "internal_notes": "EIP-7773 and the September 28 Ethereum Foundation announcement schedule Sepolia for 2026-10-06 13:53:36 UTC (epoch 353024, slot 11296768). Hoodi and mainnet dates remain unset. EIP-7732, EIP-7928, and EIP-8282 are Scheduled; FOCIL is absent from that set.",
+      "internal_notes": "December 11 recheck: EIP-7773 records Sepolia and the future Hoodi schedule, 15 December 2026 at 19:12:24 UTC, epoch 143616. Its mainnet row is blank. EIP-7732, EIP-7928 and EIP-8282 remain scheduled for inclusion; FOCIL is absent from that set.",
       "risk_notes": "Avoid using fork context to imply inclusion of every watched EIP or research proposal."
     },
     {
@@ -344,10 +344,10 @@
         "EIP-7805",
         "EIP-8146"
       ],
-      "status": "scheduled",
+      "status": "watch_only",
       "evidence_level": "high",
-      "public_claim_allowed": "Roadmap and fork-context signal: EIP-8081 lists EIP-7805 / FOCIL as Scheduled for Inclusion; activation values remain unset.",
-      "internal_notes": "As reviewed on 2026-09-30, EIP-8081 lists EIP-7805 as Scheduled for Inclusion, EIP-8025 as Proposed for Inclusion, and EIP-8146 as Declined for Inclusion. Activation values remain unset.",
+      "public_claim_allowed": "Fork context only: FOCIL was declined for inclusion; no network date is recorded.",
+      "internal_notes": "December 11 recheck: EIP-8081 lists EIP-7805, EIP-8025 and EIP-8146 under Declined for Inclusion. Frame Transaction remains separately scheduled.",
       "risk_notes": "Preserve proposal-specific inclusion stages. Do not infer activation dates, deployment, guaranteed delivery, or inclusion of proposals not listed as Scheduled."
     },
     {

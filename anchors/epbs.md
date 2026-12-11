@@ -5,7 +5,7 @@
 **Registry ID:** `epbs`  
 **Status:** implementation-facing  
 **Classification:** core  
-**Proposal states and network scheduling reviewed:** 2026-11-29 (Gloas networking notes retain their 2026-11-19 review)
+**Proposal states and network scheduling reviewed:** 2026-12-11 (Gloas networking notes retain their 2026-11-19 review)
 
 ---
 
@@ -21,7 +21,7 @@ Vortik is an independent semantic registry. This document is not an Ethereum spe
 
 ---
 
-## Current upstream state — 2026-11-29
+## Current upstream state — 2026-12-11
 
 The primary specification is **EIP-7732**.
 
@@ -30,7 +30,7 @@ As of this review:
 - EIP-7732 is a **Last Call** Standards Track Core EIP, with a 2026-11-01 deadline.
 - EIP-7773 lists EIP-7732 as **Scheduled for Inclusion** in Glamsterdam.
 - Glamsterdam is in active testing; this does not mean ePBS is deployed on Ethereum mainnet.
-- The Foundation reports Sepolia activation on October 6. The [Hoodi network configuration](https://github.com/eth-clients/hoodi/commit/615af5e5c734f1515f1ee1b9f935220bb2601b50) schedules 15 December at 19:12:24 UTC. The reviewed meta EIP still leaves Hoodi and mainnet blank; no mainnet date was verified. This is a source review, not a live chain check.
+- The Foundation reports Sepolia activation on October 6. The [Hoodi network configuration](https://github.com/eth-clients/hoodi/commit/615af5e5c734f1515f1ee1b9f935220bb2601b50) schedules 15 December at 19:12:24 UTC. The [EIP-7773 activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) now records the same Hoodi schedule. Its mainnet row is still blank. This is a source review, not a live chain check.
 - **EIP-8282 — Builder Execution Requests** is also in Last Call (deadline 2026-11-01) and Scheduled for Inclusion in Glamsterdam. The revised text distinguishes deposits accepted before activation from the initially inhibited exit contract. Deployment of a contract by itself does not activate the fork.
 
 The [Gloas P2P specification](https://github.com/ethereum/consensus-specs/blob/6ea84333433a840fbd534f8ebbe9dd5e1b599115/specs/gloas/p2p-interface.md) distinguishes local proposer choice from gossip: a proposer should consider a higher bid for its block, but peers do not forward a bid past the builder’s stake-based allowance. The network schedule postdates the November 19 networking review. See the [November 19 follow-up](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-19.md) for source identities and review limits.
@@ -152,7 +152,7 @@ EIP-8146 explores BAL sidecars and a BAL commitment inside `ExecutionPayloadBid`
 The fork states remain distinct:
 
 - EIP-7805 / FOCIL is **not in the current EIP-7773 Glamsterdam Scheduled for Inclusion list**.
-- EIP-8081 lists EIP-7805 as **Scheduled for Inclusion** in Hegotá.
+- [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) lists EIP-7805 as **Declined for Inclusion** in Hegotá, as recorded in the [December 11 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md).
 - Calendar follow-up on October 21: the corrected Hegotá meta EIP leaves Sepolia, Hoodi and Mainnet schedules unset. See the [targeted review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-10-21.md).
 
 ePBS and FOCIL remain semantically complementary:
@@ -229,7 +229,7 @@ The accurate framing is:
 
 ```text
 ePBS is a protocol-facing proposer-builder coordination primitive,
-in Last Call and Scheduled for Inclusion in Glamsterdam as of 2026-11-29.
+in Last Call and Scheduled for Inclusion in Glamsterdam as of 2026-12-11.
 The Foundation reports Sepolia activation; Hoodi is scheduled for 15 December 2026.
 This review does not independently establish network health or mainnet activation.
 Historical public testnet/devnet evidence retains its 2026-09-30 review date.

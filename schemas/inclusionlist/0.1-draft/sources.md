@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-11-29
+## Current follow-up — 2026-12-11
+
+[EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) now puts FOCIL under Declined for Inclusion in Hegotá. EIP-7805 remains Draft; Frame Transaction remains scheduled separately. The Hegotá activation table is still empty. See the [December 11 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md).
+
+## Previous follow-up — 2026-11-29
 
 ACDC #192 deferred a decision on removing FOCIL. The reviewed EIP-8081 still schedules FOCIL and Frame Transaction separately, with all three network dates blank. The December Hoodi configuration is for Glamsterdam. See the [29 November review and call timestamps](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md).
 
@@ -140,7 +144,7 @@ Read the [October 20 source review](https://github.com/VortikRegistry/vortik-ope
 
 Inclusion lists are treated by Vortik as a core protocol-facing constraint because they map directly to transaction inclusion guarantees and fork-choice enforced censorship-resistance mechanisms. EIP-7805 / FOCIL is the primary EIP source for this constraint surface.
 
-Fork inclusion must be read with fork-specific context. As reviewed on 2026-09-30, EIP-7805 / FOCIL does not appear in EIP-7773's Glamsterdam Scheduled for Inclusion list. EIP-8081 lists EIP-7805 / FOCIL as Scheduled for Inclusion in Hegotá. These states describe different network upgrades.
+Fork inclusion must be read with fork-specific context. As reviewed on 2026-09-30, EIP-7805 / FOCIL does not appear in EIP-7773's Glamsterdam Scheduled for Inclusion list. At that September review, EIP-8081 listed EIP-7805 / FOCIL as Scheduled for Inclusion in Hegotá. The December 11 follow-up above supersedes that assignment, which was never a deployment claim.
 
 Ethereum Foundation updates report functional early FOCIL prototypes and identify multi-client interoperability and a dedicated FOCIL devnet as immediate implementation steps. This supports implementation-facing relevance, but it does not establish deployment or activation.
 
