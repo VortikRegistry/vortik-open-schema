@@ -38,7 +38,7 @@
       "defines signed builder-bid, proposer-selection, payload-reveal, and payload-timeliness coordination"
     ],
     "protocol_grounding": [
-      "EIP-7732 (Review)",
+      "EIP-7732 (Last Call)",
       "EIP-7773 Glamsterdam inclusion state",
       "EIP-8282 builder execution requests",
       "Ethereum consensus specifications",
