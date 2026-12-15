@@ -12,6 +12,8 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
+[15 December 2026: finalized Gloas block on Hoodi](./research/protocol-freshness-2026-12-15.md).
+
 [11 December 2026: Hoodi in the activation table and the Hegotá decision on FOCIL](./research/protocol-freshness-2026-12-11.md) · [EIP-8037/8038 contract compatibility cases](./research/glamsterdam-contract-compatibility-2026-11-29.md).
 
 [29 November: how the network configuration established the Hoodi date](./research/protocol-freshness-2026-11-29.md).

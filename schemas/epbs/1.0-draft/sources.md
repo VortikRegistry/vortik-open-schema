@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-12-11
+## Current follow-up — 2026-12-15
+
+The [Hoodi block review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md) matches [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) to the finalized Gloas block returned by the Beacon API. This confirms testnet activation, not a mainnet date.
+
+## Previous follow-up — 2026-12-11
 
 The [EIP-7773 activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) now matches the Hoodi configuration: 15 December 2026 at 19:12:24 UTC, epoch 143616. Hoodi is scheduled, not verified active by this review. Mainnet remains blank. See the [December 11 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md).
 
