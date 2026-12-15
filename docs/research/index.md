@@ -1,5 +1,6 @@
 # Vortik Registry research notes index
 
+- [Glamsterdam on Hoodi: the first Gloas block was finalized — 15 December 2026](protocol-freshness-2026-12-15.md)
 - [Hoodi in the official calendar and FOCIL declined for Hegotá — 11 December 2026](protocol-freshness-2026-12-11.md)
 - [Hoodi: from a proposed week to a configured date — 29 November 2026](protocol-freshness-2026-11-29.md)
 - [Glamsterdam contract compatibility: gas readings, deployment limits and storage costs](glamsterdam-contract-compatibility-2026-11-29.md)

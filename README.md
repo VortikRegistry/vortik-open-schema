@@ -34,11 +34,11 @@ The website uses static artifacts from this repository. Searching and comparing 
 
 The [protocol context contract](docs/protocol-context.md) keeps these concepts separate. A source review date is also separate from the canonical registry's last-change date.
 
-## Protocol source follow-up — 2026-12-11
+## Protocol source follow-up — Hoodi activation, 2026-12-15
 
-The [Glamsterdam activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) now records Hoodi for **15 December 2026 at 19:12:24 UTC**, matching the execution and consensus configurations. The Foundation reports that Sepolia activated on 6 October. The mainnet row is still empty. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
+Glamsterdam activated on Hoodi on **15 December 2026 at 19:12:24 UTC**. The first Gloas block at [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) was finalized. The Foundation reports that Sepolia activated on 6 October. The [Glamsterdam activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) still has no mainnet date. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
 
-Read the [current source review](docs/research/protocol-freshness-2026-12-11.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [catalog](docs/ethereum-catalog.md) remains the 19 November metadata snapshot: **1,233 proposals (607 EIPs and 626 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
+Read the [Hoodi block review](docs/research/protocol-freshness-2026-12-15.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [catalog](docs/ethereum-catalog.md) remains the 19 November metadata snapshot: **1,233 proposals (607 EIPs and 626 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
 
 ## 30-second developer quickstart
 

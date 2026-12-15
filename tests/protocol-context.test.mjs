@@ -37,20 +37,21 @@ test("reviewed EIP status and fork assignment retain distinct meanings", () => {
   }
 });
 
-test("reported Sepolia activation and a configured Hoodi date do not imply mainnet activation", () => {
+test("Sepolia and the finalized Gloas block on Hoodi do not imply mainnet activation", () => {
   const fork = snapshot.forks.find((entry) => entry.name === "Glamsterdam");
   assert.deepEqual(fork.activations.find((entry) => entry.network === "Sepolia"), {
     network: "Sepolia", status: "active", activation_at: "2026-10-06T13:53:36Z", epoch: 353024, slot: 11296768
   });
   assert.deepEqual(fork.activations.find((entry) => entry.network === "Hoodi"), {
-    network: "Hoodi", status: "scheduled", activation_at: "2026-12-15T19:12:24Z", epoch: 143616, slot: 4595712
+    network: "Hoodi", status: "active", activation_at: "2026-12-15T19:12:24Z", epoch: 143616, slot: 4595712
   });
   for (const source of ["glamsterdam-meta", "acdc-193", "hoodi-amsterdam-config", "hoodi-gloas-config"]) {
     assert.ok(fork.source_refs.includes(source), `Missing schedule evidence: ${source}`);
   }
   const mainnet = fork.activations.find((entry) => entry.network === "Mainnet");
-  assert.equal(mainnet.status, "not_scheduled");
-  assert.equal(mainnet.activation_at, null);
+  assert.deepEqual(mainnet, {
+    network: "Mainnet", status: "not_scheduled", activation_at: null, epoch: null, slot: null
+  });
 
   // The corrected Hegotá meta EIP leaves every activation row empty.
   // Declining FOCIL does not change the network schedule.
@@ -69,16 +70,41 @@ test("unreviewed historical fork context stays null instead of becoming not depl
   assert.deepEqual(getAnchorContext(snapshot, "blockspacemarket").related_forks, []);
 });
 
-test("homepage Hoodi schedule and the explorer's fallback point to the same dated evidence", async () => {
+test("Hoodi evidence pins one slot and block root, not the providers' domains", async () => {
+  const { anchor, related_forks } = getAnchorContext(snapshot, "epbs");
+  const fork = related_forks.find(f => f.name === "Glamsterdam");
+  const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
+  const root = "0x258342a85880c503bb754909dba5ba5ef4d52776efe9990427646996acdb0cfc";
+  const records = [
+    ["hoodi-activation-slot", "https://dora.hoodi.ethpandaops.io/slot/4595712"],
+    ["hoodi-activation-block", `https://ethereum-hoodi-beacon-api.publicnode.com/eth/v2/beacon/blocks/${root}`]
+  ];
+  for (const [id, url] of records) {
+    assert.ok(fork.source_refs.includes(id) && anchor.source_refs.includes(id));
+    assert.equal(snapshot.sources.find(source => source.id === id)?.url, url);
+    assert.ok(review.includes(url));
+    assert.throws(() => assertProtocolContext(mutate(data => {
+      data.sources.find(source => source.id === id).url = url.replace(/.$/, "0");
+    }), registry), /allowed HTTPS primary source/);
+  }
+  for (const observation of ['version="gloas"', "finalized=true", "execution_optimistic=false"]) {
+    assert.ok(review.includes(observation), `Missing observation: ${observation}`);
+  }
+});
+
+test("static Hoodi card and explorer fallback point to the same activation evidence", async () => {
   const [home, explorer] = await Promise.all(["index.html", "app.html"].map(
     path => readFile(new URL(`../docs/${path}`, import.meta.url), "utf8")
   ));
   const hoodi = snapshot.forks.find(f => f.name === "Glamsterdam").activations.find(a => a.network === "Hoodi");
   const card = home.match(/<article\b[^>]*\bid="hoodi-schedule"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   assert.ok(card?.includes(`datetime="${hoodi.activation_at}"`));
-  assert.ok(card.includes(`Hoodi is ${hoodi.status}`));
+  assert.ok(card.includes(`Glamsterdam is ${hoodi.status} on Hoodi`));
+  assert.ok(card.includes(`https://dora.hoodi.ethpandaops.io/slot/${hoodi.slot}`));
+  assert.match(card, /finalized/);
   assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#activation"));
-  assert.ok(card.includes("mainnet has no date in that table"));
+  assert.ok(card.includes("no mainnet date"));
+  assert.ok(home.includes(`Hoodi reviewed ${snapshot.reviewed_at}`));
   for (const page of [card, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
   assert.ok(explorer.includes(`id="reviewedDate">${snapshot.reviewed_at}</strong>`));
 });
@@ -102,7 +128,9 @@ test("homepage FOCIL example still reflects the cited review and empty activatio
     assert.equal(network?.status, "not_scheduled", `Revisit the homepage activation claim for ${name}`);
     assert.equal(network.activation_at, null);
   }
-  assert.ok(card.includes(`datetime="${snapshot.reviewed_at}"`), "source review date is stale");
+  // The later Hoodi-only observation did not re-review the FOCIL decision.
+  assert.ok(card.includes('datetime="2026-12-11"'));
+  assert.ok(home.includes("/docs/research/protocol-freshness-2026-12-11.md"));
 });
 
 test("research concepts and related EIPs do not acquire an anchor activation state", () => {

@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-15 — Glamsterdam active on Hoodi
+
+The [Hoodi review](research/protocol-freshness-2026-12-15.md) identifies a finalized Gloas block at slot 4595712. Only the Hoodi status changes in the network tables. EIP-7773 remains schedule evidence, not proof of finality.
+
 ## 2026-12-11 — Hoodi activation table and Hegotá source correction
 
 The [dated review](research/protocol-freshness-2026-12-11.md) records FOCIL as Declined for Inclusion in Hegotá, with its EIP still Draft. EIP-7773 now lists the configured Hoodi date. Mainnet remains undated in that table. The homepage, explorer and relevant source notes use the same evidence; canonical registry records and proposal-catalog imports are unchanged.

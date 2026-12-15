@@ -42,7 +42,8 @@ Recommended reading path:
 
 ## Research notes
 
-- [Latest protocol review — 2026-12-11](research/protocol-freshness-2026-12-11.md) — Hoodi in the official activation table and FOCIL declined for Hegotá.
+- [Latest protocol review — 2026-12-15](research/protocol-freshness-2026-12-15.md) — finalized Gloas block at the Hoodi fork boundary.
+- [Protocol review — 2026-12-11](research/protocol-freshness-2026-12-11.md) — Hoodi in the official activation table and FOCIL declined for Hegotá.
 - [Contract compatibility: gas readings, deployment limits and storage costs](research/glamsterdam-contract-compatibility-2026-11-29.md).
 - [Catalog import — 2026-11-19](research/protocol-freshness-2026-11-19.md) — scope and changes to proposal metadata.
 - [Protocol freshness review — 2026-09-30](research/protocol-freshness-2026-09-30.md) — original source context and a reference table for all 12 anchors.
