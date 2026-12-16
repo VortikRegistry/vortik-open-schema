@@ -5,7 +5,7 @@
 **Registry ID:** `epbs`  
 **Status:** implementation-facing  
 **Classification:** core  
-**Hoodi activation checked:** 2026-12-15. **Proposal states and network scheduling reviewed:** 2026-12-11 (Gloas networking notes retain their 2026-11-19 review)
+**Hoodi activation checked:** 2026-12-15. **ePBS, builder requests and Gloas networking reviewed:** 2026-12-15
 
 ---
 
@@ -21,19 +21,19 @@ Vortik is an independent semantic registry. This document is not an Ethereum spe
 
 ---
 
-## Upstream review — 2026-12-11, with a Hoodi update on 2026-12-15
+## Upstream review — 2026-12-15
 
 The primary specification is **EIP-7732**.
 
 As of this review:
 
 - EIP-7732 is a **Last Call** Standards Track Core EIP, with a 2026-11-01 deadline.
-- EIP-7773 lists EIP-7732 as **Scheduled for Inclusion** in Glamsterdam.
+- EIP-7773 is in **Last Call** and lists EIP-7732 as **Scheduled for Inclusion** in Glamsterdam.
 - Glamsterdam is in active testing; this does not mean ePBS is deployed on Ethereum mainnet.
 - The Foundation reports Sepolia activation on October 6. On Hoodi, the [December 15 block review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md) confirms a finalized Gloas block at slot 4595712. The [EIP-7773 activation table](https://eips.ethereum.org/EIPS/eip-7773#activation) still has no mainnet date.
 - **EIP-8282 — Builder Execution Requests** is also in Last Call (deadline 2026-11-01) and Scheduled for Inclusion in Glamsterdam. The revised text distinguishes deposits accepted before activation from the initially inhibited exit contract. Deployment of a contract by itself does not activate the fork.
 
-The [Gloas P2P specification](https://github.com/ethereum/consensus-specs/blob/6ea84333433a840fbd534f8ebbe9dd5e1b599115/specs/gloas/p2p-interface.md) distinguishes local proposer choice from gossip: a proposer should consider a higher bid for its block, but peers do not forward a bid past the builder’s stake-based allowance. The network schedule postdates the November 19 networking review. See the [November 19 follow-up](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-19.md) for source identities and review limits.
+The [Gloas P2P specification](https://github.com/ethereum/consensus-specs/blob/ca97b3d0a31d40af10f3ea8278f596d368e294df/specs/gloas/p2p-interface.md) distinguishes local proposer choice from gossip: a proposer should consider a higher bid for its block, but peers do not forward a bid past the builder’s stake-based allowance. Peers ignore bids received before the preceding slot’s payload attestation deadline for gossip. The [December 15 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md) also covers payload checks and the separation between bids and envelopes.
 
 ---
 

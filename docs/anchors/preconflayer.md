@@ -22,7 +22,7 @@ The ENS identifier `preconflayer.eth` captures a real and important phenomenon �
 
 **Reviewed: 2026-09-30.** [Future-Proofing Preconfirmations](https://ethresear.ch/t/future-proofing-preconfirmations/22618) distinguishes inclusion and execution assurances and examines compatibility with ePBS and FOCIL. This is primary research published in 2025, not a new deployment announcement.
 
-[EIP-7773](https://eips.ethereum.org/EIPS/eip-7773) schedules ePBS for Glamsterdam, while [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081) schedules FOCIL for Hegotá. Those states do not define one native L1 preconfirmation service. Guarantee strength, enforcement, and failure conditions depend on the design; a preconfirmation is not consensus finality.
+**Fork assignments checked: 2026-12-15.** [EIP-7773](https://eips.ethereum.org/EIPS/eip-7773) schedules ePBS for Glamsterdam, while [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) lists FOCIL as Declined for Inclusion in Hegotá. Those states do not define one native L1 preconfirmation service. Guarantee strength, enforcement, and failure conditions depend on the design; a preconfirmation is not consensus finality.
 
 ---
 

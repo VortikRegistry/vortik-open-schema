@@ -32,6 +32,8 @@ FOCIL-style framing is tracked because it gives the broader inclusion-list conce
 
 The [December 11 review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md) confirms EIP-7805 is **Draft** and [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) now lists FOCIL as **Declined for Inclusion** in Hegotá. Frame Transaction remains separately scheduled. EIP-7805 is also absent from [Glamsterdam’s scheduled set](https://eips.ethereum.org/EIPS/eip-7773#eips-scheduled-for-inclusion). Hegotá’s activation rows remain empty.
 
+The [December 15 follow-up](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md) distinguishes the draft’s fork-choice consequences from execution validity. A missing eligible transaction must fit within gas and size limits. This design change does not put FOCIL back into Hegotá.
+
 The [29 November review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) preserves the earlier assignment. The new decision concerns this fork; it does not settle a future fork’s scope or invalidate inclusion lists as a research concept. `inclusionlist.eth` remains a semantic anchor, not a deployment claim.
 
 The registry status is **eip-active** because the terminology and mechanism family have active specification relevance. This registry status should not be read as mainnet activation, official Ethereum endorsement, or a guarantee that scheduled fork content will be deployed. The Hegotá decision is an upstream source fact recorded separately from Vortik's registry status.

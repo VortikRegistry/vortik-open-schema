@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-12-11
+## Current follow-up — 2026-12-15
+
+The revised EIP-7805 draft tests omitted transactions against gas and size limits. Fork choice can favor the empty branch without invalidating the beacon block. FOCIL remains declined for Hegotá. See the [source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md).
+
+## Previous follow-up — 2026-12-11
 
 [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) now puts FOCIL under Declined for Inclusion in Hegotá. EIP-7805 remains Draft; Frame Transaction remains scheduled separately. The Hegotá activation table is still empty. See the [December 11 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-11.md).
 

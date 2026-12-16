@@ -1,0 +1,1018 @@
+{
+  "repository": "ethpandaops/glamsterdam-devnets",
+  "base": "0ff9c3ad592c7dd466907bc82f7778f65c4a23c0",
+  "head": "076348e0b50fab0cc7251bf5bfe57df076f301c4",
+  "total_commits": 62,
+  "files": [
+    {
+      "filename": ".github/workflows/hive-devnet-5.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": ".github/workflows/syncoor-devnet-8.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": ".sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": ".tool-versions",
+      "status": "modified"
+    },
+    {
+      "filename": "README.md",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-0/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-1/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-10/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-11/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-12/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-2/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-3/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-4/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-5/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-6/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-7/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/all/all.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/all/all.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/all/images.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/besu.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/bootnode.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/erigon.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/ethereum_node.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/ethrex.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/geth.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/nethermind.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/nimbusel.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/reth.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-8/group_vars/teku.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/devnet-9/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/hsf-0/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/all/00-defaults.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/all/all.sops.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/all/all.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/all/images.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/all/ingress.sops.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/besu.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/blobber.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/bootnode.sops.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/bootnode.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/buildoor.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/dns_server.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/erigon.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/ethereum_node.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/ethrex.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/geth.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/grandine.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/lighthouse.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/lodestar.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/nethermind.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/nimbus.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/nimbusel.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/prysm.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/reth.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/teku.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/tx_fuzz_blobs.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/tx_fuzz_txs.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/xatu.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/group_vars/xatu_sentry.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/host_vars/buildoor-teku-nethermind-1.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/host_vars/localhost",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/host_vars/lodestar-erigon-1.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/hsf-1/inventory.ini",
+      "status": "added"
+    },
+    {
+      "filename": "ansible/inventories/msf-1/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/msf-2/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/pbt-1/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/sepsf-1/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/inventories/sepsf-2/group_vars/all/ingress.sops.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/playbook.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "ansible/requirements.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/assertoor/.helmignore",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-cannon/.helmignore"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/assertoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/assertoor/Chart.yaml",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-cannon/Chart.yaml"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/assertoor/charts/assertoor-1.2.0.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/assertoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/authenticatoor/.helmignore",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-cl-mimicry/.helmignore"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/authenticatoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/authenticatoor/Chart.yaml",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-cl-mimicry/Chart.yaml"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/authenticatoor/charts/authenticatoor-0.2.0.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/authenticatoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/buildoor/.helmignore",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-mimicry/.helmignore"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/buildoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/buildoor/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/buildoor/charts/buildoor-overview-0.0.1.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/buildoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/checkpointz/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/checkpointz/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/checkpointz/Chart.yaml",
+      "status": "renamed",
+      "previous_filename": "kubernetes/devnet-8/xatu-mimicry/Chart.yaml"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/checkpointz/charts/checkpointz-0.1.3.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/checkpointz/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/config/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/config/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/config/templates/ingress.config.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/config/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/charts/dora-1.0.12.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/endpoints-cl.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/endpoints-el.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dora/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/charts/dugtrio-0.0.8.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/templates/deny.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/dugtrio/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/erpc/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/erpc/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/erpc/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/erpc/charts/erpc-0.0.4.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/erpc/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/charts/powfaucet-1.3.2.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/templates/basic-auth.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet-agents/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet/charts/powfaucet-1.3.2.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/faucet/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/charts/forkmon-0.1.5.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/templates/debug-deny.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forkmon/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forky/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forky/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forky/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forky/charts/forky-0.2.0.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/forky/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/homepage/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/homepage/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/homepage/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/homepage/charts/testnet-homepage-0.2.3.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/homepage/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/slashoor/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/slashoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/slashoor/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/slashoor/charts/slashoor-0.1.0.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/slashoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/spamoor/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/spamoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/spamoor/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/spamoor/charts/spamoor-1.0.1.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/spamoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-server/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-server/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-server/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-server/charts/syncoor-server-0.0.1.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-server/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-web/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-web/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-web/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-web/charts/syncoor-web-0.0.1.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/syncoor-web/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/tracoor/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/tracoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/tracoor/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/tracoor/charts/tracoor-single-0.0.5.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes-archive/hsf-1/tracoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/assertoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/authenticatoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/buildoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/checkpointz/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/config/templates/ingress.config.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/config/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dora/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/Chart.lock",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/Chart.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/charts/dugtrio-0.0.6.tgz",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/charts/dugtrio-0.0.8.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/templates/deny.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/dugtrio/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/erpc/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/faucet-agents/templates/basic-auth.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/faucet-agents/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/faucet/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/forkmon/templates/debug-deny.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/forkmon/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/forky/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/homepage/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/slashoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/spamoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/syncoor-server/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/syncoor-web/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/tracoor/values.yaml",
+      "status": "modified"
+    },
+    {
+      "filename": "kubernetes/devnet-8/upgradoor/.helmignore",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/upgradoor/Chart.lock",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/upgradoor/Chart.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/upgradoor/charts/upgradoor-0.2.0.tgz",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/upgradoor/values.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cannon/Chart.lock",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cannon/charts/xatu-cannon-0.2.2.tgz",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cannon/values.yaml",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cl-mimicry/Chart.lock",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cl-mimicry/charts/xatu-cl-mimicry-0.0.2.tgz",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-cl-mimicry/values.yaml",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-mimicry/Chart.lock",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-mimicry/charts/xatu-mimicry-0.0.7.tgz",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/devnet-8/xatu-mimicry/values.yaml",
+      "status": "removed"
+    },
+    {
+      "filename": "kubernetes/secrets.sops.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "md/hsf-1-launch-runsheet.md",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/bootstrap_nodes.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/bootstrap_nodes.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/config.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/deposit_contract.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/deposit_contract_block.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/deposit_contract_block_hash.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/el_enrs.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/enodes.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/genesis.json",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/genesis.ssz",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/genesis_validators_root.txt",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/metadata/validator_names.yaml",
+      "status": "added"
+    },
+    {
+      "filename": "network-configs/hsf-1/parsed/parsedConsensusGenesis.json",
+      "status": "added"
+    },
+    {
+      "filename": "requirements.txt",
+      "status": "modified"
+    },
+    {
+      "filename": "scripts/shadowfork-ethrex-firewall.sh",
+      "status": "modified"
+    },
+    {
+      "filename": "scripts/shadowfork-pregenesis-check.sh",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-0/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-1/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-10/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-11/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-12/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-2/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-3/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-4/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-5/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-6/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-7/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-8/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/devnet-9/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/hsf-0/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/hsf-1/ansible_inventory.tmpl",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/cloudflare.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/digitalocean.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/firewall.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/hetzner.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/main.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/nodes.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/outputs.tf",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/hsf-1/ssh_config.tmpl",
+      "status": "added"
+    },
+    {
+      "filename": "terraform/msf-1/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/msf-2/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/pbt-1/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/sepsf-1/cloudflare.tf",
+      "status": "modified"
+    },
+    {
+      "filename": "terraform/sepsf-2/cloudflare.tf",
+      "status": "modified"
+    }
+  ]
+}

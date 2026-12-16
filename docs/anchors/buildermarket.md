@@ -16,7 +16,7 @@ Vortik retains `builder` as the canonical term and `deprecated` as the classific
 
 ## Current protocol context
 
-**Reviewed: 2026-09-30.** [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732) defines a builder role, payload bids, proposer payments, and reveal duties. [EIP-8282](https://eips.ethereum.org/EIPS/eip-8282) defines builder deposit, top-up, and exit request paths. Both are in Review and Scheduled for Inclusion in Glamsterdam under [EIP-7773](https://eips.ethereum.org/EIPS/eip-7773).
+**Reviewed: 2026-12-15.** [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732) defines a builder role, payload bids, proposer payments, and reveal duties. [EIP-8282](https://eips.ethereum.org/EIPS/eip-8282) defines builder deposit, top-up, and exit request paths. Both are in Last Call and Scheduled for Inclusion in Glamsterdam under [EIP-7773](https://eips.ethereum.org/EIPS/eip-7773).
 
 These designs make particular duties explicit at the protocol level. They preserve builder bidding and do not establish that builder competition is declining or merely historical. Scheduled inclusion is separate from network activation.
 

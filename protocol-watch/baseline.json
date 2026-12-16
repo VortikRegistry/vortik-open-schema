@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-11-19",
-  "note": "Review: docs/research/protocol-watch-alert-176-review-2026-11-19.md and docs/research/protocol-freshness-2026-11-19.md. Four fingerprints changed: Gloas P2P, the Glamsterdam meta EIP, builder requests and the devnet repository. Seven other fingerprints are unchanged. Source review does not verify activation, runtime health or a mainnet date.",
+  "reviewed_through": "2026-12-15",
+  "note": "Review: docs/research/protocol-watch-alert-176-review-2026-12-15.md. Ten of eleven fingerprints changed since November 19. EIP-7732 is unchanged. The Hoodi activation observation is documented separately; no mainnet date is inferred.",
   "sources": [
     {
       "id": "eip-7732",
@@ -10,48 +10,48 @@
     },
     {
       "id": "eip-7773-glamsterdam-meta",
-      "fingerprint": "a78ab57b16c8bcccec0175667f75115a8dc18971",
-      "status": "Review"
+      "fingerprint": "937c8bd90f16f4cd140de5fa32a5913ff966dbc7",
+      "status": "Last Call"
     },
     {
       "id": "eip-7805-focil",
-      "fingerprint": "0a3955d9e8772b7666f560402b2d81ae032a3d06",
+      "fingerprint": "4cb16f55ecb24d368d8f8a907b25857c34e9277e",
       "status": "Draft"
     },
     {
       "id": "eip-7928-bal",
-      "fingerprint": "3c4d4ad300e4946303db45710bba02cfb836f9eb",
+      "fingerprint": "f823dbe1ce77da58ddbcc4138293bb5c708178c4",
       "status": "Last Call"
     },
     {
       "id": "eip-8081-hegota-meta",
-      "fingerprint": "3e65690f78221f358d980cbb33ea843e21bc9e7d",
+      "fingerprint": "2f9a1e645b7e91941a8d4b7734ac6c2023272465",
       "status": "Draft"
     },
     {
       "id": "eip-8282-builder-requests",
-      "fingerprint": "0a763f9f61f2fa96dbafb1ecc66059c27e245407",
+      "fingerprint": "d3416340b391d9c4c8af46142ee88dc527445d3d",
       "status": "Last Call"
     },
     {
       "id": "ethereum-org-glamsterdam-roadmap",
-      "fingerprint": "b229c9a3a238605e10434d8775634c0a40c30121"
+      "fingerprint": "45697d13eb73d837fbbd403d8be6cd20c9238a47"
     },
     {
       "id": "consensus-gloas-beacon-chain",
-      "fingerprint": "f6d01d30ee8d29a4f30f9024872d389b4d1bb571"
+      "fingerprint": "be4a2eca705a365fa9ad8a51522e45eba9b3da13"
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "672419f577092cf586388cebcaaefbde27268c8f"
+      "fingerprint": "341da31ee7eccf0066ef725114dec800e867c926"
     },
     {
       "id": "glamsterdam-devnets-head",
-      "fingerprint": "0ff9c3ad592c7dd466907bc82f7778f65c4a23c0"
+      "fingerprint": "076348e0b50fab0cc7251bf5bfe57df076f301c4"
     },
     {
       "id": "hoodi-consensus-config",
-      "fingerprint": "884ff8091fc767e8c31a93911d95149aed897e0f"
+      "fingerprint": "d15db761fe9aee84966afe1068b67150d4f86645"
     }
   ]
 }

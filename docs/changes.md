@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-15 — Protocol Watch follow-up
+
+The [eleven-source review](research/protocol-watch-alert-176-review-2026-12-15.md) distinguishes EIP-7773 Last Call from a mainnet schedule and records the Gloas, builder deposit, FOCIL and BAL clarifications. Updated the affected references and the comparison baseline. New evidence can now appear in an open alert without repeating an unchanged report.
+
 ## 2026-12-15 — Glamsterdam active on Hoodi
 
 The [Hoodi review](research/protocol-freshness-2026-12-15.md) identifies a finalized Gloas block at slot 4595712. Only the Hoodi status changes in the network tables. EIP-7773 remains schedule evidence, not proof of finality.
