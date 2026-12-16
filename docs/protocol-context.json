@@ -2,21 +2,21 @@
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
   "reviewed_at": "2026-12-15",
-  "scope": "15 December 2026: checked the Hoodi activation block against Dora and the Beacon API. Only the Glamsterdam/Hoodi activation status changed. The 11 December review covers the selected EIP states and fork assignments. Earlier notes and the separate proposal catalog retain their own dates.",
+  "scope": "15 December 2026: reviewed the eleven Protocol Watch sources and the Hoodi activation evidence. EIP-7773 is in Last Call; its review deadline is not a mainnet date. The December 11 review covers the other selected proposal states. The November 19 catalog is a separate metadata snapshot.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/protocol-freshness-2026-12-15.md",
+  "review_path": "research/protocol-watch-alert-176-review-2026-12-15.md",
   "anchors": [
     {
       "id": "epbs",
       "ens": "epbs.eth",
       "display_term": "ePBS",
       "context_kind": "protocol",
-      "summary": "EIP-7732 separates proposer and builder duties. EIP-8282 defines builder deposit, top-up and exit requests.",
-      "boundary": "The Foundation reports Sepolia activation. On Hoodi, the first Gloas block at slot 4595712 was finalized. EIP-7773 records the schedule, not finality. Its mainnet row is blank.",
+      "summary": "EIP-7732 separates proposer and builder duties. EIP-8282 defines deposit, top-up and exit requests. Consensus requires the 0xB0 withdrawal prefix for both deposits and top-ups.",
+      "boundary": "Sepolia activation was reported by the Foundation. Hoodi’s first Gloas block was finalized at slot 4595712. EIP-7773 is in Last Call. Its December 31 review deadline is not a mainnet date; that row is blank.",
       "anchor_path": "anchors/epbs.md",
       "sources_path": "schemas/epbs/1.0-draft/sources.md",
       "source_refs": [
@@ -46,7 +46,7 @@
       "ens": "inclusionlist.eth",
       "display_term": "FOCIL / inclusion lists",
       "context_kind": "protocol",
-      "summary": "EIP-7805 specifies fork-choice enforcement of inclusion lists and remains Draft. FOCIL was declined for Hegotá.",
+      "summary": "EIP-7805 remains Draft. It proposes fork-choice constraints on execution payloads: a missing eligible transaction must fit within gas and size limits to count against the payload. FOCIL was declined for Hegotá.",
       "boundary": "EIP-8081 lists FOCIL as Declined for Inclusion and Frame Transaction as Scheduled for Inclusion. Hegotá has no recorded time for Sepolia, Hoodi or mainnet. This decision does not assign FOCIL to another fork.",
       "anchor_path": "anchors/inclusionlist.md",
       "sources_path": "schemas/inclusionlist/0.1-draft/sources.md",
@@ -113,7 +113,7 @@
       "ens": "buildermarket.eth",
       "display_term": "Builders",
       "context_kind": "editorial",
-      "summary": "EIP-7732 distinguishes builder bids, proposer payments and payload reveal. The Gloas P2P spec distinguishes a proposer considering a higher bid locally from peers forwarding it within a stake-based limit.",
+      "summary": "EIP-7732 distinguishes bids, proposer payments and payload reveal. Gloas separates local consideration of higher bids from forwarding. Peers ignore early bids for gossip and limit forwarding by stake.",
       "boundary": "The registry's deprecated label applies to its broad abstraction, not to the existence of builders or builder competition.",
       "anchor_path": "anchors/buildermarket.md",
       "sources_path": "schemas/buildermarket/0.1-research/sources.md",
@@ -181,7 +181,7 @@
       "display_term": "Order flow auctions",
       "context_kind": "application",
       "summary": "MEV-Share is a documented order flow auction design operating outside Ethereum consensus.",
-      "boundary": "FOCIL provides separate inclusion constraints. Its scheduling alone establishes no trend in order flow auction adoption.",
+      "boundary": "FOCIL was declined for Hegotá. That fork decision says nothing about adoption of order flow auctions.",
       "anchor_path": "anchors/orderflowauction.md",
       "sources_path": "schemas/orderflowauction/0.1-research/sources.md",
       "source_refs": [
@@ -471,7 +471,7 @@
     },
     {
       "id": "glamsterdam-meta",
-      "title": "EIP-7773: Hardfork Meta - Glamsterdam",
+      "title": "EIP-7773: Hardfork Meta - Glamsterdam (Last Call)",
       "url": "https://eips.ethereum.org/EIPS/eip-7773"
     },
     {
@@ -531,8 +531,8 @@
     },
     {
       "id": "gloas-bid-gossip",
-      "title": "Ethereum consensus specification: Gloas P2P, reviewed November 19",
-      "url": "https://github.com/ethereum/consensus-specs/blob/6ea84333433a840fbd534f8ebbe9dd5e1b599115/specs/gloas/p2p-interface.md"
+      "title": "Gloas P2P: bid timing and forwarding, reviewed December 15",
+      "url": "https://github.com/ethereum/consensus-specs/blob/ca97b3d0a31d40af10f3ea8278f596d368e294df/specs/gloas/p2p-interface.md"
     },
     {
       "id": "eip-8141",

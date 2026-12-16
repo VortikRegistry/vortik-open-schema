@@ -99,7 +99,7 @@ Curated references and source notes should be placed in the protected section be
 
 ## Source Notes
 
-**Reviewed: 2026-09-30.** EIP-7732 and EIP-8282 are in Review and Scheduled for Inclusion in Glamsterdam. The builder remains a concrete protocol role in these designs; builder bidding and competition are not declared obsolete by ePBS.
+**Reviewed: 2026-12-15.** EIP-7732 and EIP-8282 are in Last Call and Scheduled for Inclusion in Glamsterdam. The builder remains a concrete protocol role in these designs; builder bidding and competition are not declared obsolete by ePBS.
 
 Vortik's retained `deprecated` classification concerns its broad market abstraction and ENS-to-canonical naming model. It is an editorial registry classification, not an Ethereum deprecation notice or evidence that builder competition is declining. The sources define specific roles and interfaces; they do not establish an official `buildermarket.eth` namespace.
 <!-- MANUAL-SOURCES:END -->

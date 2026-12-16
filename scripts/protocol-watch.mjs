@@ -122,6 +122,11 @@ export function compareBaseline(baseline, observed) {
 }
 
 export function formatReport({ observedAt, baseline, changes }) {
+  // Only the evidence matters for delivery, not the run time or retrieval order.
+  const evidence = changes.map(({ id, previous, current }) =>
+    [id, previous?.fingerprint ?? null, current.fingerprint]
+  ).sort(([a], [b]) => a.localeCompare(b, "en"));
+  const marker = `<!-- protocol-watch:${sha256Text(JSON.stringify(evidence))} -->`;
   const lines = ["# Protocol Watch Alert", "", `Observed at: \`${observedAt}\``, `Baseline reviewed through: \`${baseline.reviewed_through}\``, "", "This issue is an evidence alert only. A reviewer must determine whether upstream changes require source-note, anchor, registry, feed, map, or documentation updates. Any resulting changes belong in a separate reviewed PR. The watcher does not mutate canonical registry state, accept its baseline, or auto-merge.", "", "## Changed primary sources", ""];
   for (const change of changes) {
     const current = change.current;
@@ -133,7 +138,7 @@ export function formatReport({ observedAt, baseline, changes }) {
     lines.push(`  - source: ${current.source_url}`);
   }
   lines.push("", "## Required human gate", "", "1. Inspect the upstream diff and primary-source context.", "2. Decide whether Vortik public claims or semantic state are stale.", "3. If needed, update source notes and affected public artifacts in a separate reviewed PR.", "4. Update `protocol-watch/baseline.json` only after that review.", "5. Require `npm run check:public-safety` and `npm run validate` to pass before merge.", "");
-  return lines.join("\n");
+  return [...lines, marker, ""].join("\n");
 }
 
 export async function runProtocolWatch({ config, baseline, fetchImpl = globalThis.fetch, token = process.env.GITHUB_TOKEN, timeoutMs = DEFAULT_TIMEOUT_MS }) {

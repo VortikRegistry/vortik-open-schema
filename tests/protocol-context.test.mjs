@@ -73,7 +73,7 @@ test("unreviewed historical fork context stays null instead of becoming not depl
 test("Hoodi evidence pins one slot and block root, not the providers' domains", async () => {
   const { anchor, related_forks } = getAnchorContext(snapshot, "epbs");
   const fork = related_forks.find(f => f.name === "Glamsterdam");
-  const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
+  const review = await readFile(new URL("../docs/research/protocol-freshness-2026-12-15.md", import.meta.url), "utf8");
   const root = "0x258342a85880c503bb754909dba5ba5ef4d52776efe9990427646996acdb0cfc";
   const records = [
     ["hoodi-activation-slot", "https://dora.hoodi.ethpandaops.io/slot/4595712"],
@@ -92,7 +92,7 @@ test("Hoodi evidence pins one slot and block root, not the providers' domains", 
   }
 });
 
-test("static Hoodi card and explorer fallback point to the same activation evidence", async () => {
+test("static Hoodi card cites block evidence and separates Last Call from the activation table", async () => {
   const [home, explorer] = await Promise.all(["index.html", "app.html"].map(
     path => readFile(new URL(`../docs/${path}`, import.meta.url), "utf8")
   ));
@@ -104,8 +104,10 @@ test("static Hoodi card and explorer fallback point to the same activation evide
   assert.match(card, /finalized/);
   assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#activation"));
   assert.ok(card.includes("no mainnet date"));
-  assert.ok(home.includes(`Hoodi reviewed ${snapshot.reviewed_at}`));
-  for (const page of [card, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
+  assert.match(card, /EIP-7773<\/a> is in Last Call/);
+  assert.ok(card.includes("/docs/research/protocol-freshness-2026-12-15.md"));
+  assert.ok(home.includes(`Protocol context · reviewed ${snapshot.reviewed_at}`));
+  for (const page of [home, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
   assert.ok(explorer.includes(`id="reviewedDate">${snapshot.reviewed_at}</strong>`));
 });
 
@@ -128,9 +130,7 @@ test("homepage FOCIL example still reflects the cited review and empty activatio
     assert.equal(network?.status, "not_scheduled", `Revisit the homepage activation claim for ${name}`);
     assert.equal(network.activation_at, null);
   }
-  // The later Hoodi-only observation did not re-review the FOCIL decision.
-  assert.ok(card.includes('datetime="2026-12-11"'));
-  assert.ok(home.includes("/docs/research/protocol-freshness-2026-12-11.md"));
+  assert.ok(card.includes(`datetime="${snapshot.reviewed_at}"`));
 });
 
 test("research concepts and related EIPs do not acquire an anchor activation state", () => {

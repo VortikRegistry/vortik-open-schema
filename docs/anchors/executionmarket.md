@@ -1,5 +1,7 @@
 # Execution Market
 
+> 15 December follow-up: [BAL access versus balance changes](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md) and [Hoodi activation](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md).
+
 > 29 November follow-up: [which gas costs change for contracts](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md) and [the Hoodi schedule](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md). The earlier conceptual review and this term's classification are unchanged.
 
 

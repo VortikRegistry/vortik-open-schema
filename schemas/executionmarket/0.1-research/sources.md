@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-11-29
+## Current follow-up — 2026-12-15
+
+EIP-7928 distinguishes accessing the fee recipient from recording a balance change. At zero priority fee, the recipient still appears in a block access list for a block containing transactions. Hoodi activation is now verified separately. See the [source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md).
+
+## Previous follow-up — 2026-11-29
 
 Read the [EIP-8037/8038 compatibility cases](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md) for the limits of gas-based metering, fixed-limit factory deployment and the distinction between creating and accessing state. The [network review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-11-29.md) documents the new Hoodi schedule separately; neither proposal defines an execution-market object.
 

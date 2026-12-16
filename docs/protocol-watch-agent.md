@@ -32,7 +32,8 @@ The scheduled GitHub Actions workflow runs every six hours, may be dispatched ma
 3. If nothing changed, exit without repository writes.
 4. If a source changed, write `protocol-watch/candidate.json` and `protocol-watch/report.md` in the runner workspace.
 5. Open a single issue titled `Protocol watch alert — upstream change detected` and retain the current report in the run summary.
-6. Suppress another alert while an issue with that exact title, created by the repository owner or GitHub Actions bot, is open. An issue from another author cannot suppress delivery. A full 1,000-issue inventory fails closed rather than assuming no alert exists.
+6. Reuse an open issue with that exact title from the owner or GitHub Actions bot. Compare the report's marker with the latest trusted marker in the last 50 comments, falling back to the original post if history is complete. The marker hashes the sorted source IDs and previous/current fingerprints, not the observation time. A different set, including a reversion, gets one new comment. Identical evidence is silent. Older unmarked alerts get a first marked update. Human notes and the original post are never overwritten.
+7. Reports from other accounts cannot suppress delivery. If the inventory of 1,000 issues is exhausted without a match, or history is incomplete with no recent trusted marker, stop with an error instead of guessing. Inspect the run summary before retrying.
 
 The issue is evidence only. A reviewer must inspect the upstream diff and decide whether Vortik is stale. Any source-note, public-artifact or baseline changes belong in a separate reviewed PR. The watcher does not advance the baseline or close the issue automatically; CI remains the merge gate for resulting changes.
 

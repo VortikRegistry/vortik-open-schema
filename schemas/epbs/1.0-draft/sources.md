@@ -94,6 +94,8 @@ Curated references and source notes should be placed in the protected section be
 
 ## Current follow-up — 2026-12-15
 
+The [Protocol Watch review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md) covers Gloas bid timing and the EIP-7773 Last Call deadline. [EIP-8282](https://eips.ethereum.org/EIPS/eip-8282#locked-funds) specifies a 0xB0 credential prefix for deposits and top-ups. A request can be accepted on the execution layer but ignored by consensus for a wrong prefix, permanently locking the principal.
+
 The [Hoodi block review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md) matches [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) to the finalized Gloas block returned by the Beacon API. This confirms testnet activation, not a mainnet date.
 
 ## Previous follow-up — 2026-12-11
