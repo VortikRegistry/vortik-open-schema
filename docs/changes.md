@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-18 — Gloas Mainnet schedule
+
+The [Mainnet configuration review](research/protocol-watch-alert-186-review-2026-12-18.md) records Gloas as scheduled, not active. Updated the site, explorer, protocol context and ePBS references without changing canonical registry data.
+
 ## 2026-12-15 — Protocol Watch follow-up
 
 The [eleven-source review](research/protocol-watch-alert-176-review-2026-12-15.md) distinguishes EIP-7773 Last Call from a mainnet schedule and records the Gloas, builder deposit, FOCIL and BAL clarifications. Updated the affected references and the comparison baseline. New evidence can now appear in an open alert without repeating an unchanged report.

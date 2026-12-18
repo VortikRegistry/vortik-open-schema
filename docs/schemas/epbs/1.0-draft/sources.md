@@ -92,7 +92,11 @@ Curated references and source notes should be placed in the protected section be
 
 <!-- MANUAL-SOURCES:START -->
 
-## Current follow-up — 2026-12-15
+## Current follow-up — 2026-12-18
+
+The [v1.7.0 Mainnet consensus configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml) schedules Gloas for **26 January 2027 at 14:40:23 UTC**, epoch **505600** (slot **16179200**). This is a schedule, not observed Mainnet activation. See the [December 18 source review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-186-review-2026-12-18.md).
+
+## Previous follow-up — 2026-12-15
 
 The [Protocol Watch review](https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-176-review-2026-12-15.md) covers Gloas bid timing and the EIP-7773 Last Call deadline. [EIP-8282](https://eips.ethereum.org/EIPS/eip-8282#locked-funds) specifies a 0xB0 credential prefix for deposits and top-ups. A request can be accepted on the execution layer but ignored by consensus for a wrong prefix, permanently locking the principal.
 

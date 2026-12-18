@@ -50,8 +50,11 @@ test("Sepolia and the finalized Gloas block on Hoodi do not imply mainnet activa
   }
   const mainnet = fork.activations.find((entry) => entry.network === "Mainnet");
   assert.deepEqual(mainnet, {
-    network: "Mainnet", status: "not_scheduled", activation_at: null, epoch: null, slot: null
+    network: "Mainnet", status: "scheduled", activation_at: "2027-01-26T14:40:23Z", epoch: 505600, slot: 16179200
   });
+  assert.equal(mainnet.slot, mainnet.epoch * 32);
+  assert.ok(fork.source_refs.includes("gloas-mainnet-config"));
+  assert.ok(getAnchorContext(snapshot, "epbs").anchor.source_refs.includes("gloas-mainnet-config"));
 
   // The corrected Hegotá meta EIP leaves every activation row empty.
   // Declining FOCIL does not change the network schedule.
@@ -103,7 +106,10 @@ test("static Hoodi card cites block evidence and separates Last Call from the ac
   assert.ok(card.includes(`https://dora.hoodi.ethpandaops.io/slot/${hoodi.slot}`));
   assert.match(card, /finalized/);
   assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#activation"));
-  assert.ok(card.includes("no mainnet date"));
+  const mainnet = snapshot.forks.find(f => f.name === "Glamsterdam").activations.find(a => a.network === "Mainnet");
+  assert.ok(card.includes(`datetime="${mainnet.activation_at}"`));
+  assert.ok(card.includes(snapshot.sources.find(s => s.id === "gloas-mainnet-config").url));
+  assert.match(card, /not observed Mainnet activation/);
   assert.match(card, /EIP-7773<\/a> is in Last Call/);
   assert.ok(card.includes("/docs/research/protocol-freshness-2026-12-15.md"));
   assert.ok(home.includes(`Protocol context · reviewed ${snapshot.reviewed_at}`));
@@ -130,7 +136,7 @@ test("homepage FOCIL example still reflects the cited review and empty activatio
     assert.equal(network?.status, "not_scheduled", `Revisit the homepage activation claim for ${name}`);
     assert.equal(network.activation_at, null);
   }
-  assert.ok(card.includes(`datetime="${snapshot.reviewed_at}"`));
+  assert.ok(card.includes('datetime="2026-12-15"'), "Retain the separate date of the FOCIL source review");
 });
 
 test("research concepts and related EIPs do not acquire an anchor activation state", () => {
@@ -189,12 +195,12 @@ test("activation requires a date while unknown and unscheduled states require ex
     change(data);
   });
   assert.throws(() => assertProtocolContext(scheduled((data) => { data.forks[0].activations[0].activation_at = null; }), registry), /contract/);
-  assert.throws(() => assertProtocolContext(mutate((data) => { data.forks[0].activations[2].activation_at = "2026-10-06T13:53:36Z"; }), registry), /contract/);
-  assert.throws(() => assertProtocolContext(mutate((data) => { delete data.forks[0].activations[2].activation_at; }), registry), /contract/);
+  assert.throws(() => assertProtocolContext(mutate((data) => { data.forks[1].activations[2].activation_at = "2026-10-06T13:53:36Z"; }), registry), /contract/);
+  assert.throws(() => assertProtocolContext(mutate((data) => { delete data.forks[1].activations[2].activation_at; }), registry), /contract/);
   assert.throws(() => assertProtocolContext(scheduled((data) => { data.forks[0].activations[0].status = "active"; }), registry), /future activation cannot be active/);
   assert.throws(() => assertProtocolContext(scheduled((data) => { data.reviewed_at = "2026-10-08"; }), registry), /scheduled date predates review/);
   assert.throws(() => assertProtocolContext(scheduled((data) => { data.forks[0].activations[0].slot += 1; }), registry), /epoch and slot/);
-  const unknown = mutate((data) => { data.forks[0].activations[2].status = "unverified"; });
+  const unknown = mutate((data) => { data.forks[1].activations[2].status = "unverified"; });
   assert.doesNotThrow(() => assertProtocolContext(unknown, registry));
 });
 

@@ -31,17 +31,17 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 ## Independent facts
 
-| Field | Meaning | Example in the December 15 snapshot |
+| Field | Meaning | Example in the December 18 snapshot |
 | --- | --- | --- |
-| `reviewed_at` | Date of this editorial source review | `2026-12-15` |
+| `reviewed_at` | Date of this editorial source review | `2026-12-18` |
 | `registry.last_updated` | Date of the referenced canonical registry | `2026-09-13` |
 | `anchors[].context_kind` | Vortik's description of the source context | `protocol`, `research`, `application`, or `editorial` |
 | `eips[].document_status` | Status on the EIP document | FOCIL: `Draft` |
 | `eips[].fork.assignment` | Assignment in the cited fork meta EIP | FOCIL: `declined` for Hegotá |
-| `forks[].activations[].status` | Network state supported by reviewed evidence | Glamsterdam/Sepolia: `active`; Hoodi: `active` |
-| `forks[].activations[].activation_at` | Explicit UTC activation time, if recorded | Hoodi: `2026-12-15T19:12:24Z`; mainnet: `null` |
+| `forks[].activations[].status` | Network state supported by reviewed evidence | Glamsterdam/Sepolia: `active`; Hoodi: `active`; Mainnet: `scheduled` |
+| `forks[].activations[].activation_at` | Explicit UTC activation time, if recorded | Hoodi: `2026-12-15T19:12:24Z`; Mainnet: `2027-01-26T14:40:23Z` |
 
-Sepolia is `active` because the Foundation reported the transition. Hoodi is `active` because the [December 15 check](research/protocol-freshness-2026-12-15.md) identified the finalized Gloas block at the activation slot. Mainnet stays `not_scheduled`: its row in EIP-7773 is blank. The calendar alone never promotes a network to `active`.
+Sepolia is `active` because the Foundation reported the transition. Hoodi is `active` because the [December 15 check](research/protocol-freshness-2026-12-15.md) identified the finalized Gloas block at the activation slot. Mainnet is `scheduled` in the [v1.7.0 configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml), although the separately maintained EIP-7773 row was still blank at review. The calendar alone never promotes a network to `active`.
 
 An EIP being `Draft` does not determine whether it is scheduled. A scheduled fork feature is not automatically active on mainnet. An anchor's `eip_refs` are contextual references: a related EIP does not standardize an entire umbrella term or assign a fork status to an ENS name. `getAnchorContext` preserves the names `related_eips` and `related_forks` for this reason.
 

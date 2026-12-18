@@ -1,14 +1,14 @@
 {
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
-  "reviewed_at": "2026-12-15",
-  "scope": "15 December 2026: reviewed the eleven Protocol Watch sources and the Hoodi activation evidence. EIP-7773 is in Last Call; its review deadline is not a mainnet date. The December 11 review covers the other selected proposal states. The November 19 catalog is a separate metadata snapshot.",
+  "reviewed_at": "2026-12-18",
+  "scope": "18 December 2026: reviewed the Gloas Mainnet schedule and the changes reported in Protocol Watch #186. The December 15 sources cover Hoodi activation and prior proposal reviews. The November 19 catalog is a separate metadata snapshot.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/protocol-watch-alert-176-review-2026-12-15.md",
+  "review_path": "research/protocol-watch-alert-186-review-2026-12-18.md",
   "anchors": [
     {
       "id": "epbs",
@@ -16,7 +16,7 @@
       "display_term": "ePBS",
       "context_kind": "protocol",
       "summary": "EIP-7732 separates proposer and builder duties. EIP-8282 defines deposit, top-up and exit requests. Consensus requires the 0xB0 withdrawal prefix for both deposits and top-ups.",
-      "boundary": "Sepolia activation was reported by the Foundation. Hoodi’s first Gloas block was finalized at slot 4595712. EIP-7773 is in Last Call. Its December 31 review deadline is not a mainnet date; that row is blank.",
+      "boundary": "Sepolia activation was reported by the Foundation and Hoodi’s first Gloas block was finalized at slot 4595712. The v1.7.0 consensus configuration schedules Mainnet Gloas for 26 January 2027 at 14:40:23 UTC. A configured schedule is not observed activation. The EIP-7773 Last Call deadline is not the fork date.",
       "anchor_path": "anchors/epbs.md",
       "sources_path": "schemas/epbs/1.0-draft/sources.md",
       "source_refs": [
@@ -34,7 +34,8 @@
         "hoodi-gloas-config",
         "acdc-193",
         "hoodi-activation-slot",
-        "hoodi-activation-block"
+        "hoodi-activation-block",
+        "gloas-mainnet-config"
       ],
       "eip_refs": [
         7732,
@@ -364,7 +365,8 @@
         "hoodi-gloas-config",
         "acdc-193",
         "hoodi-activation-slot",
-        "hoodi-activation-block"
+        "hoodi-activation-block",
+        "gloas-mainnet-config"
       ],
       "activations": [
         {
@@ -383,10 +385,10 @@
         },
         {
           "network": "Mainnet",
-          "status": "not_scheduled",
-          "activation_at": null,
-          "epoch": null,
-          "slot": null
+          "status": "scheduled",
+          "activation_at": "2027-01-26T14:40:23Z",
+          "epoch": 505600,
+          "slot": 16179200
         }
       ]
     },
@@ -573,6 +575,11 @@
       "id": "hoodi-activation-block",
       "title": "Hoodi Beacon API: Gloas block by root",
       "url": "https://ethereum-hoodi-beacon-api.publicnode.com/eth/v2/beacon/blocks/0x258342a85880c503bb754909dba5ba5ef4d52776efe9990427646996acdb0cfc"
+    },
+    {
+      "id": "gloas-mainnet-config",
+      "title": "Consensus specs v1.7.0: Gloas Mainnet configuration and gas-limit schedule",
+      "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml"
     }
   ]
 }
