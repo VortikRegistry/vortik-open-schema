@@ -12,6 +12,8 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
+[18 December 2026: Gloas Mainnet schedule in consensus v1.7.0](./research/protocol-watch-alert-186-review-2026-12-18.md).
+
 [15 December 2026: Protocol Watch — Glamsterdam Last Call and client-facing changes](./research/protocol-watch-alert-176-review-2026-12-15.md).
 
 [15 December 2026: finalized Gloas block on Hoodi](./research/protocol-freshness-2026-12-15.md).
