@@ -106,15 +106,34 @@ test("static Hoodi card cites block evidence and separates Last Call from the ac
   assert.ok(card.includes(`https://dora.hoodi.ethpandaops.io/slot/${hoodi.slot}`));
   assert.match(card, /finalized/);
   assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#activation"));
-  const mainnet = snapshot.forks.find(f => f.name === "Glamsterdam").activations.find(a => a.network === "Mainnet");
-  assert.ok(card.includes(`datetime="${mainnet.activation_at}"`));
-  assert.ok(card.includes(snapshot.sources.find(s => s.id === "gloas-mainnet-config").url));
-  assert.match(card, /not observed Mainnet activation/);
+  assert.ok(card.includes('href="#glamsterdam"'));
   assert.match(card, /EIP-7773<\/a> is in Last Call/);
   assert.ok(card.includes("/docs/research/protocol-freshness-2026-12-15.md"));
   assert.ok(home.includes(`Protocol context · reviewed ${snapshot.reviewed_at}`));
   for (const page of [home, explorer]) assert.ok(page.includes(`/docs/${snapshot.review_path}"`));
   assert.ok(explorer.includes(`id="reviewedDate">${snapshot.reviewed_at}</strong>`));
+});
+
+test("static Glamsterdam schedule matches the reviewed Mainnet configuration, not the Hoodi observation", async () => {
+  const home = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  const card = home.match(/<aside\b[^>]*\bid="glamsterdam"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert.ok(card, "The schedule must be available without JavaScript");
+  const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
+  const mainnet = fork.activations.find(a => a.network === "Mainnet");
+  const config = snapshot.sources.find(s => s.id === "gloas-mainnet-config");
+  assert.equal(mainnet.status, "scheduled");
+  assert.match(card, /not yet active on Mainnet/);
+  assert.ok(card.includes(`href="${config.url}"`));
+  assert.ok(card.includes(`datetime="${mainnet.activation_at}"`));
+  const utc = new Date(mainnet.activation_at);
+  const visible = card.replace(/<[^>]+>/g, "");
+  assert.ok(visible.includes(utc.toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })));
+  assert.ok(visible.includes(utc.toISOString().slice(11, 19) + " UTC"));
+  assert.ok(visible.includes(`Epoch ${mainnet.epoch}`) && visible.includes(`Slot ${mainnet.slot}`));
+  assert.ok(card.includes(`datetime="${snapshot.reviewed_at}"`));
+  assert.ok(card.includes('href="#hoodi-schedule"'));
+  const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
+  assert.ok(review.includes(config.url) && review.includes("200,000,000") && visible.includes("200,000,000"));
 });
 
 test("homepage FOCIL example still reflects the cited review and empty activation table", async () => {
