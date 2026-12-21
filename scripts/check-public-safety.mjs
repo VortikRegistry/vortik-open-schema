@@ -241,29 +241,37 @@ for (const sample of SAFE_REGRESSION_SAMPLES) {
 const files = [...new Set(SCAN_TARGETS.flatMap(collectFiles))].sort();
 const findings = [];
 
-// These two exact, source-pinned metadata fields describe protocol resource
-// costs. They are upstream public text, not private commercial material. Keep
-// the exception bounded to these fields; new upstream wording needs review.
+// Reviewed protocol costs and tender rules, copied from official metadata.
+// New source commits or wording require a new review.
+const CATALOG_SOURCES = {
+  eips: { prefix: 'eip', repository: 'ethereum/EIPs', commit: '992090a66ce687fc95d1cc4755745247205da8e3' },
+  ercs: { prefix: 'erc', repository: 'ethereum/ERCs', commit: '5b768841e1cad79d3e105cea89b89a9a63d20d74' },
+};
 const CATALOG_PROTOCOL_METADATA = [
-  { number: 7609, field: 'description', text: 'Improve the efficiency of TLOAD/TSTORE by decreasing the base cost and introducing a superlinear pricing model.' },
-  { number: 7915, field: 'title', text: 'Adaptive mean reversion blob pricing' },
+  { source: 'eips', number: 7609, field: 'description', text: 'Improve the efficiency of TLOAD/TSTORE by decreasing the base cost and introducing a superlinear pricing model.' },
+  { source: 'eips', number: 7915, field: 'title', text: 'Adaptive mean reversion blob pricing' },
+  { source: 'ercs', number: 8469, field: 'description', text: 'Awards competitive task tenders between agents through a commit-reveal procedure with pluggable pricing rules' },
 ];
 
 function reviewedCatalogLines(relative, text) {
   const allowed = new Set();
   if (relative !== 'docs/ethereum-catalog.json') return allowed;
   const catalog = JSON.parse(text);
-  const commit = 'b055feec322fbc37e9d77a393a50b3ff56b31c92';
-  if (catalog.contract !== 'vortik.ethereum-catalog/1.0.0'
-    || !catalog.sources?.some((source) => source.id === 'eips'
-      && source.repository === 'ethereum/EIPs' && source.commit === commit)) return allowed;
+  if (catalog.contract !== 'vortik.ethereum-catalog/1.0.0') return allowed;
   for (const record of CATALOG_PROTOCOL_METADATA) {
+    const { prefix, repository, commit } = CATALOG_SOURCES[record.source];
+    const directory = record.source.toUpperCase();
+    if (!catalog.sources?.some((source) => source.id === record.source
+      && source.repository === repository && source.commit === commit && source.directory === directory)) continue;
     const proposal = catalog.proposals?.find((entry) => entry.number === record.number);
-    if (proposal?.id === `eip-${record.number}` && proposal.source_ref === 'eips'
-      && proposal.commit === commit && proposal.path === `EIPS/eip-${record.number}.md`
-      && proposal.url === `https://eips.ethereum.org/EIPS/eip-${record.number}`
+    const id = `${prefix}-${record.number}`;
+    if (proposal?.id === id && proposal.source_ref === record.source
+      && proposal.commit === commit && proposal.path === `${directory}/${id}.md`
+      && proposal.url === `https://${record.source}.ethereum.org/${directory}/${id}`
       && proposal[record.field] === record.text) {
-      allowed.add(`${JSON.stringify(record.field)}: ${JSON.stringify(record.text)},`);
+      const line = `${JSON.stringify(record.field)}: ${JSON.stringify(record.text)},`;
+      // Never extend an exception to another entry that repeats this field.
+      if (text.indexOf(line) === text.lastIndexOf(line)) allowed.add(line);
     }
   }
   return allowed;

@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-21 — proposal catalog, homepage and Protocol Watch
+
+The [catalog import](ethereum-catalog.md#changes-since-november-19) adds 98 proposals without removing any. Search now shows EIP-7773 in Last Call. The homepage highlights the [Mainnet schedule](index.html#glamsterdam) separately from Hoodi finality. Protocol Watch now compares against the two Gloas documents reviewed for [alert #186](research/protocol-watch-alert-186-review-2026-12-18.md).
+
 ## 2026-12-18 — Gloas Mainnet schedule
 
 The [Mainnet configuration review](research/protocol-watch-alert-186-review-2026-12-18.md) records Gloas as scheduled, not active. Updated the site, explorer, protocol context and ePBS references without changing canonical registry data.

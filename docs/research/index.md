@@ -1,5 +1,6 @@
 # Vortik Registry research notes index
 
+- [Proposal catalog: 98 additions and 11 status changes — 21 December 2026](../ethereum-catalog.md#changes-since-november-19)
 - [Protocol Watch #186: Gloas Mainnet schedule — 18 December 2026](protocol-watch-alert-186-review-2026-12-18.md)
 - [Protocol Watch #176: Glamsterdam Last Call, Gloas and FOCIL — 15 December 2026](protocol-watch-alert-176-review-2026-12-15.md)
 - [Glamsterdam on Hoodi: the first Gloas block was finalized — 15 December 2026](protocol-freshness-2026-12-15.md)

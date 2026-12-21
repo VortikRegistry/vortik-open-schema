@@ -12,6 +12,8 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
+[21 December 2026: catalog import and metadata changes](./ethereum-catalog.md#changes-since-november-19).
+
 [18 December 2026: Gloas Mainnet schedule in consensus v1.7.0](./research/protocol-watch-alert-186-review-2026-12-18.md).
 
 [15 December 2026: Protocol Watch — Glamsterdam Last Call and client-facing changes](./research/protocol-watch-alert-176-review-2026-12-15.md).
@@ -22,7 +24,7 @@ They are not Ethereum protocol specifications.
 
 [29 November: how the network configuration established the Hoodi date](./research/protocol-freshness-2026-11-29.md).
 
-[19 November — earlier planning window and latest catalog import](./research/protocol-freshness-2026-11-19.md).
+[19 November — earlier planning window and catalog import](./research/protocol-freshness-2026-11-19.md).
 
 Original [September 30 review of all 12 anchors, Glamsterdam, Hegotá, and ENSv2](./research/protocol-freshness-2026-09-30.md).
 
