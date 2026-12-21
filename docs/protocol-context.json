@@ -2,7 +2,7 @@
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
   "reviewed_at": "2026-12-18",
-  "scope": "18 December 2026: reviewed the Gloas Mainnet schedule and the changes reported in Protocol Watch #186. The December 15 sources cover Hoodi activation and prior proposal reviews. The November 19 catalog is a separate metadata snapshot.",
+  "scope": "18 December 2026: reviewed the Gloas Mainnet schedule and the changes reported in Protocol Watch #186. The December 15 sources cover Hoodi activation and prior proposal reviews. The proposal catalog has its own metadata import date, independent of this review.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",

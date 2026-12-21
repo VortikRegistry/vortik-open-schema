@@ -11,7 +11,7 @@ const fullCatalog = JSON.parse(readFileSync(new URL('../docs/ethereum-catalog.js
 const fixture = () => ({
   contract: fullCatalog.contract,
   sources: structuredClone(fullCatalog.sources),
-  proposals: structuredClone(fullCatalog.proposals.filter((entry) => [7609, 7915].includes(entry.number))),
+  proposals: structuredClone(fullCatalog.proposals.filter((entry) => [7609, 7915, 8469].includes(entry.number))),
 });
 
 function scan(catalog, extraFile) {
@@ -42,4 +42,18 @@ test('the exception requires the reviewed source identity and exact file scope',
   wrongPath.proposals[0].path = 'EIPS/eip-1.md';
   assert.equal(scan(wrongPath).status, 1);
   assert.equal(scan(fixture(), 'Adaptive mean reversion blob pricing').status, 1);
+});
+
+test('ERC-8469 metadata requires the reviewed ERC source and cannot be reused elsewhere', () => {
+  const data = fixture();
+  const erc = data.proposals.find((entry) => entry.number === 8469);
+  assert.ok(erc);
+  const changed = structuredClone(data);
+  changed.sources.find((source) => source.id === 'ercs').commit = 'a'.repeat(40);
+  assert.equal(scan(changed).status, 1);
+  const copied = structuredClone(data);
+  copied.proposals[1].description = erc.description;
+  assert.equal(scan(copied).status, 1);
+  erc.description += ' Contact us for pricing.';
+  assert.equal(scan(data).status, 1);
 });

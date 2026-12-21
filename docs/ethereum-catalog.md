@@ -1,25 +1,29 @@
 # Ethereum proposal catalog
 
-The [catalog JSON](ethereum-catalog.json) contains **1,233 unique proposals: 607 EIPs and 626 ERCs**. It copies selected frontmatter fields from every numbered proposal Markdown file in the two official repositories at the commits below. It is independent of Vortik's 12 ENS-style semantic anchors: a proposal does not need a matching naming handle to appear here.
+The [catalog JSON](ethereum-catalog.json) contains **1,331 unique proposals: 631 EIPs and 700 ERCs**. It copies selected frontmatter fields from every numbered proposal Markdown file in the two official repositories at the commits below. It is independent of Vortik's 12 ENS-style semantic anchors: a proposal does not need a matching naming handle to appear here.
 
 Use the [proposal search](research.html) for titles, optional upstream descriptions, proposal numbers, and document filters. The [separate protocol context](protocol-context.md) supplies a smaller, editorially reviewed set of fork assignments and network schedules. The catalog itself makes no activation claim.
 
+## Changes since November 19
+
+The December 21 import adds 24 EIPs and 74 ERCs, with no removals. Among previously indexed proposals, 11 document statuses, three titles and seven descriptions changed. The [Glamsterdam meta-EIP](https://github.com/ethereum/EIPs/blob/992090a66ce687fc95d1cc4755745247205da8e3/EIPS/eip-7773.md) moved from Review to Last Call. [EIP-7732](research.html?q=7732) and [EIP-7928](research.html?q=7928) remain in Last Call. The [Mainnet schedule](research/protocol-watch-alert-186-review-2026-12-18.md) comes from the consensus configuration, not these document statuses.
+
 ## Snapshot provenance
 
-Metadata snapshot reviewed: **2026-11-19**. This date records source selection and metadata extraction, not a technical review of every specification body.
+Metadata snapshot reviewed: **2026-12-21**. This date records source selection and metadata extraction, not a technical review of every specification body.
 
 | Official repository | Pinned commit | Markdown files | Canonical records |
 | --- | --- | ---: | ---: |
-| [ethereum/EIPs](https://github.com/ethereum/EIPs) | [`b055feec322fbc37e9d77a393a50b3ff56b31c92`](https://github.com/ethereum/EIPs/commit/b055feec322fbc37e9d77a393a50b3ff56b31c92) | 972 | 607 |
-| [ethereum/ERCs](https://github.com/ethereum/ERCs) | [`10eca3cea34986aeeac0af98ad061ab8928dc15d`](https://github.com/ethereum/ERCs/commit/10eca3cea34986aeeac0af98ad061ab8928dc15d) | 627 | 626 |
+| [ethereum/EIPs](https://github.com/ethereum/EIPs) | [`992090a66ce687fc95d1cc4755745247205da8e3`](https://github.com/ethereum/EIPs/commit/992090a66ce687fc95d1cc4755745247205da8e3) | 996 | 631 |
+| [ethereum/ERCs](https://github.com/ethereum/ERCs) | [`5b768841e1cad79d3e105cea89b89a9a63d20d74`](https://github.com/ethereum/ERCs/commit/5b768841e1cad79d3e105cea89b89a9a63d20d74) | 701 | 700 |
 
 Both repositories' pinned `LICENSE.md` files specify **CC0 1.0 Universal**. Each catalog source includes its immutable source-tree and license URLs. Each proposal includes its repository reference, path and commit; its `url` points to the official publication site.
 
-All **1,599** Markdown inputs are accounted for:
+All **1,697** Markdown inputs are accounted for:
 
 - 365 EIPs files are `Moved` ERC stubs. Their canonical ERC metadata is used once.
 - ERCs contains a mirror of EIP-1. The indexed metadata matches the canonical EIPs copy, which is used once.
-- The remaining 1,233 records are unique by proposal number. No proposal is excluded because it lacks a Vortik anchor.
+- The remaining 1,331 records are unique by proposal number. No proposal is excluded because it lacks a Vortik anchor.
 - No Markdown file is silently skipped. The generator fails on an unknown filename, unsupported metadata, missing counterpart or conflicting duplicate.
 
 `coverage.duplicate_numbers` lists the 366 numbers represented by a moved stub or mirror. `coverage.excluded_files` is empty. This is coverage of those pinned repository directories, not all Ethereum ideas: unmerged pull requests, research discussions, abandoned unpublished drafts and later commits are outside the snapshot.
@@ -64,11 +68,11 @@ The generator never downloads sources. Prepare local checkouts of the official r
 ```bash
 git clone --filter=blob:none --sparse https://github.com/ethereum/EIPs.git /tmp/vortik-official-EIPs
 git -C /tmp/vortik-official-EIPs sparse-checkout set EIPS
-git -C /tmp/vortik-official-EIPs checkout b055feec322fbc37e9d77a393a50b3ff56b31c92
+git -C /tmp/vortik-official-EIPs checkout 992090a66ce687fc95d1cc4755745247205da8e3
 
 git clone --filter=blob:none --sparse https://github.com/ethereum/ERCs.git /tmp/vortik-official-ERCs
 git -C /tmp/vortik-official-ERCs sparse-checkout set ERCS
-git -C /tmp/vortik-official-ERCs checkout 10eca3cea34986aeeac0af98ad061ab8928dc15d
+git -C /tmp/vortik-official-ERCs checkout 5b768841e1cad79d3e105cea89b89a9a63d20d74
 
 node scripts/generate-ethereum-catalog.mjs \
   --eips /tmp/vortik-official-EIPs \
@@ -80,7 +84,7 @@ The checkouts may require public GitHub reads while being prepared. The generato
 
 The source lock is [`scripts/ethereum-catalog-sources.json`](https://github.com/VortikRegistry/vortik-open-schema/blob/main/scripts/ethereum-catalog-sources.json). Updating it requires a new metadata snapshot review, regeneration, validation and coverage inspection. Do not automatically advance the date or imply live synchronization.
 
-The publication safety check has two exact, commit-bound exceptions for technical metadata fields in EIP-7609 and EIP-7915. When the source lock changes, review those fields against the new pinned source and update their correspondence. Keep the catalog covered by the safety check and retain the proposals.
+The publication safety check recognizes only three reviewed technical fields: the EIP-7609 description, the EIP-7915 title and the ERC-8469 description. Each exception requires the exact text, repository, commit, path and proposal identity. When the source lock changes, review those fields against the new pinned sources. Keep the catalog covered by the safety check and retain the proposals.
 
 ## Validation limits
 

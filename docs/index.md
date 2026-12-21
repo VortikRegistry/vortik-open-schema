@@ -42,6 +42,8 @@ Recommended reading path:
 
 ## Research notes
 
+- [Catalog import — 2026-12-21](ethereum-catalog.md#changes-since-november-19) — 98 additions and 11 changes in document status.
+
 - [Protocol Watch — 2026-12-15](research/protocol-watch-alert-176-review-2026-12-15.md) — EIP-7773 Last Call, Gloas, builder deposits, BALs and FOCIL.
 - [Mainnet schedule review — 2026-12-18](research/protocol-watch-alert-186-review-2026-12-18.md) — Gloas scheduled in the tagged consensus configuration; not yet active.
 - [Hoodi review — 2026-12-15](research/protocol-freshness-2026-12-15.md) — finalized Gloas block at the Hoodi fork boundary.
