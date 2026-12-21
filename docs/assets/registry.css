@@ -70,12 +70,14 @@ input::placeholder { color:#6b796e }
 .button.small { font-size:12px; padding:10px 13px; min-height:40px }
 .button.outline-light { border-color:#547264; color:#f5f8ef }
 .button.outline-light:hover { background:#315848 }
-.search-scope { font-size:.875rem; line-height:1.6; margin:12px 0 0; max-width:530px }
+.search-scope { font-size:.875rem; line-height:1.6; margin:12px 0 0 }
+.search-scope a { white-space:nowrap }
 .search-scope a,.selection-note a { color:var(--green); font-weight:600 }
 .selection-note { max-width:76ch; font-size:1rem; line-height:1.65 }
 .source-trace { min-width:0; padding:clamp(18px,2.5vw,30px); border:1px solid #bdccba; border-radius:12px; background:#edf2e7; box-shadow:7px 7px 0 #e3e9dd }
 .source-trace .eyebrow { margin-bottom:10px; font-size:.875rem }
 .source-trace h2 { font-size:clamp(1.65rem,2.8vw,2.4rem); letter-spacing:-.035em; margin:0 0 10px }
+.source-trace time span { display:block; margin-top:8px; color:var(--green); font:600 1.125rem/1.3 var(--mono); letter-spacing:0 }
 .trace-answer { font-size:1rem; line-height:1.5; margin:0 0 17px }
 .trace-list { margin:0 }
 .trace-list>div { display:grid; grid-template-columns:5.1rem minmax(0,1fr); gap:10px; border-top:1px solid #cbd7c6; padding:10px 0 }
@@ -83,8 +85,7 @@ input::placeholder { color:#6b796e }
 .trace-list dd { margin:0; font-size:.9375rem; line-height:1.5 }
 .source-trace a { color:var(--green) }
 .trace-footer { display:flex; flex-wrap:wrap; gap:4px 15px; align-items:center; margin-top:4px; padding-top:10px; border-top:1px solid #cbd7c6; color:var(--soft); font-size:.875rem }
-.trace-footer a,.trace-compare { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
-.trace-compare { font-size:.9375rem }
+.trace-footer a { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
 .context-strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#eef2e9 }
 .context-strip-inner { display:flex; align-items:center; justify-content:space-between; gap:45px; padding-top:20px; padding-bottom:20px; font-size:12px }
 .context-strip p { margin:0; max-width:745px }
