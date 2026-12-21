@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-12-15",
-  "note": "Review: docs/research/protocol-watch-alert-176-review-2026-12-15.md. Ten of eleven fingerprints changed since November 19. EIP-7732 is unchanged. The Hoodi activation observation is documented separately; no mainnet date is inferred.",
+  "reviewed_through": "2026-12-21",
+  "note": "Review: docs/research/protocol-watch-alert-186-review-2026-12-18.md. Rechecked all eleven sources on December 21. Only the Gloas beacon-chain and P2P fingerprints changed. The gas-limit schedule is configuration, not observed Mainnet activation.",
   "sources": [
     {
       "id": "eip-7732",
@@ -39,11 +39,11 @@
     },
     {
       "id": "consensus-gloas-beacon-chain",
-      "fingerprint": "be4a2eca705a365fa9ad8a51522e45eba9b3da13"
+      "fingerprint": "9902e6143ed58938a1e4a97f622a4dc2a5769a99"
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "341da31ee7eccf0066ef725114dec800e867c926"
+      "fingerprint": "672555aa93369a20e91e956df431cab8a5119879"
     },
     {
       "id": "glamsterdam-devnets-head",
