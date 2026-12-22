@@ -34,6 +34,10 @@ li a {font-size:13px;padding:0 10px;border:1px solid #355462;border-radius:8px;b
 li a:hover {background:#173b44;border-color:var(--jade)}
 li a span {color:var(--jade);font:16px Arial,sans-serif}
 h3 {font-size:clamp(19px,1.68vw,23px);letter-spacing:-.04em;overflow-wrap:anywhere}
+li .profile-link {padding:0;border:0;gap:0;font:inherit;background:none}
+li .profile-link:hover {background:none}
+li .profile-link span {font:inherit}
+.profile-link small {color:var(--jade);font:600 12px system-ui,sans-serif;margin-left:12px;letter-spacing:0}
 aside {background:#10232d;border-radius:12px;padding:24px;margin-bottom:30px}
 aside p {max-width:94ch;margin-top:10px;font-size:14px}
 footer {border-top:1px solid var(--line);color:var(--muted)}

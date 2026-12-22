@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 390" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#1ecbb4" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#1ecbb4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#96ffe8"/><stop offset=".53" stop-color="#2fe5bb"/><stop offset="1" stop-color="#116571"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#85b4bd" opacity=".4"/></pattern>
+    <g id="sheet" stroke="#57ebc8" stroke-linejoin="round">
+      <path fill="#103443" d="M48 104l162 80 162-80v10l-162 80-162-80z"/>
+      <path fill="#0b2a37" d="M48 104l162-80 162 80-162 80z"/>
+      <path opacity=".44" d="M88.5 84l162 80M129 64l162 80M169.5 44l162 80M88.5 124l162-80M129 144l162-80M169.5 164l162-80"/>
+    </g>
+  </defs>
+  <rect width="420" height="390" fill="url(#halo)"/>
+  <rect x="14" y="12" width="392" height="366" fill="url(#dots)"/>
+  <use xlink:href="#sheet" y="164" opacity=".55"/>
+  <use xlink:href="#sheet" y="115" opacity=".83"/>
+  <path d="M48 115v104m324-104v104M210 190v109" stroke="#74ffdf" stroke-dasharray="3 5"/>
+  <use xlink:href="#sheet" y="9"/>
+  <path fill="url(#surface)" stroke="#acfff2" d="M48 113l162-80 162 80-162 80z"/>
+  <path fill="#0b313c" d="M111 111l29-14 70 28 70-28 29 14-99 41z"/>
+  <g fill="#afffed"><circle cx="48" cy="113" r="4"/><circle cx="372" cy="113" r="4"/><circle cx="210" cy="193" r="4"/><circle cx="210" cy="299" r="4"/></g>
+</svg>
