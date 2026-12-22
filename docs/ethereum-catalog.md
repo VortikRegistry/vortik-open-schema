@@ -4,18 +4,22 @@ The [catalog JSON](ethereum-catalog.json) contains **1,331 unique proposals: 631
 
 Use the [proposal search](research.html) for titles, optional upstream descriptions, proposal numbers, and document filters. The [separate protocol context](protocol-context.md) supplies a smaller, editorially reviewed set of fork assignments and network schedules. The catalog itself makes no activation claim.
 
+## December 22 update
+
+The 1,331 proposal numbers are unchanged from December 21. [EIP-4758](research.html?q=4758) moved from Stagnant to Draft, and [ERC-8441](research.html?q=8441) now names ML-KEM-1024 in its description. These are the only changes to proposal metadata apart from the source commits. See the [separate Gloas review](research/glamsterdam-gloas-2026-12-22.md) for EIP-8560.
+
 ## Changes since November 19
 
 The December 21 import adds 24 EIPs and 74 ERCs, with no removals. Among previously indexed proposals, 11 document statuses, three titles and seven descriptions changed. The [Glamsterdam meta-EIP](https://github.com/ethereum/EIPs/blob/992090a66ce687fc95d1cc4755745247205da8e3/EIPS/eip-7773.md) moved from Review to Last Call. [EIP-7732](research.html?q=7732) and [EIP-7928](research.html?q=7928) remain in Last Call. The [Mainnet schedule](research/protocol-watch-alert-186-review-2026-12-18.md) comes from the consensus configuration, not these document statuses.
 
 ## Snapshot provenance
 
-Metadata snapshot reviewed: **2026-12-21**. This date records source selection and metadata extraction, not a technical review of every specification body.
+Metadata snapshot reviewed: **2026-12-22**. This date records source selection and metadata extraction, not a technical review of every specification body.
 
 | Official repository | Pinned commit | Markdown files | Canonical records |
 | --- | --- | ---: | ---: |
-| [ethereum/EIPs](https://github.com/ethereum/EIPs) | [`992090a66ce687fc95d1cc4755745247205da8e3`](https://github.com/ethereum/EIPs/commit/992090a66ce687fc95d1cc4755745247205da8e3) | 996 | 631 |
-| [ethereum/ERCs](https://github.com/ethereum/ERCs) | [`5b768841e1cad79d3e105cea89b89a9a63d20d74`](https://github.com/ethereum/ERCs/commit/5b768841e1cad79d3e105cea89b89a9a63d20d74) | 701 | 700 |
+| [ethereum/EIPs](https://github.com/ethereum/EIPs) | [`643ad71e33f3da8282ef38d7a658d395fdd79086`](https://github.com/ethereum/EIPs/commit/643ad71e33f3da8282ef38d7a658d395fdd79086) | 996 | 631 |
+| [ethereum/ERCs](https://github.com/ethereum/ERCs) | [`c5fab62253ae480beb46e8b3fc2728c1467ae1ba`](https://github.com/ethereum/ERCs/commit/c5fab62253ae480beb46e8b3fc2728c1467ae1ba) | 701 | 700 |
 
 Both repositories' pinned `LICENSE.md` files specify **CC0 1.0 Universal**. Each catalog source includes its immutable source-tree and license URLs. Each proposal includes its repository reference, path and commit; its `url` points to the official publication site.
 
@@ -68,11 +72,11 @@ The generator never downloads sources. Prepare local checkouts of the official r
 ```bash
 git clone --filter=blob:none --sparse https://github.com/ethereum/EIPs.git /tmp/vortik-official-EIPs
 git -C /tmp/vortik-official-EIPs sparse-checkout set EIPS
-git -C /tmp/vortik-official-EIPs checkout 992090a66ce687fc95d1cc4755745247205da8e3
+git -C /tmp/vortik-official-EIPs checkout 643ad71e33f3da8282ef38d7a658d395fdd79086
 
 git clone --filter=blob:none --sparse https://github.com/ethereum/ERCs.git /tmp/vortik-official-ERCs
 git -C /tmp/vortik-official-ERCs sparse-checkout set ERCS
-git -C /tmp/vortik-official-ERCs checkout 5b768841e1cad79d3e105cea89b89a9a63d20d74
+git -C /tmp/vortik-official-ERCs checkout c5fab62253ae480beb46e8b3fc2728c1467ae1ba
 
 node scripts/generate-ethereum-catalog.mjs \
   --eips /tmp/vortik-official-EIPs \

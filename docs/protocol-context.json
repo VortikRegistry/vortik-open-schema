@@ -1,14 +1,14 @@
 {
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
-  "reviewed_at": "2026-12-18",
-  "scope": "18 December 2026: reviewed the Gloas Mainnet schedule and the changes reported in Protocol Watch #186. The December 15 sources cover Hoodi activation and prior proposal reviews. The proposal catalog has its own metadata import date, independent of this review.",
+  "reviewed_at": "2026-12-22",
+  "scope": "22 December 2026: reviewed the Gloas attester slashing rules and rechecked the Mainnet schedule before ACDC #194. The merged specification is distinct from a formal fork assignment or network activation. Earlier reviews cover Sepolia and Hoodi. Catalog metadata is imported separately.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/protocol-watch-alert-186-review-2026-12-18.md",
+  "review_path": "research/glamsterdam-gloas-2026-12-22.md",
   "anchors": [
     {
       "id": "epbs",
@@ -348,6 +348,13 @@
         "source_ref": "glamsterdam-meta"
       },
       "source_ref": "eip-8282"
+    },
+    {
+      "number": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "document_status": "Draft",
+      "fork": null,
+      "source_ref": "eip-8560"
     }
   ],
   "forks": [
@@ -366,7 +373,9 @@
         "acdc-193",
         "hoodi-activation-slot",
         "hoodi-activation-block",
-        "gloas-mainnet-config"
+        "gloas-mainnet-config",
+        "eip-8560",
+        "gloas-attester-rules"
       ],
       "activations": [
         {
@@ -580,6 +589,16 @@
       "id": "gloas-mainnet-config",
       "title": "Consensus specs v1.7.0: Gloas Mainnet configuration and gas-limit schedule",
       "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml"
+    },
+    {
+      "id": "eip-8560",
+      "title": "EIP-8560: Temporarily Disable Attester Slashings",
+      "url": "https://eips.ethereum.org/EIPS/eip-8560"
+    },
+    {
+      "id": "gloas-attester-rules",
+      "title": "Gloas P2P: temporary rules for attester slashings",
+      "url": "https://github.com/ethereum/consensus-specs/blob/80ea799efa9c20682cf47c36df3104cee65d1ef3/specs/gloas/p2p-interface.md"
     }
   ]
 }

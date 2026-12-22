@@ -148,5 +148,7 @@ test("current snapshot accounts for every pinned file and includes ERCs beyond t
   assert.equal(snapshot.proposals.find((entry) => entry.number === 721).title, "Non-Fungible Token Standard");
   assert.equal(snapshot.proposals.find((entry) => entry.number === 7732).status, "Last Call");
   assert.equal(snapshot.proposals.find((entry) => entry.number === 7773).status, "Last Call");
+  assert.equal(snapshot.proposals.find((entry) => entry.id === "eip-4758").status, "Draft");
+  assert.match(snapshot.proposals.find((entry) => entry.id === "erc-8441").description, /ML-KEM-1024/);
   assert.equal(snapshot.proposals.some((entry) => entry.status === "Moved"), false);
 });

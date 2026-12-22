@@ -42,10 +42,11 @@ Recommended reading path:
 
 ## Research notes
 
+- [Gloas and EIP-8560 — 2026-12-22](research/glamsterdam-gloas-2026-12-22.md) — attester slashings and the Mainnet schedule.
+- [Catalog refresh — 2026-12-22](ethereum-catalog.md#december-22-update) — EIP-4758 and ERC-8441.
 - [Catalog import — 2026-12-21](ethereum-catalog.md#changes-since-november-19) — 98 additions and 11 changes in document status.
-
-- [Protocol Watch — 2026-12-15](research/protocol-watch-alert-176-review-2026-12-15.md) — EIP-7773 Last Call, Gloas, builder deposits, BALs and FOCIL.
 - [Mainnet schedule review — 2026-12-18](research/protocol-watch-alert-186-review-2026-12-18.md) — Gloas scheduled in the tagged consensus configuration; not yet active.
+- [Protocol Watch — 2026-12-15](research/protocol-watch-alert-176-review-2026-12-15.md) — EIP-7773 Last Call, Gloas, builder deposits, BALs and FOCIL.
 - [Hoodi review — 2026-12-15](research/protocol-freshness-2026-12-15.md) — finalized Gloas block at the Hoodi fork boundary.
 - [Protocol review — 2026-12-11](research/protocol-freshness-2026-12-11.md) — Hoodi in the official activation table and FOCIL declined for Hegotá.
 - [Contract compatibility: gas readings, deployment limits and storage costs](research/glamsterdam-contract-compatibility-2026-11-29.md).

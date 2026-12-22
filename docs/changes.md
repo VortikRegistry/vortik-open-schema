@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-22 — Gloas attester slashings and protocol monitoring
+
+The [source review](research/glamsterdam-gloas-2026-12-22.md) distinguishes the new Gloas rules from network activation. The homepage and protocol context cover EIP-8560. Protocol Watch now follows its document and the Mainnet configuration directly. The [catalog refresh](ethereum-catalog.md#december-22-update) updates two records without changing the count.
+
 ## 2026-12-21 — proposal catalog, homepage and Protocol Watch
 
 The [catalog import](ethereum-catalog.md#changes-since-november-19) adds 98 proposals without removing any. Search now shows EIP-7773 in Last Call. The homepage highlights the [Mainnet schedule](index.html#glamsterdam) separately from Hoodi finality. Protocol Watch now compares against the two Gloas documents reviewed for [alert #186](research/protocol-watch-alert-186-review-2026-12-18.md).

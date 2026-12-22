@@ -243,3 +243,24 @@ test("local query returns an isolated result and rejects unknown anchors", () =>
   assert.equal(snapshot.eips.find((entry) => entry.number === 7732).document_status, "Last Call");
   assert.throws(() => getAnchorContext(snapshot, "unknown"), /Unknown context anchor/);
 });
+
+test("the static Gloas note distinguishes the merged rule from assignment and activation", async () => {
+  const home = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  const card = home.match(/<article\b[^>]*\bid="eip-8560"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  const proposal = snapshot.eips.find(e => e.number === 8560);
+  assert.equal(proposal.document_status, "Draft");
+  assert.equal(proposal.fork, null);
+  const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
+  for (const id of [proposal.source_ref, "gloas-attester-rules"]) {
+    assert.ok(fork.source_refs.includes(id));
+    assert.ok(card.includes(snapshot.sources.find(s => s.id === id).url));
+  }
+  assert.ok(card.includes(`EIP-8560 · ${proposal.document_status}`));
+  assert.match(card, /until Izar/);
+  assert.match(card, /Proposer slashings would still apply/);
+  assert.ok(card.includes(snapshot.review_path));
+  assert.throws(() => assertProtocolContext(mutate(data => {
+    const source = data.sources.find(s => s.id === "gloas-attester-rules");
+    source.url = source.url.replace(/blob\/[a-f0-9]{40}\//, "blob/master/");
+  }), registry), /source/);
+});

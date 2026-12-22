@@ -244,8 +244,8 @@ const findings = [];
 // Reviewed protocol costs and tender rules, copied from official metadata.
 // New source commits or wording require a new review.
 const CATALOG_SOURCES = {
-  eips: { prefix: 'eip', repository: 'ethereum/EIPs', commit: '992090a66ce687fc95d1cc4755745247205da8e3' },
-  ercs: { prefix: 'erc', repository: 'ethereum/ERCs', commit: '5b768841e1cad79d3e105cea89b89a9a63d20d74' },
+  eips: { prefix: 'eip', repository: 'ethereum/EIPs', commit: '643ad71e33f3da8282ef38d7a658d395fdd79086' },
+  ercs: { prefix: 'erc', repository: 'ethereum/ERCs', commit: 'c5fab62253ae480beb46e8b3fc2728c1467ae1ba' },
 };
 const CATALOG_PROTOCOL_METADATA = [
   { source: 'eips', number: 7609, field: 'description', text: 'Improve the efficiency of TLOAD/TSTORE by decreasing the base cost and introducing a superlinear pricing model.' },

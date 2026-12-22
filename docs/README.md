@@ -12,6 +12,8 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
+[22 December 2026: EIP-8560 and Gloas](./research/glamsterdam-gloas-2026-12-22.md) · [Catalog changes](./ethereum-catalog.md#december-22-update).
+
 [21 December 2026: catalog import and metadata changes](./ethereum-catalog.md#changes-since-november-19).
 
 [18 December 2026: Gloas Mainnet schedule in consensus v1.7.0](./research/protocol-watch-alert-186-review-2026-12-18.md).

@@ -2,7 +2,7 @@
 
 Use the [protocol context JSON](protocol-context.json) to distinguish a concept's meaning, an EIP's document status, its fork assignment, and a network's activation schedule. The [explorer](app.html) presents the same snapshot for people; the JSON is for dashboards, research tools, and local agents.
 
-The dataset covers all 12 registry anchors and ten related EIPs, including BALs, builder requests, frame transactions, execution proofs, BAL sidecars, and gas-accounting changes. EIPs can be useful references without becoming new ENS anchors. This is selected coverage, not a complete Ethereum roadmap.
+The dataset covers all 12 registry anchors and eleven related EIPs, including BALs, builder requests, frame transactions, execution proofs, BAL sidecars, and gas-accounting changes. EIPs can be useful references without becoming new ENS anchors. This is selected coverage, not a complete Ethereum roadmap.
 
 ## Fetch or use locally
 
@@ -31,9 +31,9 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 ## Independent facts
 
-| Field | Meaning | Example in the December 18 snapshot |
+| Field | Meaning | Example in the December 22 snapshot |
 | --- | --- | --- |
-| `reviewed_at` | Date of this editorial source review | `2026-12-18` |
+| `reviewed_at` | Date of this editorial source review | `2026-12-22` |
 | `registry.last_updated` | Date of the referenced canonical registry | `2026-09-13` |
 | `anchors[].context_kind` | Vortik's description of the source context | `protocol`, `research`, `application`, or `editorial` |
 | `eips[].document_status` | Status on the EIP document | FOCIL: `Draft` |
@@ -42,6 +42,8 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 | `forks[].activations[].activation_at` | Explicit UTC activation time, if recorded | Hoodi: `2026-12-15T19:12:24Z`; Mainnet: `2027-01-26T14:40:23Z` |
 
 Sepolia is `active` because the Foundation reported the transition. Hoodi is `active` because the [December 15 check](research/protocol-freshness-2026-12-15.md) identified the finalized Gloas block at the activation slot. Mainnet is `scheduled` in the [v1.7.0 configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml), although the separately maintained EIP-7773 row was still blank at review. The calendar alone never promotes a network to `active`.
+
+[EIP-8560](research/glamsterdam-gloas-2026-12-22.md) is a Draft reflected in the Gloas networking specification. Its `fork` field is null here: this review records the specification change without inferring a formal assignment from it.
 
 An EIP being `Draft` does not determine whether it is scheduled. A scheduled fork feature is not automatically active on mainnet. An anchor's `eip_refs` are contextual references: a related EIP does not standardize an entire umbrella term or assign a fork status to an ENS name. `getAnchorContext` preserves the names `related_eips` and `related_forks` for this reason.
 

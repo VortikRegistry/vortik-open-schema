@@ -34,11 +34,13 @@ The website uses static artifacts from this repository. Searching and comparing 
 
 The [protocol context contract](docs/protocol-context.md) keeps these concepts separate. A source review date is also separate from the canonical registry's last-change date.
 
-## Protocol source follow-up — Hoodi active, Mainnet scheduled (2026-12-18)
+## Protocol source follow-up — Gloas and the Mainnet schedule (2026-12-22)
+
+[What changes for attester slashings?](docs/research/glamsterdam-gloas-2026-12-22.md) The Gloas specification includes EIP-8560. Its document is still Draft. Proposer slashings are unaffected.
 
 Glamsterdam activated on Hoodi on **15 December 2026 at 19:12:24 UTC**. The first Gloas block at [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) was finalized. The Foundation reports that Sepolia activated on 6 October. The [v1.7.0 Mainnet consensus configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml) schedules Gloas for **26 January 2027 at 14:40:23 UTC**, epoch **505600** (slot **16179200**). This is a schedule, not observed Mainnet activation. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
 
-[EIP-7773 is in Last Call](docs/research/protocol-watch-alert-176-review-2026-12-15.md). Its December 31 deadline is for document review. Read the [Mainnet configuration review](docs/research/protocol-watch-alert-186-review-2026-12-18.md), the [Hoodi block review](docs/research/protocol-freshness-2026-12-15.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [21 December catalog](docs/ethereum-catalog.md) contains **1,331 proposals (631 EIPs and 700 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
+[EIP-7773 is in Last Call](docs/research/protocol-watch-alert-176-review-2026-12-15.md). Its December 31 deadline is for document review. Read the [Mainnet configuration review](docs/research/protocol-watch-alert-186-review-2026-12-18.md), the [Hoodi block review](docs/research/protocol-freshness-2026-12-15.md) and the [EIP-8037/8038 contract compatibility cases](docs/research/glamsterdam-contract-compatibility-2026-11-29.md). The [22 December catalog](docs/ethereum-catalog.md) contains **1,331 proposals (631 EIPs and 700 ERCs)**. See the [review history](docs/changes.md) for earlier changes.
 
 ## 30-second developer quickstart
 
