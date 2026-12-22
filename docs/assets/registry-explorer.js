@@ -171,7 +171,7 @@
       const assignments = getEips(entry).map((eip) => `${eipLink(eip)} · ${forkAssignment(eip)}`).join("<br>");
       return `<article class="entry-card${state.selected.has(entry.id) ? " selected" : ""}" id="entry-${escape(entry.id)}">
         <div class="entry-top"><p class="entry-kind">${escape(entry.context_kind)} source context</p><label class="compare-toggle"><input type="checkbox" data-compare="${escape(entry.id)}" ${state.selected.has(entry.id) ? "checked" : ""}><span>Compare<span class="sr-only"> ${escape(entry.display_term)}</span></span></label></div>
-        <h2>${escape(entry.display_term)}</h2><p class="entry-handle">Naming handle · ${escape(entry.ens)}</p>
+        <h2>${escape(entry.display_term)}</h2><p class="entry-handle">Naming handle · ${escape(entry.ens)}${entry.id === "epbs" ? " · " + link("./names/epbs/", "Owner profile") : ""}</p>
         <p class="entry-summary">${escape(entry.summary)}</p>
         <div class="entry-classification"><span>Vortik editorial classification</span><span class="classification">${escape(entry.canonical.classification)}</span></div>
         <dl class="entry-context"><div><dt>Related EIP document status</dt><dd>${eipStates || "No EIP mapped in this review"}</dd></div><div><dt>Related EIP fork assignment</dt><dd>${assignments || "No fork assignment mapped here"}</dd></div></dl>

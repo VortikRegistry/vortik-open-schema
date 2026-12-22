@@ -41,7 +41,7 @@ test("an empty or invalid token cannot load a provider", () => {
 });
 
 test("configured production pages install one fixed provider with SPA tracking disabled", () => {
-  for (const path of ["", "index.html", "names/", "names/index.html", "research.html?q=private-marker", "app.html?compare=epbs,inclusionlist#compare"]) {
+  for (const path of ["", "index.html", "names/", "names/index.html", "names/epbs/", "names/epbs/index.html", "research.html?q=private-marker", "app.html?compare=epbs,inclusionlist#compare"]) {
     const instance = browser({ token: fixtureToken, url: `https://vortikregistry.github.io/vortik-open-schema/${path}` });
     instance.run();
     instance.run();
@@ -128,9 +128,35 @@ test("the portfolio is reachable from each header and from the radar, with priva
   const version = createHash("sha256").update(source).digest("hex").slice(0, 12);
   assert.ok(names.includes("../assets/site-analytics.js?v=" + version));
   assert.ok(names.includes("connect-src https://cloudflareinsights.com;"));
-  for (const path of ["names/?analytics=off", "names/index.html?analytics=off", "names/unknown"]) {
+  for (const path of ["names/?analytics=off", "names/index.html?analytics=off", "names/epbs/?analytics=off", "names/epbs/index.html?analytics=off", "names/epbs/unknown", "names/unknown"]) {
     const instance = browser({url: "https://vortikregistry.github.io/vortik-open-schema/" + path});
     instance.run();
     assert.deepEqual(instance.scripts, []);
   }
+});
+
+test("epbs.eth has one discoverable profile, with independent registration and marketplace links", () => {
+  const read = path => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
+  const root = "https://vortikregistry.github.io/vortik-open-schema/";
+  const url = root + "names/epbs/";
+  for (const page of ["index.html", "app.html"]) assert.ok(read(page).includes('href="./names/epbs/"'));
+  const names = read("names/index.html");
+  assert.match(names, /id="epbs"[^]*?href="\.\/epbs\/"/);
+  for (const path of ["names/", "names/epbs/"]) {
+    assert.equal(read("sitemap.xml").split("<loc>" + root + path + "</loc>").length, 2);
+  }
+  const html = read("names/epbs/index.html");
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+  assert.ok(html.includes('property="og:url" content="' + url + '"'));
+  assert.ok(html.includes('property="og:image" content="' + url + 'preview.png"'));
+  const image = readFileSync(new URL("../docs/names/epbs/preview.png", import.meta.url));
+  assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
+  for (const destination of ["opensea.io/ens/epbs.eth", "grails.app/epbs.eth", "app.ens.domains/epbs.eth"]) {
+    assert.ok(html.includes('href="https://' + destination + '" rel="noreferrer"'));
+  }
+  assert.match(html, /financial interest in epbs\.eth/);
+  const version = createHash("sha256").update(source).digest("hex").slice(0, 12);
+  assert.ok(html.includes("../../assets/site-analytics.js?v=" + version));
+  assert.equal(html.match(/<script\b/g)?.length, 1);
+  assert.doesNotMatch(html, /<form\b|window\.ethereum/);
 });

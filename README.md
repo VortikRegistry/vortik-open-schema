@@ -79,6 +79,8 @@ Read the [system status](docs/system-status.md), [beacon implementation](docs/pu
 
 ## Scope and independence
 
+The maintainer has a financial interest in [epbs.eth](https://vortikregistry.github.io/vortik-open-schema/names/epbs/). The name profile explains the distinction between the ENS registration and Ethereum’s ePBS proposal.
+
 Vortik is maintained independently. It is not an Ethereum Foundation, ENS DAO, ENS Foundation or ENS Labs project. EIPs, specifications and their maintainers remain the authority for protocol behavior.
 
 ENS names here are semantic naming surfaces. They do not establish ownership, availability, protocol authority, institutional endorsement or ENSv2 operational dependency. The curated term set is limited; the independent proposal catalog has its own broader, explicitly recorded coverage. Inclusion in that catalog does not add a canonical Vortik anchor or imply a separate technical review of the complete proposal.
