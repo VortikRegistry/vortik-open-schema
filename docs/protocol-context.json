@@ -2,7 +2,7 @@
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
   "reviewed_at": "2026-12-22",
-  "scope": "22 December 2026: reviewed the Gloas attester slashing rules and rechecked the Mainnet schedule before ACDC #194. The merged specification is distinct from a formal fork assignment or network activation. Earlier reviews cover Sepolia and Hoodi. Catalog metadata is imported separately.",
+  "scope": "ACDC #194 on 22 December 2026 scheduled EIP-8560 for Glamsterdam (Gloas) and EIP-4758 for Hegotá. Both documents remain Draft. The assignments cite the call because EIP-7773 omits EIP-8560 and EIP-8081 still lists EIP-4758 as considered. Mainnet activation is separate.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
@@ -251,6 +251,17 @@
       "source_ref": "eip-1559"
     },
     {
+      "number": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "document_status": "Draft",
+      "fork": {
+        "name": "Hegotá",
+        "assignment": "scheduled",
+        "source_ref": "acdc-194"
+      },
+      "source_ref": "eip-4758"
+    },
+    {
       "number": 7732,
       "title": "Enshrined Proposer-Builder Separation",
       "document_status": "Last Call",
@@ -353,7 +364,11 @@
       "number": 8560,
       "title": "Temporarily Disable Attester Slashings",
       "document_status": "Draft",
-      "fork": null,
+      "fork": {
+        "name": "Glamsterdam",
+        "assignment": "scheduled",
+        "source_ref": "acdc-194"
+      },
       "source_ref": "eip-8560"
     }
   ],
@@ -375,7 +390,9 @@
         "hoodi-activation-block",
         "gloas-mainnet-config",
         "eip-8560",
-        "gloas-attester-rules"
+        "gloas-attester-rules",
+        "acdc-194",
+        "mainnet-config-dec22"
       ],
       "activations": [
         {
@@ -407,7 +424,8 @@
         "hegota-meta",
         "acde-249",
         "acdc-192",
-        "acdc-193"
+        "acdc-193",
+        "acdc-194"
       ],
       "activations": [
         {
@@ -599,6 +617,21 @@
       "id": "gloas-attester-rules",
       "title": "Gloas P2P: temporary rules for attester slashings",
       "url": "https://github.com/ethereum/consensus-specs/blob/80ea799efa9c20682cf47c36df3104cee65d1ef3/specs/gloas/p2p-interface.md"
+    },
+    {
+      "id": "eip-4758",
+      "title": "EIP-4758: Deactivate SELFDESTRUCT",
+      "url": "https://eips.ethereum.org/EIPS/eip-4758"
+    },
+    {
+      "id": "acdc-194",
+      "title": "ACDC #194, December 22: EIP-4758 (08:47) and EIP-8560 (14:24–14:56)",
+      "url": "https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt"
+    },
+    {
+      "id": "mainnet-config-dec22",
+      "title": "Mainnet configuration after ACDC #194",
+      "url": "https://github.com/ethereum/consensus-specs/blob/5a6e0025e51f3d95d10ac6e4b65771af54437213/configs/mainnet.yaml"
     }
   ]
 }

@@ -249,18 +249,38 @@ test("the static Gloas note distinguishes the merged rule from assignment and ac
   const card = home.match(/<article\b[^>]*\bid="eip-8560"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   const proposal = snapshot.eips.find(e => e.number === 8560);
   assert.equal(proposal.document_status, "Draft");
-  assert.equal(proposal.fork, null);
+  assert.equal(proposal.fork.name, "Glamsterdam");
   const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
-  for (const id of [proposal.source_ref, "gloas-attester-rules"]) {
+  for (const id of [proposal.source_ref, "gloas-attester-rules", "acdc-194"]) {
     assert.ok(fork.source_refs.includes(id));
     assert.ok(card.includes(snapshot.sources.find(s => s.id === id).url));
   }
   assert.ok(card.includes(`EIP-8560 · ${proposal.document_status}`));
+  assert.match(card, /ACDC #194<\/a> scheduled EIP-8560 for inclusion in Glamsterdam/);
   assert.match(card, /until Izar/);
-  assert.match(card, /Proposer slashings would still apply/);
+  assert.match(card, /Proposer slashings remain in force/);
   assert.ok(card.includes(snapshot.review_path));
   assert.throws(() => assertProtocolContext(mutate(data => {
     const source = data.sources.find(s => s.id === "gloas-attester-rules");
     source.url = source.url.replace(/blob\/[a-f0-9]{40}\//, "blob/master/");
+  }), registry), /source/);
+});
+
+test("ACDC #194 decisions have a pinned source independent of meta-EIPs and network dates", async () => {
+  const transcript = snapshot.sources.find(s => s.id === "acdc-194");
+  assert.match(transcript.url, /\/blob\/[a-f0-9]{40}\/\.github\/ACDbot\/artifacts\/acdc\/2026-12-22_194\/transcript_corrected\.vtt$/);
+  const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
+  assert.ok(review.includes(transcript.url));
+  assert.ok(review.includes(snapshot.sources.find(s => s.id === "mainnet-config-dec22").url));
+  for (const [number, name, status] of [[8560, "Glamsterdam", "scheduled"], [4758, "Hegotá", "not_scheduled"]]) {
+    const eip = snapshot.eips.find(e => e.number === number);
+    assert.equal(eip.document_status, "Draft");
+    assert.deepEqual(eip.fork, { name, assignment: "scheduled", source_ref: transcript.id });
+    const fork = snapshot.forks.find(f => f.name === name);
+    assert.ok(fork.source_refs.includes(transcript.id));
+    assert.equal(fork.activations.find(a => a.network === "Mainnet").status, status);
+  }
+  assert.throws(() => assertProtocolContext(mutate(data => {
+    data.sources.find(s => s.id === transcript.id).url = "https://github.com/ethereum/pm/issues/2346";
   }), registry), /source/);
 });

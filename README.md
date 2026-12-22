@@ -36,7 +36,7 @@ The [protocol context contract](docs/protocol-context.md) keeps these concepts s
 
 ## Protocol source follow-up — Gloas and the Mainnet schedule (2026-12-22)
 
-[What changes for attester slashings?](docs/research/glamsterdam-gloas-2026-12-22.md) The Gloas specification includes EIP-8560. Its document is still Draft. Proposer slashings are unaffected.
+[What changes for attester slashings?](docs/research/glamsterdam-gloas-2026-12-22.md) ACDC #194 scheduled EIP-8560 for Glamsterdam. The Core document remains Draft. Proposer slashings are unaffected.
 
 Glamsterdam activated on Hoodi on **15 December 2026 at 19:12:24 UTC**. The first Gloas block at [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) was finalized. The Foundation reports that Sepolia activated on 6 October. The [v1.7.0 Mainnet consensus configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml) schedules Gloas for **26 January 2027 at 14:40:23 UTC**, epoch **505600** (slot **16179200**). This is a schedule, not observed Mainnet activation. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
 

@@ -2,7 +2,7 @@
 
 ## 2026-12-22 — Gloas attester slashings and protocol monitoring
 
-The [source review](research/glamsterdam-gloas-2026-12-22.md) distinguishes the new Gloas rules from network activation. The homepage and protocol context cover EIP-8560. Protocol Watch now follows its document and the Mainnet configuration directly. The [catalog refresh](ethereum-catalog.md#december-22-update) updates two records without changing the count.
+The [source review](research/glamsterdam-gloas-2026-12-22.md) distinguishes the new Gloas rules from network activation. The homepage reports the ACDC #194 decision on EIP-8560. The protocol context also records the decision on EIP-4758. Protocol Watch now follows its document and the Mainnet configuration directly. The [catalog refresh](ethereum-catalog.md#december-22-update) updates three records without changing the count.
 
 ## 2026-12-21 — proposal catalog, homepage and Protocol Watch
 

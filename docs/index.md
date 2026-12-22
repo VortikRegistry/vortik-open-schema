@@ -43,7 +43,7 @@ Recommended reading path:
 ## Research notes
 
 - [Gloas and EIP-8560 — 2026-12-22](research/glamsterdam-gloas-2026-12-22.md) — attester slashings and the Mainnet schedule.
-- [Catalog refresh — 2026-12-22](ethereum-catalog.md#december-22-update) — EIP-4758 and ERC-8441.
+- [Catalog refresh — 2026-12-22](ethereum-catalog.md#december-22-update) — EIP-4758, EIP-8560 and ERC-8441.
 - [Catalog import — 2026-12-21](ethereum-catalog.md#changes-since-november-19) — 98 additions and 11 changes in document status.
 - [Mainnet schedule review — 2026-12-18](research/protocol-watch-alert-186-review-2026-12-18.md) — Gloas scheduled in the tagged consensus configuration; not yet active.
 - [Protocol Watch — 2026-12-15](research/protocol-watch-alert-176-review-2026-12-15.md) — EIP-7773 Last Call, Gloas, builder deposits, BALs and FOCIL.

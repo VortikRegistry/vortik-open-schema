@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
   "reviewed_through": "2026-12-22",
-  "note": "Review: docs/research/glamsterdam-gloas-2026-12-22.md. Two Gloas files and the devnet head changed. Added EIP-8560 and the Mainnet configuration. No activation inferred.",
+  "note": "Review: docs/research/glamsterdam-gloas-2026-12-22.md. After ACDC #194, EIP-8560 changed classification and block requirements. Mainnet configuration added Izar parameters. Gloas schedule unchanged.",
   "sources": [
     {
       "id": "eip-7732",
@@ -51,12 +51,12 @@
     },
     {
       "id": "eip-8560",
-      "fingerprint": "251e7556a102237af609f67afb0a139065de9cf4",
+      "fingerprint": "fb9fe36c0b3eca9f8bc3bd0304dc5574b2f06ca1",
       "status": "Draft"
     },
     {
       "id": "mainnet-consensus-config",
-      "fingerprint": "49ba1c8dd6b47a45ecebabff7062b67f3b2d4ae8"
+      "fingerprint": "bec434af39a99e7cc1d9b7e5eace9a37c56645c6"
     },
     {
       "id": "hoodi-consensus-config",
