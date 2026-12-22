@@ -9,7 +9,9 @@
     "/vortik-open-schema/",
     "/vortik-open-schema/index.html",
     "/vortik-open-schema/research.html",
-    "/vortik-open-schema/app.html"
+    "/vortik-open-schema/app.html",
+    "/vortik-open-schema/names/",
+    "/vortik-open-schema/names/index.html"
   ]);
 
   if (!/^[a-f0-9]{32}$/i.test(SITE_TOKEN)) return;

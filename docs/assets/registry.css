@@ -562,3 +562,40 @@ input::placeholder {color:var(--soft);opacity:1}
   .hero .intro {max-width:100%}
   .hero-search .search-symbol {display:none}
 }
+
+/* Keep the owner portfolio separate from protocol decisions. */
+.names-link {
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  min-height:44px;gap:10px;padding:10px 17px;background:#42e5bd;color:#071b21;
+  text-decoration:none;font-weight:700;font-size:14px;border-radius:9px;
+}
+.names-link:hover {background:#9affdf;color:#071b21}
+.names-panel {
+  background:radial-gradient(ellipse at 90% 115%,#15524d,transparent 63%),#091b26;
+  border:1px solid #294956;color:#f1fbff;border-radius:16px;padding:32px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.names-panel h2 {font-size:clamp(26px,3vw,38px);margin:0 0 10px}
+.names-panel p {color:#c4d6e0;margin:0}
+.names-panel .eyebrow {color:#65ebc9;margin-bottom:10px}
+.name-links {display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:10px}
+.name-links a {display:inline-flex;align-items:center;min-height:44px;color:#60edcc;font:600 14px var(--mono)}
+.name-links a:hover {color:white}
+@media(max-width:1080px){
+  .site-header .header-row {flex-wrap:wrap;gap:6px 14px;padding:12px 0 4px}
+  .site-header .header-row nav {order:3;width:100%;justify-content:space-between;gap:4px}
+  .site-header .names-link {margin-left:auto}
+  .site-header .header-row #theme {margin-left:0}
+  .names-panel {flex-direction:column;align-items:start;padding:24px;gap:12px}
+}
+@media(max-width:600px){
+  .site-header .brand-subtitle {display:none}
+  .site-header .header-row {column-gap:8px}
+  .site-header .names-link {padding:8px 12px;gap:6px;font-size:13px}
+  .names-panel {padding:20px}
+  .names-panel .names-link {width:100%}
+}
+@media(max-width:365px){
+  .site-header .brand {gap:5px;font-size:15px}
+  .site-header .names-link {padding-inline:9px}
+}

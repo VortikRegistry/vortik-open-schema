@@ -41,7 +41,7 @@ test("an empty or invalid token cannot load a provider", () => {
 });
 
 test("configured production pages install one fixed provider with SPA tracking disabled", () => {
-  for (const path of ["", "index.html", "research.html?q=private-marker", "app.html?compare=epbs,inclusionlist#compare"]) {
+  for (const path of ["", "index.html", "names/", "names/index.html", "research.html?q=private-marker", "app.html?compare=epbs,inclusionlist#compare"]) {
     const instance = browser({ token: fixtureToken, url: `https://vortikregistry.github.io/vortik-open-schema/${path}` });
     instance.run();
     instance.run();
@@ -113,5 +113,24 @@ test("all three user entry pages load the analytics adapter once and explain mea
     assert.match(html, /traffic-measurement\.md/);
     assert.match(html, /href="https:\/\/x\.com\/VortikRegistry"/);
     assert.equal(html.includes("static.cloudflareinsights.com"), false);
+  }
+});
+
+test("the portfolio is reachable from each header and from the radar, with private views supported", () => {
+  const read = path => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
+  for (const path of ["index.html", "research.html", "app.html"]) {
+    assert.match(read(path).split("</header>")[0], /href="\.\/names\/" class="names-link">ENS Names/);
+  }
+  const home = read("index.html");
+  assert.match(home, /id="signals"[^]*?id="portfolio-title"[^]*?id="map"/);
+  const names = read("names/index.html");
+  for (const [, id] of home.matchAll(/href="\.\/names\/#([a-z]+)"/g)) assert.ok(names.includes('id="' + id + '"'));
+  const version = createHash("sha256").update(source).digest("hex").slice(0, 12);
+  assert.ok(names.includes("../assets/site-analytics.js?v=" + version));
+  assert.ok(names.includes("connect-src https://cloudflareinsights.com;"));
+  for (const path of ["names/?analytics=off", "names/index.html?analytics=off", "names/unknown"]) {
+    const instance = browser({url: "https://vortikregistry.github.io/vortik-open-schema/" + path});
+    instance.run();
+    assert.deepEqual(instance.scripts, []);
   }
 });

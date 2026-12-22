@@ -1,22 +1,24 @@
 # Traffic measurement and evidence limits
 
-Prepared 2026-10-08; configuration updated **2026-10-17 UTC**. Website analytics is **configured** with the maintainer-supplied public Web Analytics site token in `assets/site-analytics.js`. Publishing this configuration enables collection on the supported production pages, subject to the opt-outs below. Publication evidence comes from the Pages workflow's deployed-byte verification. **Provider receipt was confirmed on 2026-10-17 UTC** by a maintainer-supplied dashboard capture for the registered hostname. This confirms that the provider received page-view data; it does not identify the event as the controlled test load, establish traffic from external people, or verify every page and metric. Operational counts are kept outside this public repository. Historical page views cannot be reconstructed by adding a collector later.
+Prepared 2026-10-08; configuration updated **2026-12-22 UTC**. Website analytics is **configured** with the maintainer-supplied public Web Analytics site token in `assets/site-analytics.js`. Publishing this configuration enables collection on the supported production pages, subject to the opt-outs below. Publication evidence comes from the Pages workflow's deployed-byte verification. **Provider receipt was confirmed on 2026-10-17 UTC** by a maintainer-supplied dashboard capture for the registered hostname. This confirms that the provider received page-view data; it does not identify the event as the controlled test load, establish traffic from external people, or verify every page and metric. Operational counts are kept outside this public repository. Historical page views cannot be reconstructed by adding a collector later.
 
 ## Three different signals
 
 | Surface | Measurement | Limit |
 | --- | --- | --- |
-| GitHub Pages website | Configured Cloudflare Web Analytics on home, proposal search and curated explorer | Provider receipt confirmed from maintainer-supplied dashboard evidence; measured page loads are not verified people |
+| GitHub Pages website | Configured Cloudflare Web Analytics on home, proposal search, curated explorer and owner portfolio | Provider receipt confirmed from maintainer-supplied dashboard evidence; measured page loads are not verified people |
 | A2A Reception | Existing Cloud Run request logs and sanitized Reception events | Includes automation, tests and retries; requests and events must not be added together |
 | Human contact | Voluntary visit to the maintainer's X profile | A link click does not prove a message, response or completed conversation |
 
 GitHub repository traffic is separate from GitHub Pages traffic. No website counter is inferred from repository views, CI runs or functional tests.
 
+The owner portfolio joined measurement on 22 December 2026. In Cloudflare Web Analytics, check both `/vortik-open-schema/names/` and `/vortik-open-schema/names/index.html`. The historical dashboard confirmation predates this addition. Page views do not establish marketplace clicks, offers or completed transactions.
+
 ## Optional website collector
 
 Cloudflare documents Web Analytics as free and usable without moving DNS or proxying the site. It requires a maintainer-controlled Cloudflare account and the site's public ingestion token. No Cloud Run service, database or scheduled task is required for this integration.
 
-The loader is restricted to the production origin and four explicit paths. It honors browser Do Not Track and Global Privacy Control, and skips pages opened with `analytics=off`. Search and explorer URL updates preserve that option, including when reloading or copying the current view. It applies only to pages whose URL includes it; it is not a persistent browser preference and ordinary links to other pages do not propagate it. Local previews and other hosts cannot load the collector. The loader installs at most one provider script and uses `spa: false`, so search/filter history changes are not deliberately recorded as additional navigations. No custom search, contact-click or message events are sent by Vortik.
+The loader is restricted to the production origin and six explicit paths. It honors browser Do Not Track and Global Privacy Control, and skips pages opened with `analytics=off`. Search and explorer URL updates preserve that option, including when reloading or copying the current view. It applies only to pages whose URL includes it; it is not a persistent browser preference and ordinary links to other pages do not propagate it. Local previews and other hosts cannot load the collector. The loader installs at most one provider script and uses `spa: false`, so search/filter history changes are not deliberately recorded as additional navigations. No custom search, contact-click or message events are sent by Vortik.
 
 Cloudflare states that its beacon does not use cookies or browser storage, and that query strings are not logged. Its RUM processing receives the network source address and discards it at the edge; this is not a claim that there is no third-party data processing. On eligible production page loads, page and performance data are sent to Cloudflare. Ad blockers, opted-out browsers, sampling and failed delivery can affect totals. Its visits metric is not an exact count of distinct humans.
 
