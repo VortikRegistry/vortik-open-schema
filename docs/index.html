@@ -22,34 +22,39 @@
   <meta name="twitter:description" content="Find a term. Separate research from upgrade plans. Follow the primary sources. An independent, open-source Ethereum reference.">
   <meta name="twitter:image" content="https://vortikregistry.github.io/vortik-open-schema/assets/social-preview.png">
   <meta name="twitter:image:alt" content="Vortik Registry — Understand the term. Check the source. Independent Ethereum reference.">
-  <meta name="theme-color" content="#183d33">
+  <meta name="theme-color" content="#09171f">
   <link rel="icon" href="./assets/vortik-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/registry.css">
   <script src="./assets/site-analytics.js?v=d94091489b76" defer></script>
+  <script src="./assets/interface.js?v=24e82324dea1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-row">
       <a class="brand" href="./" aria-label="Vortik Registry home"><span class="brand-mark" aria-hidden="true">V</span><span>VORTIK<span class="brand-subtitle">Ethereum semantic registry</span></span></a>
-      <nav aria-label="Main navigation"><a href="./research.html">Ethereum search</a><a href="./app.html">Registry</a><a href="#developers">Build with it</a><a class="nav-source" href="https://github.com/VortikRegistry/vortik-open-schema">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Main navigation"><a href="./research.html">Search</a><a href="./app.html">Registry</a><a href="#developers">Developers</a><a href="./#signals">Radar</a><a href="./#map">Map</a><a class="nav-source" href="https://github.com/VortikRegistry/vortik-open-schema">GitHub <span aria-hidden="true">↗</span></a></nav><button type="button" id="theme" hidden aria-label="Switch theme">☼</button>
     </div>
   </header>
   <main id="main">
+    <div class="sky"><canvas id="art" width="1080" height="760" aria-hidden="true"></canvas>
     <section class="container hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent · open source · source grounded</p>
-        <h1>Understand the term.<br><span>Check the source.</span></h1>
-        <p class="intro">Search Ethereum’s EIP and ERC proposals. For 12 coordination terms, trace what was proposed, which upgrade includes it and what the sources confirm on each network.</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent Ethereum research</p>
+        <h1>Understand Ethereum.<br><span>Trace every source.</span></h1>
+        <p class="intro">Find a proposal, follow upgrade decisions and check what’s active on each network.</p>
         <form class="hero-search" action="./research.html" method="get" role="search">
           <label class="sr-only" for="home-search">Search Ethereum proposal titles, descriptions or numbers</label>
-          <span aria-hidden="true" class="search-symbol">⌕</span>
-          <input id="home-search" name="q" type="search" placeholder="EIP-4844, account abstraction, ENS…" maxlength="160">
+          <span aria-hidden="true" class="search-symbol"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span>
+          <input id="home-search" name="q" type="search" placeholder="EIP, ERC or keyword" maxlength="160">
           <button class="button primary" type="submit">Search <span aria-hidden="true">→</span></button>
         </form>
-        <p class="search-scope">Search 1,331 proposals, including those outside the curated registry. Try <a href="./research.html?q=ERC-20">ERC-20</a>.</p>
+        <p class="search-scope">Search 1,331 proposals &nbsp; <a href="./research.html?q=7732">ePBS</a> &nbsp; <a href="./research.html?q=7805">FOCIL</a> &nbsp; <a href="./research.html?q=ERC-20">ERC-20</a></p>
       </div>
-      <aside class="source-trace" id="glamsterdam" aria-labelledby="glamsterdam-label trace-title">
+    </section></div>
+    <section class="container" id="tracker" hidden aria-label="Ethereum upgrade tracker"></section>
+    <details class="container schedule"><summary>Glamsterdam · Mainnet configuration and sources</summary>
+      <aside class="source-trace container" id="glamsterdam" aria-labelledby="glamsterdam-label trace-title">
         <p class="eyebrow" id="glamsterdam-label">Glamsterdam · Mainnet schedule</p>
         <h2 id="trace-title"><time datetime="2027-01-26T14:40:23Z">26 January 2027 <span>14:40:23 UTC</span></time></h2>
         <p class="trace-answer">The <a href="https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml">v1.7.0 consensus configuration</a> schedules Gloas for this date. It is not yet active on Mainnet.</p>
@@ -63,9 +68,60 @@
           <a href="./protocol-context.json">View network data as JSON</a>
         </div>
       </aside>
+    </details>
+    <section class="container section" id="signals" aria-labelledby="context-title">
+      <div class="section-heading"><div><p class="eyebrow">Protocol context · reviewed 2026-12-22</p><h2 id="context-title">Protocol radar</h2></div><a class="text-link" href="./app.html">Explore all source trails <span aria-hidden="true">→</span></a></div>
+      <div class="switches" id="topics" hidden><button>All</button><button>Decisions</button><button>Networks</button><button>Contracts</button></div>
+      <article class="gloas-note" id="eip-8560" aria-labelledby="attester-title">
+        <p class="eyebrow">22 Dec 2026 · Gloas · <a href="https://eips.ethereum.org/EIPS/eip-8560">EIP-8560 · Draft · Core</a></p>
+        <h3 id="attester-title">Gloas will temporarily disable attester slashings</h3>
+        <p><a href="https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt">ACDC #194</a> scheduled EIP-8560 for inclusion in Glamsterdam. <a href="#glamsterdam">Mainnet activation</a> is scheduled for 26 January 2027.</p>
+        <p>Under the <a href="https://github.com/ethereum/consensus-specs/blob/80ea799efa9c20682cf47c36df3104cee65d1ef3/specs/gloas/p2p-interface.md">Gloas rules</a>, nodes reject blocks containing attester slashings and ignore standalone attester slashings until Izar. Proposer slashings remain in force.</p>
+        <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-gloas-2026-12-22.md">Read the evidence for EIP-8560 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="gloas-note" id="sendall"><p class="eyebrow">22 Dec 2026 · Hegotá · EIP-4758 · Draft</p><h3>SELFDESTRUCT is scheduled to change</h3><p><a href="https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt#L103-L245">ACDC #194</a> scheduled <a href="https://eips.ethereum.org/EIPS/eip-4758">SENDALL</a> for Hegotá. The proposal transfers the balance to the beneficiary and preserves code and storage. No activation date is set.</p></article>
+      <div class="update-grid">
+        <article class="update-card" id="hoodi-schedule">
+          <span class="pill">Glamsterdam · testnet</span>
+          <h3>Glamsterdam is active on Hoodi.</h3>
+          <p>The first Gloas block, at <a href="https://dora.hoodi.ethpandaops.io/slot/4595712">slot 4595712</a>, was proposed on <time datetime="2026-12-15T19:12:24Z">15 December 2026 at 19:12:24 UTC</time> and later finalized. <a href="https://eips.ethereum.org/EIPS/eip-7773#activation">EIP-7773</a> is in Last Call.</p>
+          <p>The <a href="#glamsterdam">Mainnet schedule</a> comes from the consensus configuration. The testnet block only proves what happened on Hoodi.</p>
+          <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md">Check the block evidence <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="update-card" id="contract-compatibility"><span class="pill">Contract compatibility</span><h3>Can two gas readings tell you the cost?</h3><p>Under EIP-8037, the second reading can be higher and some state costs can go uncounted. EIP-8038 changes a different set of costs. What does that mean for a contract that cannot be updated?</p><a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md">Read the compatibility cases <span aria-hidden="true">↗</span></a></article>
+        <aside class="update-card" id="focil-example" aria-labelledby="focil-title">
+          <span class="pill">Hegotá</span>
+          <h3 id="focil-title">Was FOCIL selected for Hegotá?</h3>
+          <p>No. The upgrade decision is <a href="https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion">Declined for inclusion in Hegotá</a>. Under <a href="https://eips.ethereum.org/EIPS/eip-7805">EIP-7805 · Draft</a>, validators would publish lists and builders would have to include eligible transactions that fit.</p>
+          <p>Frame Transaction remains scheduled for inclusion. The <a href="https://eips.ethereum.org/EIPS/eip-8081#activation">activation table</a> lists no dates for Hegotá. Reviewed <time datetime="2026-12-15">15 Dec 2026</time>.</p>
+          <a class="text-link" href="./app.html?compare=epbs,inclusionlist#compare">Compare FOCIL with ePBS <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+      <p class="section-note">For other proposals, <a href="./app.html?q=8146#eips">compare BALs and BAL sidecars</a>. See the <a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/changes.md">history of source reviews and site changes</a>.</p>
     </section>
+    <section class="container section" id="map"><p class="eyebrow">12 curated terms</p><h2>Relationship map</h2><p>Choose a term or proposal to follow its links to a network upgrade.</p><div id="relations"><a href="./app.html#eips">Explore related proposals →</a></div></section>
+    <section class="container section" id="anchors" aria-labelledby="collection-title">
+      <div class="section-heading"><div><p class="eyebrow">The curated registry</p><h2 id="collection-title">Why these 12 terms?</h2></div></div>
+      <p class="selection-note">We track terms that help explain who builds Ethereum blocks, which transactions get included and when results become final. Some entries describe proposals; others explain research or concepts used outside the protocol. Each entry links to the sources for that distinction. <a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/taxonomy-promotion-rules.md">Read the selection criteria</a>.</p>
+      <p class="selection-note">The term comes first. The <code>.eth</code> name beside it identifies the entry; it gives it no protocol authority. The wider proposal search is open to any term in the catalog.</p>
+      <div class="term-directory">
+        <a href="./app.html?q=epbs#entry-epbs"><strong>ePBS</strong><span>epbs.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=FOCIL#entry-inclusionlist"><strong>Inclusion lists / FOCIL</strong><span>inclusionlist.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=commitmentlayer#entry-commitmentlayer"><strong>Commitment</strong><span>commitmentlayer.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=preconflayer#entry-preconflayer"><strong>Preconfirmation</strong><span>preconflayer.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=ssf#entry-ssf"><strong>Single-slot finality</strong><span>fastfinality.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=buildermarket#entry-buildermarket"><strong>Builder</strong><span>buildermarket.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=solverlayer#entry-solverlayer"><strong>Solver</strong><span>solverlayer.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=executionmarket#entry-executionmarket"><strong>Execution</strong><span>executionmarket.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=orderflowauction#entry-orderflowauction"><strong>Order flow auctions</strong><span>orderflowauction.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=provingmarket#entry-provingmarket"><strong>Proving coordination</strong><span>provingmarket.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=sequencingmarket#entry-sequencingmarket"><strong>Sequencing coordination</strong><span>sequencingmarket.eth</span><span aria-hidden="true">↗</span></a>
+        <a href="./app.html?q=blockspacemarket#entry-blockspacemarket"><strong>Blockspace</strong><span>blockspacemarket.eth</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
     <div class="context-strip"><div class="container context-strip-inner"><p><strong>A dated reference, with explicit boundaries.</strong> Registry labels, EIP status, upgrade plans and network activation are separate facts.</p><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-gloas-2026-12-22.md">Read the 22 Dec source review <span aria-hidden="true">↗</span></a></div></div>
-    <section class="container section" id="questions" aria-labelledby="questions-title">
+    <details class="container guide"><summary>How to use the registry and check sources</summary>    <section class="container section" id="questions" aria-labelledby="questions-title">
       <div class="section-heading"><div><p class="eyebrow">Start with a question</p><h2 id="questions-title">Go from a term to its source.</h2></div><p>A broad proposal catalog and a focused coordination registry. Each surface makes its coverage and evidence clear.</p></div>
       <div class="task-grid">
         <a class="task-card" href="./research.html"><span class="task-number">01 / Search</span><h3>Find an Ethereum proposal.</h3><p>Search the official EIP and ERC metadata snapshot by number, title or description. Filter by document status and category.</p><span class="task-action">Search Ethereum proposals <span aria-hidden="true">↗</span></span></a>
@@ -92,53 +148,7 @@
         </div>
       </div>
     </section>
-    <section class="container section" id="signals" aria-labelledby="context-title">
-      <div class="section-heading"><div><p class="eyebrow">Protocol context · reviewed 2026-12-22</p><h2 id="context-title">What the sources say.</h2></div><a class="text-link" href="./app.html">Explore all source trails <span aria-hidden="true">→</span></a></div>
-      <article class="gloas-note" id="eip-8560" aria-labelledby="attester-title">
-        <p class="eyebrow">Gloas · <a href="https://eips.ethereum.org/EIPS/eip-8560">EIP-8560 · Draft · Core</a></p>
-        <h3 id="attester-title">Which slashings change at Gloas?</h3>
-        <p><a href="https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt">ACDC #194</a> scheduled EIP-8560 for inclusion in Glamsterdam. <a href="#glamsterdam">Mainnet activation</a> is scheduled for 26 January 2027.</p>
-        <p>Under the <a href="https://github.com/ethereum/consensus-specs/blob/80ea799efa9c20682cf47c36df3104cee65d1ef3/specs/gloas/p2p-interface.md">Gloas rules</a>, nodes reject blocks containing attester slashings and ignore standalone attester slashings until Izar. Proposer slashings remain in force.</p>
-        <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-gloas-2026-12-22.md">Read the evidence for EIP-8560 <span aria-hidden="true">↗</span></a>
-      </article>
-      <div class="update-grid">
-        <article class="update-card" id="hoodi-schedule">
-          <span class="pill">Glamsterdam · testnet</span>
-          <h3>Glamsterdam is active on Hoodi.</h3>
-          <p>The first Gloas block, at <a href="https://dora.hoodi.ethpandaops.io/slot/4595712">slot 4595712</a>, was proposed on <time datetime="2026-12-15T19:12:24Z">15 December 2026 at 19:12:24 UTC</time> and later finalized. <a href="https://eips.ethereum.org/EIPS/eip-7773#activation">EIP-7773</a> is in Last Call.</p>
-          <p>The <a href="#glamsterdam">Mainnet schedule</a> comes from the consensus configuration. The testnet block only proves what happened on Hoodi.</p>
-          <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-freshness-2026-12-15.md">Check the block evidence <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="update-card" id="contract-compatibility"><span class="pill">Contract compatibility</span><h3>Can two gas readings tell you the cost?</h3><p>Under EIP-8037, the second reading can be higher and some state costs can go uncounted. EIP-8038 changes a different set of costs. What does that mean for a contract that cannot be updated?</p><a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/glamsterdam-contract-compatibility-2026-11-29.md">Read the compatibility cases <span aria-hidden="true">↗</span></a></article>
-        <aside class="update-card" id="focil-example" aria-labelledby="focil-title">
-          <span class="pill">Hegotá</span>
-          <h3 id="focil-title">Was FOCIL selected for Hegotá?</h3>
-          <p>No. The upgrade decision is <a href="https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion">Declined for inclusion in Hegotá</a>. Under <a href="https://eips.ethereum.org/EIPS/eip-7805">EIP-7805 · Draft</a>, validators would publish lists and builders would have to include eligible transactions that fit.</p>
-          <p>Frame Transaction remains scheduled for inclusion. The <a href="https://eips.ethereum.org/EIPS/eip-8081#activation">activation table</a> lists no dates for Hegotá. Reviewed <time datetime="2026-12-15">15 Dec 2026</time>.</p>
-          <a class="text-link" href="./app.html?compare=epbs,inclusionlist#compare">Compare FOCIL with ePBS <span aria-hidden="true">→</span></a>
-        </aside>
-      </div>
-      <p class="section-note">For other proposals, <a href="./app.html?q=8146#eips">compare BALs and BAL sidecars</a>. See the <a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/changes.md">history of source reviews and site changes</a>.</p>
-    </section>
-    <section class="container section" id="anchors" aria-labelledby="collection-title">
-      <div class="section-heading"><div><p class="eyebrow">The curated registry</p><h2 id="collection-title">Why these 12 terms?</h2></div></div>
-      <p class="selection-note">We track terms that help explain who builds Ethereum blocks, which transactions get included and when results become final. Some entries describe proposals; others explain research or concepts used outside the protocol. Each entry links to the sources for that distinction. <a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/taxonomy-promotion-rules.md">Read the selection criteria</a>.</p>
-      <p class="selection-note">The term comes first. The <code>.eth</code> name beside it identifies the entry; it gives it no protocol authority. The wider proposal search is open to any term in the catalog.</p>
-      <div class="term-directory">
-        <a href="./app.html?q=epbs#entry-epbs"><strong>ePBS</strong><span>epbs.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=FOCIL#entry-inclusionlist"><strong>Inclusion lists / FOCIL</strong><span>inclusionlist.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=commitmentlayer#entry-commitmentlayer"><strong>Commitment</strong><span>commitmentlayer.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=preconflayer#entry-preconflayer"><strong>Preconfirmation</strong><span>preconflayer.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=ssf#entry-ssf"><strong>Single-slot finality</strong><span>fastfinality.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=buildermarket#entry-buildermarket"><strong>Builder</strong><span>buildermarket.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=solverlayer#entry-solverlayer"><strong>Solver</strong><span>solverlayer.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=executionmarket#entry-executionmarket"><strong>Execution</strong><span>executionmarket.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=orderflowauction#entry-orderflowauction"><strong>Order flow auctions</strong><span>orderflowauction.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=provingmarket#entry-provingmarket"><strong>Proving coordination</strong><span>provingmarket.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=sequencingmarket#entry-sequencingmarket"><strong>Sequencing coordination</strong><span>sequencingmarket.eth</span><span aria-hidden="true">↗</span></a>
-        <a href="./app.html?q=blockspacemarket#entry-blockspacemarket"><strong>Blockspace</strong><span>blockspacemarket.eth</span><span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+    </details>
     <section class="developer-section" id="developers" aria-labelledby="developer-title">
       <div class="container developer-grid"><div><p class="eyebrow">Built to be reused</p><h2 id="developer-title">Your tool.<br>A documented starting point.</h2><p>Read the public JSON from GitHub Pages. No wallet, RPC key or package installation is required for this read path.</p><div class="actions"><a class="button primary" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/developer-quickstart.md">Developer quickstart <span aria-hidden="true">↗</span></a><a class="button outline-light" href="./schemas/">Schema directory</a><a class="button outline-light" href="./agents/discovery.json">Agent discovery</a></div></div>
         <div class="code-panel"><div class="code-panel-title"><span>First request</span><a href="./feeds/epbs.json">Open JSON <span aria-hidden="true">↗</span></a></div><pre><code>curl -fsSL \

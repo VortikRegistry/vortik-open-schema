@@ -81,7 +81,7 @@ test("search and explorer URL updates preserve opt-out through reload without re
       const context = vm.createContext({
         URL, location: url,
         readFilters: () => ({ q: "EIP-8247", query: "epbs", kind: "all", classification: "all" }),
-        fields: {}, state: { page: 1, selected: new Set() }, $: () => ({ hidden: false })
+        pair: new Set([7732, 8560]), fields: {}, state: { page: 1, selected: new Set() }, $: () => ({ hidden: false })
       });
       const update = (_state, _title, target) => { context.location = new URL(target); };
       context.history = { pushState: update, replaceState: update };
@@ -91,6 +91,7 @@ test("search and explorer URL updates preserve opt-out through reload without re
         assert.equal(context.location.searchParams.get("analytics"), preference === "off" ? "off" : null, asset);
         assert.equal(context.location.searchParams.has("unrelated"), false);
         assert.equal(context.location.searchParams.get("q"), page === "research.html" ? "EIP-8247" : "epbs");
+        assert.equal(context.location.searchParams.get("pair"), page === "research.html" ? "7732,8560" : null);
         const reloaded = browser({ url: context.location.href });
         reloaded.run();
         assert.equal(reloaded.scripts.length, preference === "off" ? 0 : 1, asset);
