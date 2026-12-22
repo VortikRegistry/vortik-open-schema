@@ -9,6 +9,7 @@
   const categories = new Set(["Core", "Networking", "Interface", "ERC", null]);
   const sorts = new Set(["relevance", "number-desc", "number-asc", "title"]);
   const state = { catalog: null, proposals: [], registry: null, page: 1, pages: 1, results: [], typing: false, timer: null };
+  const pair = new Set();
   const fields = { source: "proposalSource", status: "proposalStatus", type: "proposalType", category: "proposalCategory", sort: "proposalSort" };
   const sourceRules = {
     eips: { repository: "ethereum/EIPs", directory: "EIPS", prefix: "eip", origin: "https://eips.ethereum.org" },
@@ -111,6 +112,10 @@
   function restoreUrl() {
     clearTimeout(state.timer); state.typing = false;
     const params = new URLSearchParams(location.search);
+    pair.clear();
+    for (const id of (params.get("pair") || "").split(",").slice(0, 3)) {
+      if (state.proposals.some(p => String(p.number) === id)) pair.add(Number(id));
+    }
     $("proposalQuery").value = (params.get("q") || "").slice(0, 160);
     for (const [name, id] of Object.entries(fields)) $(id).value = validField(id, params.get(name));
     const page = params.get("page") || "1";
@@ -140,12 +145,15 @@
     return score;
   }
   function findResults(filter) {
+    const aliases = { epbs: 7732, focil: 7805, bals: 7928, glamsterdam: 7773, hegota: 8081, "hegotá": 8081 };
+    const alias = filter.q.toLowerCase();
+    const preferred = Object.hasOwn(aliases, alias) ? aliases[alias] : null;
     const tokens = queryTokens(filter.q);
     return state.proposals.filter((proposal) => (filter.source === "all" || proposal.source_ref === filter.source)
       && (filter.status === "all" || proposal.status === filter.status)
       && (filter.type === "all" || proposal.type === filter.type)
       && (filter.category === "all" || (filter.category === "none" ? proposal.category === null : proposal.category === filter.category)))
-      .map((proposal) => ({ proposal, score: relevance(proposal, tokens, filter.q) }))
+      .map((proposal) => ({ proposal, score: proposal.number === preferred ? 2000 : relevance(proposal, tokens, filter.q) }))
       .filter((result) => result.score >= 0)
       .sort((a, b) => {
         if (filter.sort === "title") return a.proposal.title.localeCompare(b.proposal.title, "en") || a.proposal.number - b.proposal.number;
@@ -173,6 +181,23 @@
       + `<p class="ens-spec-link">${link("./research.html?q=137", "Original naming specification · ERC-137")} · <button type="button" class="inline-button" data-query="ENS">Search ENS proposals</button></p>`;
   }
 
+  function compare() {
+    const box = $("proposalComparison");
+    box.hidden = !pair.size;
+    const records = [...pair].map(n => state.proposals.find(p => p.number === n));
+    box.innerHTML = pair.size ? `<h2>Compare proposals · ${pair.size}/3</h2>
+      ${pair.size === 1 ? "<p>Search for another proposal and select Compare.</p>" : ""}
+      <div class="pairs">${records.map(p => `<article>
+      <button class="button small" data-pick="${p.number}">Remove ${escape(p.id.toUpperCase())}</button>
+      <h3>${link(p.url,p.title)}</h3><strong>${escape(p.status)} · ${escape(p.type)} · ${escape(p.category || "Unspecified")}</strong>
+      <p>${escape(p.description || "No description supplied")}</p>${link(pinUrl(p),"Source ↗")}</article>`).join("")}</div>` : "";
+    document.querySelectorAll("#proposalResults [data-pick]").forEach(btn => {
+      const selected = pair.has(Number(btn.dataset.pick));
+      btn.textContent = selected ? "Remove" : "Compare +";
+      btn.disabled = !selected && pair.size === 3;
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+  }
   function render() {
     const filter = readFilters();
     state.results = findResults(filter);
@@ -185,13 +210,14 @@
       : "No proposal metadata matches these filters.";
     $("proposalResults").innerHTML = page.length ? page.map((proposal) => `<article class="proposal-result" id="proposal-${escape(proposal.id)}">
       <div class="proposal-identity"><span class="source-label">${proposal.source_ref === "eips" ? "EIP repository" : "ERC repository"}</span>${link(proposal.url, proposal.id.toUpperCase())}</div>
-      <div class="proposal-description"><h2>${link(proposal.url, proposal.title)}</h2>${proposal.description ? `<p>${escape(proposal.description)}</p>` : ""}<div class="proposal-links">${link(proposal.url, "Official document ↗")}${link(pinUrl(proposal), "Pinned source ↗")}</div></div>
+      <div class="proposal-description"><h2>${link(proposal.url, proposal.title)}</h2>${proposal.description ? `<p>${escape(proposal.description)}</p>` : ""}<div class="proposal-links">${link(proposal.url, "Official document ↗")}${link(pinUrl(proposal), "Pinned source ↗")}<button type="button" class="button small" data-pick="${proposal.number}">Compare +</button></div></div>
       <dl class="proposal-metadata"><div><dt>Document status</dt><dd>${escape(proposal.status)}</dd></div><div><dt>Type</dt><dd>${escape(proposal.type)}</dd></div><div><dt>Category</dt><dd>${escape(proposal.category || "Not specified")}</dd></div></dl>
     </article>`).join("") : `<div class="empty-state"><h2>No matching proposal metadata.</h2><p>Try a proposal number, fewer keywords, or broader filters. The catalog searches titles and supplied descriptions, not full document text.</p><div class="empty-actions"><button class="button" type="button" data-reset-search>Reset search and filters</button><button class="button" type="button" data-clear-metadata>Keep query, clear filters</button>${isEnsQuery(filter.q) ? '<button class="button" type="button" data-query="ENS">Search ENS proposals</button>' : ""}</div><p class="section-note">For material outside this snapshot, open the <a href="https://eips.ethereum.org/all">official EIP index</a> or <a href="https://ercs.ethereum.org/">official ERC index</a>.</p></div>`;
     $("previousProposals").disabled = state.page <= 1;
     $("nextProposals").disabled = state.page >= state.pages;
     $("proposalPageLabel").textContent = `Page ${state.page} of ${state.pages} · ${PAGE_SIZE} results per page`;
     $("proposalPagination").hidden = state.results.length <= PAGE_SIZE;
+    compare();
     renderEns(filter.q);
     $("proposalShareLabel").hidden = true;
   }
@@ -204,6 +230,7 @@
     if (!preserveHash || url.hash !== "#provenance") url.hash = "";
     if (filter.q) url.searchParams.set("q", filter.q);
     for (const name of Object.keys(fields)) if (filter[name] !== (name === "sort" ? "relevance" : "all")) url.searchParams.set(name, filter[name]);
+    if (pair.size) url.searchParams.set("pair", [...pair].join(","));
     if (state.page > 1) url.searchParams.set("page", String(state.page));
     if (url.href === location.href) return;
     try { history[mode === "push" ? "pushState" : "replaceState"]({ vortikSearch: true }, "", url); } catch { /* File previews can disable history. */ }
@@ -255,6 +282,18 @@
     $("researchSearch").addEventListener("click", (event) => {
       if (event.target.closest("[data-reset-search]")) clearFilters();
       if (event.target.closest("[data-clear-metadata]")) clearFilters(true);
+      const pick = event.target.closest("[data-pick]");
+      if (pick) {
+        const n = Number(pick.dataset.pick);
+        if (pair.has(n)) pair.delete(n);
+        else if (pair.size < 3) pair.add(n);
+        compare();
+        writeUrl("push");
+        announce(pair.size + " of 3 proposals selected");
+        if (pair.size) {
+          $("proposalComparison").focus();
+        } else $("proposalQuery").focus();
+      }
       const suggested = event.target.closest("[data-query]");
       if (suggested) { $("proposalQuery").value = suggested.dataset.query; clearFilters(true); }
     });
