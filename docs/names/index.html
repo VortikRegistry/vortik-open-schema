@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09171f">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src https://cloudflareinsights.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Vortik Names · ENS portfolio</title>
   <meta name="description" content="Explore the Vortik maintainer’s portfolio of 12 ENS names. Check each name directly on Grails or OpenSea.">
   <link rel="canonical" href="https://vortikregistry.github.io/vortik-open-schema/names/">
   <link rel="icon" href="../assets/vortik-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./names.css">
+  <script src="../assets/site-analytics.js?v=ab8337d3d93e" defer></script>
 </head>
 <body>
   <header><nav aria-label="Site"><a href="../" class="brand"><img src="../assets/vortik-mark.svg" width="34" height="34" alt="">VORTIK</a><a href="../">← Technical registry</a></nav></header>
@@ -19,7 +20,7 @@
       <div>
         <p class="label">Independent ENS portfolio</p>
         <h1 id="title">Vortik <em>Names</em></h1>
-        <p>Explore 12 Ethereum names held by the maintainer of Vortik Registry. Open a name on Grails or OpenSea to check availability and current terms.</p>
+        <p>Choose a name from the registry maintainer’s portfolio. View the current listing or make an offer on Grails or OpenSea.</p>
       </div>
       <svg aria-hidden="true" viewBox="0 0 360 214" fill="none" stroke="currentColor" stroke-width="1.2">
         <defs><path id="v" d="M34 18 H117 L180 147 L243 18 H326 L226 208 H134 Z"/></defs>
@@ -122,6 +123,7 @@
       <h2 id="about">About this portfolio</h2>
       <p>The registry maintainer has a financial interest in these names. Ownership gives no authority over Ethereum, ENS or the technical registry. The Ethereum Foundation and ENS organizations have no affiliation with this portfolio.</p>
       <p>Links checked on <time datetime="2026-12-22">22 December 2026</time>. Listings can change or expire. Verify the exact name and terms on the external platform. This page never connects to your wallet or requests a signature.</p>
+      <p>We use Cloudflare Web Analytics for page views. <a href="./?analytics=off">View without analytics</a> · <a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/traffic-measurement.md">Privacy details</a></p>
     </aside>
   </main>
   <footer><a href="../">Vortik Registry</a><a href="#title">Back to top ↑</a></footer>
