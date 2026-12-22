@@ -8,7 +8,7 @@ It is intentionally not an autonomous registry editor. It does not change `regis
 
 ## Watched sources
 
-The current watch set covers:
+The 13 watched sources cover:
 
 - EIP-7732 (ePBS);
 - EIP-7773 (Glamsterdam meta EIP);
@@ -16,6 +16,8 @@ The current watch set covers:
 - EIP-7928 (Block-Level Access Lists);
 - EIP-8081 (Hegotá meta EIP);
 - EIP-8282 (Builder Execution Requests);
+- EIP-8560 (temporary attester slashing rules);
+- the Mainnet consensus configuration (`configs/mainnet.yaml`), independently of the meta EIP;
 - the canonical ethereum.org Glamsterdam roadmap source file;
 - Gloas beacon-chain and P2P consensus-spec files;
 - the ethPandaOps Glamsterdam devnet repository head;

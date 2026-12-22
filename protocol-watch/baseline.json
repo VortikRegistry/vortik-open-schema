@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-12-21",
-  "note": "Review: docs/research/protocol-watch-alert-186-review-2026-12-18.md. Rechecked all eleven sources on December 21. Only the Gloas beacon-chain and P2P fingerprints changed. The gas-limit schedule is configuration, not observed Mainnet activation.",
+  "reviewed_through": "2026-12-22",
+  "note": "Review: docs/research/glamsterdam-gloas-2026-12-22.md. After ACDC #194, EIP-8560 changed classification and block requirements. Mainnet configuration added Izar parameters. Gloas schedule unchanged.",
   "sources": [
     {
       "id": "eip-7732",
@@ -39,15 +39,24 @@
     },
     {
       "id": "consensus-gloas-beacon-chain",
-      "fingerprint": "9902e6143ed58938a1e4a97f622a4dc2a5769a99"
+      "fingerprint": "d12151cfc07e379d320a07b30e5af880b0b24ab8"
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "672555aa93369a20e91e956df431cab8a5119879"
+      "fingerprint": "72c1d3f33c06b9b5e5f04ccbe87a6002fd03b71f"
     },
     {
       "id": "glamsterdam-devnets-head",
-      "fingerprint": "076348e0b50fab0cc7251bf5bfe57df076f301c4"
+      "fingerprint": "b2887b39859be9074f3042d737417840cd7d7003"
+    },
+    {
+      "id": "eip-8560",
+      "fingerprint": "fb9fe36c0b3eca9f8bc3bd0304dc5574b2f06ca1",
+      "status": "Draft"
+    },
+    {
+      "id": "mainnet-consensus-config",
+      "fingerprint": "bec434af39a99e7cc1d9b7e5eace9a37c56645c6"
     },
     {
       "id": "hoodi-consensus-config",

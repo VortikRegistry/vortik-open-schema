@@ -1,17 +1,17 @@
 {
   "contract": "vortik.ethereum-catalog-sources/1.0.0",
-  "reviewed_at": "2026-12-21",
+  "reviewed_at": "2026-12-22",
   "sources": [
     {
       "id": "eips",
       "repository": "ethereum/EIPs",
-      "commit": "992090a66ce687fc95d1cc4755745247205da8e3",
+      "commit": "255a0b123e449404e1fa8c732cd14a5afda3ca2b",
       "directory": "EIPS"
     },
     {
       "id": "ercs",
       "repository": "ethereum/ERCs",
-      "commit": "5b768841e1cad79d3e105cea89b89a9a63d20d74",
+      "commit": "c5fab62253ae480beb46e8b3fc2728c1467ae1ba",
       "directory": "ERCS"
     }
   ]
