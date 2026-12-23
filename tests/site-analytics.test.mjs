@@ -160,3 +160,22 @@ test("epbs.eth has one discoverable profile, with independent registration and m
   assert.equal(html.match(/<script\b/g)?.length, 1);
   assert.doesNotMatch(html, /<form\b|window\.ethereum/);
 });
+
+test("Vortik Names separates ENS profiles from protocol sources and avoids solicitation", () => {
+  const read = path => readFileSync(new URL("../docs/" + path, import.meta.url), "utf8");
+  const panel = read("index.html").match(/<aside\b[^>]*aria-labelledby="portfolio-title"[^]*?<\/aside>/)?.[0];
+  const names = read("names/index.html");
+  const profile = read("names/epbs/index.html");
+  assert.ok(panel?.includes('href="./names/epbs/"'));
+  for (const html of [panel, names, profile]) {
+    assert.doesNotMatch(html, /\b(?:mak(?:e|ing)|submit|place)\s+an?\s+offer\b|\b(?:current|external)\s+(?:price|listings?)\b|\bbuy now\b/i);
+  }
+  assert.match(names, /financial interest[^]*?href="https:\/\/grails\.app\/epbs\.eth"/);
+  assert.match(profile, /financial interest in epbs\.eth[^]*?app\.ens\.domains\/epbs\.eth/);
+  const verification = profile.indexOf("https://app.ens.domains/epbs.eth");
+  for (const url of ["https://opensea.io/ens/epbs.eth", "https://grails.app/epbs.eth"]) {
+    assert.ok(verification >= 0 && verification < profile.indexOf(url));
+  }
+  assert.match(profile, /href="https:\/\/eips\.ethereum\.org\/EIPS\/eip-7732#abstract"/);
+  assert.match(profile, /no authority over Ethereum or EIP-7732/);
+});
