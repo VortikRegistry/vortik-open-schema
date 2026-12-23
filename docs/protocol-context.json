@@ -1,14 +1,14 @@
 {
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
-  "reviewed_at": "2026-12-22",
-  "scope": "ACDC #194 on 22 December 2026 scheduled EIP-8560 for Glamsterdam (Gloas) and EIP-4758 for Hegotá. Both documents remain Draft. The assignments cite the call because EIP-7773 omits EIP-8560 and EIP-8081 still lists EIP-4758 as considered. Mainnet activation is separate.",
+  "reviewed_at": "2026-12-23",
+  "scope": "ACDC #194 on 22 December 2026 scheduled EIP-8560 for Glamsterdam (Gloas) and EIP-4758 for Hegotá. EIP-8560 entered Last Call on 23 December. Gloas checks for attester slashings earlier in block gossip. EIP-4758 remains Draft. The assignments cite the call because EIP-7773 omits EIP-8560 and EIP-8081 still lists EIP-4758 as considered. Mainnet activation is separate.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/glamsterdam-gloas-2026-12-22.md",
+  "review_path": "research/protocol-watch-alert-192-review-2026-12-23.md",
   "anchors": [
     {
       "id": "epbs",
@@ -363,7 +363,7 @@
     {
       "number": 8560,
       "title": "Temporarily Disable Attester Slashings",
-      "document_status": "Draft",
+      "document_status": "Last Call",
       "fork": {
         "name": "Glamsterdam",
         "assignment": "scheduled",
@@ -615,8 +615,8 @@
     },
     {
       "id": "gloas-attester-rules",
-      "title": "Gloas P2P: temporary rules for attester slashings",
-      "url": "https://github.com/ethereum/consensus-specs/blob/80ea799efa9c20682cf47c36df3104cee65d1ef3/specs/gloas/p2p-interface.md"
+      "title": "Gloas P2P: earlier rejection of blocks with attester slashings",
+      "url": "https://github.com/ethereum/consensus-specs/blob/3b8777d2118f4561abc1c7d7796690e078ee843a/specs/gloas/p2p-interface.md"
     },
     {
       "id": "eip-4758",

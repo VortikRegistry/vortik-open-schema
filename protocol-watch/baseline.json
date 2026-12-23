@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-12-22",
-  "note": "Review: docs/research/glamsterdam-gloas-2026-12-22.md. After ACDC #194, EIP-8560 changed classification and block requirements. Mainnet configuration added Izar parameters. Gloas schedule unchanged.",
+  "reviewed_through": "2026-12-23",
+  "note": "Review in docs/research/protocol-watch-alert-192-review-2026-12-23.md. Gloas moved the attester slashing check earlier in block gossip. EIP-8560 entered Last Call. The ePBS rules and Gloas schedule are unchanged.",
   "sources": [
     {
       "id": "eip-7732",
@@ -43,7 +43,7 @@
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "72c1d3f33c06b9b5e5f04ccbe87a6002fd03b71f"
+      "fingerprint": "55885a51f3708afdf49cb59b2f5fcfb8dfe5963b"
     },
     {
       "id": "glamsterdam-devnets-head",
@@ -51,8 +51,8 @@
     },
     {
       "id": "eip-8560",
-      "fingerprint": "fb9fe36c0b3eca9f8bc3bd0304dc5574b2f06ca1",
-      "status": "Draft"
+      "fingerprint": "45b1d4a9890e4817178d0c695e1431ba72ba92db",
+      "status": "Last Call"
     },
     {
       "id": "mainnet-consensus-config",
