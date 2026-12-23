@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-23 — Gloas block gossip and EIP-8560 Last Call
+
+[Protocol Watch #192](research/protocol-watch-alert-192-review-2026-12-23.md) documents an earlier rejection check. The EIP separately entered Last Call. The homepage, explorer, [proposal search](ethereum-catalog.md#december-23-update) and monitor now reflect both sources. The ePBS definition, network schedule and registry are unchanged.
+
 ## 2026-12-22 — Gloas attester slashings and protocol monitoring
 
 The [source review](research/glamsterdam-gloas-2026-12-22.md) distinguishes the new Gloas rules from network activation. The homepage reports the ACDC #194 decision on EIP-8560. The protocol context also records the decision on EIP-4758. Protocol Watch now follows its document and the Mainnet configuration directly. The [catalog refresh](ethereum-catalog.md#december-22-update) updates three records without changing the count.

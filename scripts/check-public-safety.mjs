@@ -244,7 +244,7 @@ const findings = [];
 // Reviewed protocol costs and tender rules, copied from official metadata.
 // New source commits or wording require a new review.
 const CATALOG_SOURCES = {
-  eips: { prefix: 'eip', repository: 'ethereum/EIPs', commit: '255a0b123e449404e1fa8c732cd14a5afda3ca2b' },
+  eips: { prefix: 'eip', repository: 'ethereum/EIPs', commit: 'e9ce5c346c224354d21092e1c03e022e816857b5' },
   ercs: { prefix: 'erc', repository: 'ethereum/ERCs', commit: 'c5fab62253ae480beb46e8b3fc2728c1467ae1ba' },
 };
 const CATALOG_PROTOCOL_METADATA = [

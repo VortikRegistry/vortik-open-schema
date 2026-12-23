@@ -33,7 +33,7 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 | Field | Meaning | Example in the December 22 snapshot |
 | --- | --- | --- |
-| `reviewed_at` | Date of this editorial source review | `2026-12-22` |
+| `reviewed_at` | Date of this editorial source review | `2026-12-23` |
 | `registry.last_updated` | Date of the referenced canonical registry | `2026-09-13` |
 | `anchors[].context_kind` | Vortik's description of the source context | `protocol`, `research`, `application`, or `editorial` |
 | `eips[].document_status` | Status on the EIP document | FOCIL: `Draft` |
@@ -43,7 +43,7 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 Sepolia is `active` because the Foundation reported the transition. Hoodi is `active` because the [December 15 check](research/protocol-freshness-2026-12-15.md) identified the finalized Gloas block at the activation slot. Mainnet is `scheduled` in the [v1.7.0 configuration](https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml), although the separately maintained EIP-7773 row was still blank at review. The calendar alone never promotes a network to `active`.
 
-[EIP-8560](research/glamsterdam-gloas-2026-12-22.md) and EIP-4758 remain Draft. Their `scheduled` assignments cite [ACDC #194](https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt) directly. EIP-7773 does not yet list EIP-8560 for Glamsterdam, and EIP-8081 still lists EIP-4758 as considered for Hegotá. The Hegotá network dates remain unknown.
+[EIP-8560](research/protocol-watch-alert-192-review-2026-12-23.md) entered Last Call with a 6 January 2027 deadline. EIP-4758 remains Draft. Their `scheduled` assignments cite [ACDC #194](https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt) directly. EIP-7773 does not yet list EIP-8560 for Glamsterdam, and EIP-8081 still lists EIP-4758 as considered for Hegotá. The Hegotá network dates remain unknown.
 
 An EIP being `Draft` does not determine whether it is scheduled. A scheduled fork feature is not automatically active on mainnet. An anchor's `eip_refs` are contextual references: a related EIP does not standardize an entire umbrella term or assign a fork status to an ENS name. `getAnchorContext` preserves the names `related_eips` and `related_forks` for this reason.
 

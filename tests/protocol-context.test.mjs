@@ -248,7 +248,12 @@ test("the static Gloas note distinguishes the merged rule from assignment and ac
   const home = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
   const card = home.match(/<article\b[^>]*\bid="eip-8560"[^>]*>([\s\S]*?)<\/article>/)?.[1];
   const proposal = snapshot.eips.find(e => e.number === 8560);
-  assert.equal(proposal.document_status, "Draft");
+  assert.equal(proposal.document_status, "Last Call");
+  const catalog = JSON.parse(await readFile(new URL("../docs/ethereum-catalog.json", import.meta.url), "utf8"));
+  assert.equal(catalog.proposals.find(p => p.number === 8560).status, proposal.document_status);
+  assert.ok(card.includes('datetime="2027-01-06"'));
+  assert.match(card, /before checking for a future slot or waiting for the parent payload/);
+  assert.match(card, /ePBS rules are unchanged/);
   assert.equal(proposal.fork.name, "Glamsterdam");
   const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
   for (const id of [proposal.source_ref, "gloas-attester-rules", "acdc-194"]) {
@@ -274,7 +279,7 @@ test("ACDC #194 decisions have a pinned source independent of meta-EIPs and netw
   assert.ok(review.includes(snapshot.sources.find(s => s.id === "mainnet-config-dec22").url));
   for (const [number, name, status] of [[8560, "Glamsterdam", "scheduled"], [4758, "Hegotá", "not_scheduled"]]) {
     const eip = snapshot.eips.find(e => e.number === number);
-    assert.equal(eip.document_status, "Draft");
+    assert.equal(eip.document_status, number === 8560 ? "Last Call" : "Draft");
     assert.deepEqual(eip.fork, { name, assignment: "scheduled", source_ref: transcript.id });
     const fork = snapshot.forks.find(f => f.name === name);
     assert.ok(fork.source_refs.includes(transcript.id));

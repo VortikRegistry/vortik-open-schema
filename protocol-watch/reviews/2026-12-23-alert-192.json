@@ -1,0 +1,308 @@
+{
+  "candidate_version": "1.0.0",
+  "observed_at": "2026-12-23T20:17:05.199Z",
+  "baseline_reviewed_through": "2026-12-22",
+  "changes": [
+    {
+      "id": "consensus-gloas-p2p",
+      "reason": "fingerprint_changed",
+      "previous": {
+        "id": "consensus-gloas-p2p",
+        "fingerprint": "72c1d3f33c06b9b5e5f04ccbe87a6002fd03b71f"
+      },
+      "current": {
+        "id": "consensus-gloas-p2p",
+        "kind": "github_file",
+        "repository": "ethereum/consensus-specs",
+        "path": "specs/gloas/p2p-interface.md",
+        "authority": "ethereum_spec",
+        "relevance": [
+          "epbs.eth",
+          "payload and bid propagation"
+        ],
+        "fingerprint": "55885a51f3708afdf49cb59b2f5fcfb8dfe5963b",
+        "content_sha256": "sha256:7e9d65eafbc18a49068a38ad23e36e9a689cb0aec017c67a2ce668b6e3b2e041",
+        "frontmatter": {},
+        "source_url": "https://github.com/ethereum/consensus-specs/blob/master/specs/gloas/p2p-interface.md"
+      }
+    },
+    {
+      "id": "eip-8560",
+      "reason": "fingerprint_changed",
+      "previous": {
+        "id": "eip-8560",
+        "fingerprint": "fb9fe36c0b3eca9f8bc3bd0304dc5574b2f06ca1",
+        "status": "Draft"
+      },
+      "current": {
+        "id": "eip-8560",
+        "kind": "github_file",
+        "repository": "ethereum/EIPs",
+        "path": "EIPS/eip-8560.md",
+        "authority": "eip",
+        "relevance": [
+          "Glamsterdam",
+          "attester slashings"
+        ],
+        "fingerprint": "45b1d4a9890e4817178d0c695e1431ba72ba92db",
+        "content_sha256": "sha256:3b6ce83aa1f1af01a9ab39f3dcbf0e7485f49a30da790c02bf23dda357eef950",
+        "frontmatter": {
+          "eip": "8560",
+          "title": "Temporarily Disable Attester Slashings",
+          "status": "Last Call",
+          "type": "Standards Track",
+          "category": "Core"
+        },
+        "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
+      }
+    }
+  ],
+  "observed_sources": [
+    {
+      "id": "eip-7732",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-7732.md",
+      "authority": "eip",
+      "relevance": [
+        "epbs.eth",
+        "Glamsterdam",
+        "builder-proposer coordination"
+      ],
+      "fingerprint": "5baf745271ab7dce5863c1be123ddb783987bd44",
+      "content_sha256": "sha256:0b147a11e313e11713479bd4a9e09983929eb54afaa9dd962d7857832918d49c",
+      "frontmatter": {
+        "eip": "7732",
+        "title": "Enshrined Proposer-Builder Separation",
+        "status": "Last Call",
+        "type": "Standards Track",
+        "category": "Core",
+        "requires": "7685"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7732.md"
+    },
+    {
+      "id": "eip-7773-glamsterdam-meta",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-7773.md",
+      "authority": "eip_meta",
+      "relevance": [
+        "Glamsterdam",
+        "epbs.eth",
+        "BAL",
+        "gas repricing"
+      ],
+      "fingerprint": "937c8bd90f16f4cd140de5fa32a5913ff966dbc7",
+      "content_sha256": "sha256:5edb219655f4784381273e70275eb6ad1cf229157566eb3ccf67cd1695ea923b",
+      "frontmatter": {
+        "eip": "7773",
+        "title": "Hardfork Meta - Glamsterdam",
+        "status": "Last Call",
+        "type": "Meta",
+        "requires": "7607, 7723"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7773.md"
+    },
+    {
+      "id": "eip-7805-focil",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-7805.md",
+      "authority": "eip",
+      "relevance": [
+        "inclusionlist.eth",
+        "FOCIL"
+      ],
+      "fingerprint": "4cb16f55ecb24d368d8f8a907b25857c34e9277e",
+      "content_sha256": "sha256:a4eea64d8497bdf67fe9952a271c3aed67b5e9e0e3d314fe6941a531341c9b62",
+      "frontmatter": {
+        "eip": "7805",
+        "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+        "status": "Draft",
+        "type": "Standards Track",
+        "category": "Core",
+        "requires": "2718, 7685, 7732, 7928, 7934, 8037"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7805.md"
+    },
+    {
+      "id": "eip-7928-bal",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-7928.md",
+      "authority": "eip",
+      "relevance": [
+        "Glamsterdam",
+        "Block-Level Access Lists"
+      ],
+      "fingerprint": "f823dbe1ce77da58ddbcc4138293bb5c708178c4",
+      "content_sha256": "sha256:25223268422484e8d6eb527266ba0d9b1a95c62480567f940ecacb77a429b8a2",
+      "frontmatter": {
+        "eip": "7928",
+        "title": "Block-Level Access Lists",
+        "status": "Last Call",
+        "type": "Standards Track",
+        "category": "Core"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7928.md"
+    },
+    {
+      "id": "eip-8081-hegota-meta",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-8081.md",
+      "authority": "eip_meta",
+      "relevance": [
+        "inclusionlist.eth",
+        "FOCIL",
+        "Hegota"
+      ],
+      "fingerprint": "2f9a1e645b7e91941a8d4b7734ac6c2023272465",
+      "content_sha256": "sha256:e9c2e44b9052fd7fed44cacc4332a87ccb8e61ffd7ead03540d90aa689ff60c3",
+      "frontmatter": {
+        "eip": "8081",
+        "title": "Hardfork Meta - Hegotá",
+        "status": "Draft",
+        "type": "Meta",
+        "requires": "7723, 7773"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8081.md"
+    },
+    {
+      "id": "eip-8282-builder-requests",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-8282.md",
+      "authority": "eip",
+      "relevance": [
+        "epbs.eth",
+        "builder lifecycle",
+        "Glamsterdam"
+      ],
+      "fingerprint": "d3416340b391d9c4c8af46142ee88dc527445d3d",
+      "content_sha256": "sha256:4fa9bc3d8edaa00a2ccb358000734d311b03e146659637a96791fa68eca8f923",
+      "frontmatter": {
+        "eip": "8282",
+        "title": "Builder Execution Requests",
+        "status": "Last Call",
+        "type": "Standards Track",
+        "category": "Core",
+        "requires": "1559, 7685, 7732, 7997"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8282.md"
+    },
+    {
+      "id": "ethereum-org-glamsterdam-roadmap",
+      "kind": "github_file",
+      "repository": "ethereum/ethereum-org-website",
+      "path": "public/content/roadmap/glamsterdam/index.md",
+      "authority": "ethereum_org",
+      "relevance": [
+        "Glamsterdam roadmap",
+        "testnet milestones",
+        "public protocol communication"
+      ],
+      "fingerprint": "45697d13eb73d837fbbd403d8be6cd20c9238a47",
+      "content_sha256": "sha256:1a24579ba6ae5ab13d4da2c7be72111d2c95c93eb004353c4434a295473dbec2",
+      "frontmatter": {
+        "title": "Glamsterdam"
+      },
+      "source_url": "https://github.com/ethereum/ethereum-org-website/blob/dev/public/content/roadmap/glamsterdam/index.md"
+    },
+    {
+      "id": "consensus-gloas-beacon-chain",
+      "kind": "github_file",
+      "repository": "ethereum/consensus-specs",
+      "path": "specs/gloas/beacon-chain.md",
+      "authority": "ethereum_spec",
+      "relevance": [
+        "epbs.eth",
+        "Gloas consensus specification"
+      ],
+      "fingerprint": "d12151cfc07e379d320a07b30e5af880b0b24ab8",
+      "content_sha256": "sha256:da312cb0e4beba9d362235c225b200595b638329b93caacc15c762ae364187bf",
+      "frontmatter": {},
+      "source_url": "https://github.com/ethereum/consensus-specs/blob/master/specs/gloas/beacon-chain.md"
+    },
+    {
+      "id": "consensus-gloas-p2p",
+      "kind": "github_file",
+      "repository": "ethereum/consensus-specs",
+      "path": "specs/gloas/p2p-interface.md",
+      "authority": "ethereum_spec",
+      "relevance": [
+        "epbs.eth",
+        "payload and bid propagation"
+      ],
+      "fingerprint": "55885a51f3708afdf49cb59b2f5fcfb8dfe5963b",
+      "content_sha256": "sha256:7e9d65eafbc18a49068a38ad23e36e9a689cb0aec017c67a2ce668b6e3b2e041",
+      "frontmatter": {},
+      "source_url": "https://github.com/ethereum/consensus-specs/blob/master/specs/gloas/p2p-interface.md"
+    },
+    {
+      "id": "glamsterdam-devnets-head",
+      "kind": "github_repo_head",
+      "repository": "ethpandaops/glamsterdam-devnets",
+      "branch": "master",
+      "authority": "ethereum_devnet_ops",
+      "relevance": [
+        "Glamsterdam devnets",
+        "implementation evidence"
+      ],
+      "fingerprint": "b2887b39859be9074f3042d737417840cd7d7003",
+      "source_url": "https://github.com/ethpandaops/glamsterdam-devnets/tree/master"
+    },
+    {
+      "id": "eip-8560",
+      "kind": "github_file",
+      "repository": "ethereum/EIPs",
+      "path": "EIPS/eip-8560.md",
+      "authority": "eip",
+      "relevance": [
+        "Glamsterdam",
+        "attester slashings"
+      ],
+      "fingerprint": "45b1d4a9890e4817178d0c695e1431ba72ba92db",
+      "content_sha256": "sha256:3b6ce83aa1f1af01a9ab39f3dcbf0e7485f49a30da790c02bf23dda357eef950",
+      "frontmatter": {
+        "eip": "8560",
+        "title": "Temporarily Disable Attester Slashings",
+        "status": "Last Call",
+        "type": "Standards Track",
+        "category": "Core"
+      },
+      "source_url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-8560.md"
+    },
+    {
+      "id": "mainnet-consensus-config",
+      "kind": "github_file",
+      "repository": "ethereum/consensus-specs",
+      "path": "configs/mainnet.yaml",
+      "authority": "ethereum_network_config",
+      "relevance": [
+        "Gloas Mainnet schedule",
+        "block gas limit"
+      ],
+      "fingerprint": "bec434af39a99e7cc1d9b7e5eace9a37c56645c6",
+      "content_sha256": "sha256:cc70281c02626264fdb699a4662507826dafcb0e53bb9476ec9456e1d713c923",
+      "frontmatter": {},
+      "source_url": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml"
+    },
+    {
+      "id": "hoodi-consensus-config",
+      "kind": "github_file",
+      "repository": "eth-clients/hoodi",
+      "path": "metadata/config.yaml",
+      "authority": "ethereum_network_config",
+      "relevance": [
+        "Hoodi activation schedule",
+        "Glamsterdam postponement"
+      ],
+      "fingerprint": "d15db761fe9aee84966afe1068b67150d4f86645",
+      "content_sha256": "sha256:52389a6a951e8d3ecb6375f6e2c0b2af7d1cd7e359d30e6b64ca52b4de5ca84e",
+      "frontmatter": {},
+      "source_url": "https://github.com/eth-clients/hoodi/blob/main/metadata/config.yaml"
+    }
+  ]
+}

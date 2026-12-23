@@ -1,5 +1,6 @@
 # Vortik Registry research notes index
 
+- [Protocol Watch #192 — Gloas gossip and EIP-8560 Last Call, 23 December 2026](protocol-watch-alert-192-review-2026-12-23.md)
 - [EIP-8560 and Gloas — 22 December 2026](glamsterdam-gloas-2026-12-22.md) · [Catalog changes](../ethereum-catalog.md#december-22-update)
 - [Proposal catalog: 98 additions and 11 status changes — 21 December 2026](../ethereum-catalog.md#changes-since-november-19)
 - [Protocol Watch #186: Gloas Mainnet schedule — 18 December 2026](protocol-watch-alert-186-review-2026-12-18.md)
