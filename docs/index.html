@@ -26,7 +26,7 @@
   <link rel="icon" href="./assets/vortik-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/registry.css?v=names1">
   <script src="./assets/site-analytics.js?v=dfba80a1e0ac" defer></script>
-  <script src="./assets/interface.js?v=24e82324dea1" defer></script>
+  <script src="./assets/interface.js?v=29785ea7332c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,28 +57,28 @@
       <aside class="source-trace container" id="glamsterdam" aria-labelledby="glamsterdam-label trace-title">
         <p class="eyebrow" id="glamsterdam-label">Glamsterdam · Mainnet schedule</p>
         <h2 id="trace-title"><time datetime="2027-01-26T14:40:23Z">26 January 2027 <span>14:40:23 UTC</span></time></h2>
-        <p class="trace-answer">The <a href="https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml">v1.7.0 consensus configuration</a> schedules Gloas for this date. It is not yet active on Mainnet.</p>
+        <p class="trace-answer">The <a href="https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml">v1.7.3 consensus configuration</a> schedules Gloas for this date. It is not yet active on Mainnet.</p>
         <dl class="trace-list">
           <div><dt>Fork point</dt><dd>Epoch 505600 · Slot 16179200</dd></div>
           <div><dt>Gas limit</dt><dd>200,000,000 gas per block</dd></div>
           <div><dt>Testnets</dt><dd>Active on <a href="https://blog.ethereum.org/2026/10/16/glamsterdam-hoodi-announcement">Sepolia</a> and <a href="#hoodi-schedule">Hoodi</a>.</dd></div>
         </dl>
         <div class="trace-footer">
-          <span>Reviewed <time datetime="2026-12-23">23 Dec 2026</time></span>
+          <span>Reviewed <time datetime="2026-12-24">24 Dec 2026</time></span>
           <a href="./protocol-context.json">View network data as JSON</a>
         </div>
       </aside>
     </details>
     <section class="container section" id="signals" aria-labelledby="context-title">
-      <div class="section-heading"><div><p class="eyebrow">Protocol context · reviewed 2026-12-23</p><h2 id="context-title">Protocol radar</h2></div><a class="text-link" href="./app.html">Explore all source trails <span aria-hidden="true">→</span></a></div>
+      <div class="section-heading"><div><p class="eyebrow">Protocol context · reviewed 2026-12-24</p><h2 id="context-title">Protocol radar</h2></div><a class="text-link" href="./app.html">Explore all source trails <span aria-hidden="true">→</span></a></div>
       <div class="switches" id="topics" hidden><button>All</button><button>Decisions</button><button>Networks</button><button>Contracts</button></div>
       <article class="gloas-note" id="eip-8560" aria-labelledby="attester-title">
-        <p class="eyebrow">23 Dec 2026 · Gloas · <a href="https://eips.ethereum.org/EIPS/eip-8560">EIP-8560 · Last Call · Core</a></p>
-        <h3 id="attester-title">Gloas checks for attester slashings earlier</h3>
-        <p><a href="https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt">ACDC #194</a> scheduled EIP-8560 for inclusion in Glamsterdam. Last Call ends on <time datetime="2027-01-06">6 January 2027</time>. The <a href="#glamsterdam">Mainnet schedule</a> is unchanged.</p>
-        <p>Under the <a href="https://github.com/ethereum/consensus-specs/blob/3b8777d2118f4561abc1c7d7796690e078ee843a/specs/gloas/p2p-interface.md">Gloas rules</a>, a node first checks whether it has already seen a block for the same slot and proposer. It then rejects a block containing attester slashings before checking for a future slot or waiting for the parent payload. The ePBS rules are unchanged.</p>
-        <p>Nodes ignore standalone attester slashings until Izar. Proposer slashings remain in force.</p>
-        <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-192-review-2026-12-23.md">Read the evidence for EIP-8560 <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow">24 Dec 2026 · Mainnet · <a href="https://eips.ethereum.org/EIPS/eip-8560">EIP-8560 · Last Call · Core</a></p>
+        <h3 id="attester-title">EIP-8560 is scheduled before Glamsterdam</h3>
+        <p>The <a href="https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml">Mainnet configuration</a> sets the start for <time datetime="2027-01-07T06:27:35Z">7 January 2027 at 06:27:35 UTC</time> (epoch 501248). <a href="#glamsterdam">Glamsterdam</a> remains scheduled for 26 January. Last Call ends on <time datetime="2027-01-06">6 January</time>.</p>
+        <p>From that epoch until Izar, nodes reject blocks containing attester slashings and ignore standalone attester slashings. Proposer slashings remain in force.</p>
+        <p>The rule starts under <a href="https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/specs/fulu/p2p-interface.md">Fulu</a>. In <a href="https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/specs/gloas/p2p-interface.md">Gloas</a>, nodes check it after the slot and proposer duplicate check, before waiting for the parent payload. The ePBS rules are unchanged.</p>
+        <a class="text-link" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-192-review-2026-12-24.md">Read the evidence for EIP-8560 <span aria-hidden="true">↗</span></a>
       </article>
       <article class="gloas-note" id="sendall"><p class="eyebrow">22 Dec 2026 · Hegotá · EIP-4758 · Draft</p><h3>SELFDESTRUCT is scheduled to change</h3><p><a href="https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt#L103-L245">ACDC #194</a> scheduled <a href="https://eips.ethereum.org/EIPS/eip-4758">SENDALL</a> for Hegotá. The proposal transfers the balance to the beneficiary and preserves code and storage. No activation date is set.</p></article>
       <div class="update-grid">
@@ -130,7 +130,7 @@
       </div>
     </section>
 
-    <div class="context-strip"><div class="container context-strip-inner"><p><strong>A dated reference, with explicit boundaries.</strong> Registry labels, EIP status, upgrade plans and network activation are separate facts.</p><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-192-review-2026-12-23.md">Read the 23 Dec source review <span aria-hidden="true">↗</span></a></div></div>
+    <div class="context-strip"><div class="container context-strip-inner"><p><strong>A dated reference, with explicit boundaries.</strong> Registry labels, EIP status, upgrade plans and network activation are separate facts.</p><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/research/protocol-watch-alert-192-review-2026-12-24.md">Read the 23 Dec source review <span aria-hidden="true">↗</span></a></div></div>
     <details class="container guide"><summary>How to use the registry and check sources</summary>    <section class="container section" id="questions" aria-labelledby="questions-title">
       <div class="section-heading"><div><p class="eyebrow">Start with a question</p><h2 id="questions-title">Go from a term to its source.</h2></div><p>A broad proposal catalog and a focused coordination registry. Each surface makes its coverage and evidence clear.</p></div>
       <div class="task-grid">
@@ -168,6 +168,6 @@ vortik-open-schema/feeds/epbs.json</code></pre><dl class="artifact-list"><div><d
     <section class="container section" aria-labelledby="capability-title"><div class="capability-panel"><div><p class="eyebrow">Two published surfaces</p><h2 id="capability-title">Static reference. Separate agent runtime.</h2><p>This website reads published repository data. The A2A beacon uses its own packaged snapshot, which is updated through a separate deployment. A website update does not verify runtime health or refresh that snapshot.</p></div><a class="button" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/system-status.md">Capabilities and status <span aria-hidden="true">↗</span></a></div></section>
     <section class="container section contribute-section" aria-labelledby="contribute-title"><div><p class="eyebrow">Make the reference better</p><h2 id="contribute-title">Use it. Check it. Improve it.</h2><p>A clearer definition, a primary source, or a reproducible correction makes this project more useful.</p></div><div class="actions"><a class="button dark" href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/CONTRIBUTING.md">Contribute a correction <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/VortikRegistry/vortik-open-schema">Star or follow on GitHub <span aria-hidden="true">↗</span></a></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">V</span><span>VORTIK<span class="brand-subtitle">Independent Ethereum reference</span></span></a><p>Vortik is an independent project. EIPs and specifications remain authoritative for protocol rules. There is no Ethereum Foundation, ENS DAO, ENS Foundation or ENS Labs affiliation.</p></div><div><h2>Inspect</h2><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/traffic-measurement.md">Traffic and privacy</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/how-to-read-this-registry.md">How to read the registry</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/naming-governance-boundaries.md">Naming and authority</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/LICENSE">MIT license</a></div><div><h2>Connect</h2><a href="./names/">Vortik Names · Owner portfolio</a><a href="https://github.com/VortikRegistry/vortik-open-schema/discussions">Technical discussions <span aria-hidden="true">↗</span></a><a href="https://x.com/VortikRegistry" rel="noopener noreferrer">Maintainer · @VortikRegistry <span aria-hidden="true">↗</span></a><p>You choose whether to contact the maintainer on X. This link sends no message; a reply is not guaranteed.</p></div></div><div class="container footer-bottom"><span>Protocol sources reviewed 2026-12-23</span><span>Registry v0.6.5 · open, inspectable, reusable</span></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">V</span><span>VORTIK<span class="brand-subtitle">Independent Ethereum reference</span></span></a><p>Vortik is an independent project. EIPs and specifications remain authoritative for protocol rules. There is no Ethereum Foundation, ENS DAO, ENS Foundation or ENS Labs affiliation.</p></div><div><h2>Inspect</h2><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/traffic-measurement.md">Traffic and privacy</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/how-to-read-this-registry.md">How to read the registry</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/docs/naming-governance-boundaries.md">Naming and authority</a><a href="https://github.com/VortikRegistry/vortik-open-schema/blob/main/LICENSE">MIT license</a></div><div><h2>Connect</h2><a href="./names/">Vortik Names · Owner portfolio</a><a href="https://github.com/VortikRegistry/vortik-open-schema/discussions">Technical discussions <span aria-hidden="true">↗</span></a><a href="https://x.com/VortikRegistry" rel="noopener noreferrer">Maintainer · @VortikRegistry <span aria-hidden="true">↗</span></a><p>You choose whether to contact the maintainer on X. This link sends no message; a reply is not guaranteed.</p></div></div><div class="container footer-bottom"><span>Protocol sources reviewed 2026-12-24</span><span>Registry v0.6.5 · open, inspectable, reusable</span></div></footer>
 </body>
 </html>

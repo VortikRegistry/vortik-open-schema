@@ -252,16 +252,21 @@ test("the static Gloas note distinguishes the merged rule from assignment and ac
   const catalog = JSON.parse(await readFile(new URL("../docs/ethereum-catalog.json", import.meta.url), "utf8"));
   assert.equal(catalog.proposals.find(p => p.number === 8560).status, proposal.document_status);
   assert.ok(card.includes('datetime="2027-01-06"'));
-  assert.match(card, /before checking for a future slot or waiting for the parent payload/);
+  assert.match(card, /before waiting for the parent payload/);
+  assert.ok(card.includes('datetime="2027-01-07T06:27:35Z"'));
+  assert.match(card, /epoch 501248/);
+  assert.match(snapshot.scope, /501248/);
+  assert.match(snapshot.scope, /505600/);
+  assert.equal(proposal.fork, null);
+  assert.match(card, /before Glamsterdam/);
   assert.match(card, /ePBS rules are unchanged/);
-  assert.equal(proposal.fork.name, "Glamsterdam");
   const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
-  for (const id of [proposal.source_ref, "gloas-attester-rules", "acdc-194"]) {
+  for (const id of [proposal.source_ref, "gloas-attester-rules", "fulu-attester-rules", "gloas-mainnet-config"]) {
     assert.ok(fork.source_refs.includes(id));
     assert.ok(card.includes(snapshot.sources.find(s => s.id === id).url));
   }
   assert.ok(card.includes(`EIP-8560 · ${proposal.document_status}`));
-  assert.match(card, /ACDC #194<\/a> scheduled EIP-8560 for inclusion in Glamsterdam/);
+  assert.doesNotMatch(card, /scheduled EIP-8560 for inclusion in Glamsterdam/);
   assert.match(card, /until Izar/);
   assert.match(card, /Proposer slashings remain in force/);
   assert.ok(card.includes(snapshot.review_path));
@@ -277,10 +282,14 @@ test("ACDC #194 decisions have a pinned source independent of meta-EIPs and netw
   const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
   assert.ok(review.includes(transcript.url));
   assert.ok(review.includes(snapshot.sources.find(s => s.id === "mainnet-config-dec22").url));
-  for (const [number, name, status] of [[8560, "Glamsterdam", "scheduled"], [4758, "Hegotá", "not_scheduled"]]) {
-    const eip = snapshot.eips.find(e => e.number === number);
-    assert.equal(eip.document_status, number === 8560 ? "Last Call" : "Draft");
-    assert.deepEqual(eip.fork, { name, assignment: "scheduled", source_ref: transcript.id });
+  assert.match(review, /originally placed EIP-8560 with Glamsterdam/);
+  const rule = snapshot.eips.find(e => e.number === 8560);
+  assert.equal(rule.document_status, "Last Call");
+  assert.equal(rule.fork, null);
+  const sendall = snapshot.eips.find(e => e.number === 4758);
+  assert.equal(sendall.document_status, "Draft");
+  assert.deepEqual(sendall.fork, { name: "Hegotá", assignment: "scheduled", source_ref: transcript.id });
+  for (const [name, status] of [["Glamsterdam", "scheduled"], ["Hegotá", "not_scheduled"]]) {
     const fork = snapshot.forks.find(f => f.name === name);
     assert.ok(fork.source_refs.includes(transcript.id));
     assert.equal(fork.activations.find(a => a.network === "Mainnet").status, status);

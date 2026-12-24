@@ -1,14 +1,14 @@
 {
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
-  "reviewed_at": "2026-12-23",
-  "scope": "ACDC #194 on 22 December 2026 scheduled EIP-8560 for Glamsterdam (Gloas) and EIP-4758 for Hegotá. EIP-8560 entered Last Call on 23 December. Gloas checks for attester slashings earlier in block gossip. EIP-4758 remains Draft. The assignments cite the call because EIP-7773 omits EIP-8560 and EIP-8081 still lists EIP-4758 as considered. Mainnet activation is separate.",
+  "reviewed_at": "2026-12-24",
+  "scope": "Mainnet schedules EIP-8560 for 7 January 2027 at 06:27:35 UTC (epoch 501248), independently of Gloas on 26 January (epoch 505600). EIP-8560 remains in Last Call through 6 January. Its fork field is null because each network sets a separate start epoch. ACDC #194 records the earlier Glamsterdam decision and the EIP-4758 assignment to Hegotá. Neither Mainnet event has been observed in this review.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/protocol-watch-alert-192-review-2026-12-23.md",
+  "review_path": "research/protocol-watch-alert-192-review-2026-12-24.md",
   "anchors": [
     {
       "id": "epbs",
@@ -16,7 +16,7 @@
       "display_term": "ePBS",
       "context_kind": "protocol",
       "summary": "EIP-7732 separates proposer and builder duties. EIP-8282 defines deposit, top-up and exit requests. Consensus requires the 0xB0 withdrawal prefix for both deposits and top-ups.",
-      "boundary": "Sepolia activation was reported by the Foundation and Hoodi’s first Gloas block was finalized at slot 4595712. The v1.7.0 consensus configuration schedules Mainnet Gloas for 26 January 2027 at 14:40:23 UTC. A configured schedule is not observed activation. The EIP-7773 Last Call deadline is not the fork date.",
+      "boundary": "Sepolia activation was reported by the Foundation and Hoodi’s first Gloas block was finalized at slot 4595712. The v1.7.3 consensus configuration schedules Mainnet Gloas for 26 January 2027 at 14:40:23 UTC. A configured schedule is not observed activation. The EIP-7773 Last Call deadline is not the fork date.",
       "anchor_path": "anchors/epbs.md",
       "sources_path": "schemas/epbs/1.0-draft/sources.md",
       "source_refs": [
@@ -364,11 +364,7 @@
       "number": 8560,
       "title": "Temporarily Disable Attester Slashings",
       "document_status": "Last Call",
-      "fork": {
-        "name": "Glamsterdam",
-        "assignment": "scheduled",
-        "source_ref": "acdc-194"
-      },
+      "fork": null,
       "source_ref": "eip-8560"
     }
   ],
@@ -392,7 +388,8 @@
         "eip-8560",
         "gloas-attester-rules",
         "acdc-194",
-        "mainnet-config-dec22"
+        "mainnet-config-dec22",
+        "fulu-attester-rules"
       ],
       "activations": [
         {
@@ -605,8 +602,8 @@
     },
     {
       "id": "gloas-mainnet-config",
-      "title": "Consensus specs v1.7.0: Gloas Mainnet configuration and gas-limit schedule",
-      "url": "https://github.com/ethereum/consensus-specs/blob/2c9db45badf116acf6b96fb256cdeb47c04a9b1a/configs/mainnet.yaml"
+      "title": "Consensus specs v1.7.3 · Mainnet epochs for EIP-8560 and Gloas",
+      "url": "https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml"
     },
     {
       "id": "eip-8560",
@@ -615,8 +612,8 @@
     },
     {
       "id": "gloas-attester-rules",
-      "title": "Gloas P2P: earlier rejection of blocks with attester slashings",
-      "url": "https://github.com/ethereum/consensus-specs/blob/3b8777d2118f4561abc1c7d7796690e078ee843a/specs/gloas/p2p-interface.md"
+      "title": "Gloas block gossip · epoch check before parent and payload checks",
+      "url": "https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/specs/gloas/p2p-interface.md"
     },
     {
       "id": "eip-4758",
@@ -632,6 +629,11 @@
       "id": "mainnet-config-dec22",
       "title": "Mainnet configuration after ACDC #194",
       "url": "https://github.com/ethereum/consensus-specs/blob/5a6e0025e51f3d95d10ac6e4b65771af54437213/configs/mainnet.yaml"
+    },
+    {
+      "id": "fulu-attester-rules",
+      "title": "Fulu gossip · EIP-8560 before Gloas",
+      "url": "https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/specs/fulu/p2p-interface.md"
     }
   ]
 }

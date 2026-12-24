@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-12-23",
-  "note": "Review in docs/research/protocol-watch-alert-192-review-2026-12-23.md. Gloas moved the attester slashing check earlier in block gossip. EIP-8560 entered Last Call. The ePBS rules and Gloas schedule are unchanged.",
+  "reviewed_through": "2026-12-24",
+  "note": "Review in docs/research/protocol-watch-alert-192-review-2026-12-24.md. EIP-8560 uses a per-network epoch before Gloas on Mainnet. The Gloas schedule and ePBS rules are unchanged.",
   "sources": [
     {
       "id": "eip-7732",
@@ -39,11 +39,11 @@
     },
     {
       "id": "consensus-gloas-beacon-chain",
-      "fingerprint": "d12151cfc07e379d320a07b30e5af880b0b24ab8"
+      "fingerprint": "9902e6143ed58938a1e4a97f622a4dc2a5769a99"
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "55885a51f3708afdf49cb59b2f5fcfb8dfe5963b"
+      "fingerprint": "fc3762e596a7317c5a01da7cf87fcf8b2baeab55"
     },
     {
       "id": "glamsterdam-devnets-head",
@@ -51,12 +51,12 @@
     },
     {
       "id": "eip-8560",
-      "fingerprint": "45b1d4a9890e4817178d0c695e1431ba72ba92db",
+      "fingerprint": "0fed8f6ae00536175cb0335a437d005561a485bd",
       "status": "Last Call"
     },
     {
       "id": "mainnet-consensus-config",
-      "fingerprint": "bec434af39a99e7cc1d9b7e5eace9a37c56645c6"
+      "fingerprint": "58dabfdebd781cba064ac48635ebc92193c99a1d"
     },
     {
       "id": "hoodi-consensus-config",

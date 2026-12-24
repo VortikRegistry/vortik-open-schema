@@ -137,7 +137,7 @@
         btn.onclick=()=>{
           [...line.children].forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
           info.textContent=a.activation_at ? a.activation_at.slice(11,19)+" UTC · Epoch "+a.epoch+" · Slot "+a.slot+"   " : "No date in the reviewed schedule. ";
-          const ref=source(fork.name==="Hegotá"?"hegota-meta":a.network==="Mainnet"?"mainnet-config-dec22":a.network==="Hoodi"?"hoodi-activation-block":"glamsterdam-activation");
+          const ref=source(fork.name==="Hegotá"?"hegota-meta":a.network==="Mainnet"?"gloas-mainnet-config":a.network==="Hoodi"?"hoodi-activation-block":"glamsterdam-activation");
           link(info,"Source ↗",ref.url);
         };
       });
@@ -180,6 +180,7 @@
       for(const e of eips) {
         const row=el("div","",forks);
         if(e.fork) link(row,e.fork.name+" · "+e.fork.assignment,source(e.fork.source_ref).url);
+        else if(e.number===8560) link(row,"Per-network epoch",source(e.source_ref).url+"#activation-and-end");
         else row.textContent="Not reviewed";
       }
       note.textContent=(v.summary || v.title+" · "+v.document_status)+" ";

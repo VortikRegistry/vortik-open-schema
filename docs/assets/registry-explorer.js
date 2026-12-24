@@ -126,6 +126,9 @@
     return ({ scheduled: "Scheduled for inclusion", proposed: "Proposed for inclusion", considered: "Considered for inclusion", declined: "Declined for inclusion" })[assignment];
   }
   function forkAssignment(eip) {
+    if (!eip.fork && eip.number === 8560) {
+      return link(sourceUrl(getSource(eip.source_ref).url + "#activation-and-end"), "Per-network epoch · before Gloas on Mainnet");
+    }
     if (!eip.fork) return "Fork history not reviewed here";
     const source = getSource(eip.fork.source_ref);
     return `${escape(assignmentLabel(eip.fork.assignment))} · ${link(sourceUrl(source.url), eip.fork.name)}`;

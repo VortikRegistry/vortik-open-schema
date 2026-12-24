@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-24 — EIP-8560 has a separate activation epoch
+
+[Protocol Watch #192](research/protocol-watch-alert-192-review-2026-12-24.md) records the Mainnet schedule for EIP-8560 on 7 January. The homepage and explorer distinguish it from Gloas on 26 January. The catalog metadata and ePBS rules are unchanged.
+
 ## 2026-12-23 — Gloas block gossip and EIP-8560 Last Call
 
 [Protocol Watch #192](research/protocol-watch-alert-192-review-2026-12-23.md) documents an earlier rejection check. The EIP separately entered Last Call. The homepage, explorer, [proposal search](ethereum-catalog.md#december-23-update) and monitor now reflect both sources. The ePBS definition, network schedule and registry are unchanged.

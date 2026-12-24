@@ -42,6 +42,7 @@ Recommended reading path:
 
 ## Research notes
 
+- [EIP-8560 before Gloas — 2026-12-24](research/protocol-watch-alert-192-review-2026-12-24.md) — separate Mainnet epochs.
 - [Gloas gossip and EIP-8560 Last Call — 2026-12-23](research/protocol-watch-alert-192-review-2026-12-23.md) — earlier rejection of invalid blocks, unchanged ePBS rules.
 - [Gloas and EIP-8560 — 2026-12-22](research/glamsterdam-gloas-2026-12-22.md) — attester slashings and the Mainnet schedule.
 - [Catalog refresh — 2026-12-22](ethereum-catalog.md#december-22-update) — EIP-4758, EIP-8560 and ERC-8441.
