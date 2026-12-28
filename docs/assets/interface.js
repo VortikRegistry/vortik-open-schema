@@ -94,10 +94,10 @@
   const ctx=canvas.getContext("2d");
   if(ctx) draw(ctx);
   const topics=$("topics");
-  const news=["eip-8560","sendall","hoodi-schedule","contract-compatibility","focil-example"];
+  const news=["epbs-gossip","eip-8560","sendall","hoodi-schedule","contract-compatibility","focil-example"];
   function filter(index) {
     [...topics.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
-    news.forEach((id,i)=>$(id).hidden=!!index && [1,1,2,3,1][i]!==index);
+    news.forEach((id,i)=>$(id).hidden=!!index && [2,1,1,2,3,1][i]!==index);
   }
   topics.hidden=false;
   [...topics.children].forEach((b,i)=>b.onclick=()=>filter(i));
@@ -179,8 +179,8 @@
       if(!eips.length) el("span","No link reviewed",forks);
       for(const e of eips) {
         const row=el("div","",forks);
-        if(e.fork) link(row,e.fork.name+" · "+e.fork.assignment,source(e.fork.source_ref).url);
-        else if(e.number===8560) link(row,"Per-network epoch",source(e.source_ref).url+"#activation-and-end");
+        if(e.number===8560) link(row,"Glamsterdam · separate start", "./#eip-8560");
+        else if(e.fork) link(row,e.fork.name+" · "+e.fork.assignment,source(e.fork.source_ref).url);
         else row.textContent="Not reviewed";
       }
       note.textContent=(v.summary || v.title+" · "+v.document_status)+" ";

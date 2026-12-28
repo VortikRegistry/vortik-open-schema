@@ -1,5 +1,9 @@
 # Source review and interface history
 
+## 2026-12-28 — Gloas gossip and separate rule dates
+
+[Protocol Watch #192](research/protocol-watch-alert-192-review-2026-12-28.md) covers verified bid parents, attestation committees and the new Hoodi configuration. The explorer now records the EIP-7773 assignment for EIP-8560 separately from its January start.
+
 ## 2026-12-24 — EIP-8560 has a separate activation epoch
 
 [Protocol Watch #192](research/protocol-watch-alert-192-review-2026-12-24.md) records the Mainnet schedule for EIP-8560 on 7 January. The homepage and explorer distinguish it from Gloas on 26 January. The catalog metadata and ePBS rules are unchanged.

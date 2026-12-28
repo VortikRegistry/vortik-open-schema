@@ -257,16 +257,19 @@ test("the static Gloas note distinguishes the merged rule from assignment and ac
   assert.match(card, /epoch 501248/);
   assert.match(snapshot.scope, /501248/);
   assert.match(snapshot.scope, /505600/);
-  assert.equal(proposal.fork, null);
+  assert.deepEqual(proposal.fork, { name: "Glamsterdam", assignment: "scheduled", source_ref: "glamsterdam-meta" });
   assert.match(card, /before Glamsterdam/);
-  assert.match(card, /ePBS rules are unchanged/);
+  assert.match(card, /epoch 148672/);
+  assert.ok(card.includes('datetime="2027-01-07T06:30:48Z"'));
+  assert.ok(card.includes(snapshot.sources.find(s => s.id === "hoodi-attester-config").url));
+  assert.match(snapshot.scope, /148672/);
   const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
   for (const id of [proposal.source_ref, "gloas-attester-rules", "fulu-attester-rules", "gloas-mainnet-config"]) {
     assert.ok(fork.source_refs.includes(id));
     assert.ok(card.includes(snapshot.sources.find(s => s.id === id).url));
   }
   assert.ok(card.includes(`EIP-8560 · ${proposal.document_status}`));
-  assert.doesNotMatch(card, /scheduled EIP-8560 for inclusion in Glamsterdam/);
+  assert.ok(card.includes("https://eips.ethereum.org/EIPS/eip-7773#eips-scheduled-for-inclusion"));
   assert.match(card, /until Izar/);
   assert.match(card, /Proposer slashings remain in force/);
   assert.ok(card.includes(snapshot.review_path));
@@ -285,7 +288,8 @@ test("ACDC #194 decisions have a pinned source independent of meta-EIPs and netw
   assert.match(review, /originally placed EIP-8560 with Glamsterdam/);
   const rule = snapshot.eips.find(e => e.number === 8560);
   assert.equal(rule.document_status, "Last Call");
-  assert.equal(rule.fork, null);
+  assert.equal(rule.fork.source_ref, "glamsterdam-meta");
+  assert.notEqual(rule.fork.source_ref, transcript.id);
   const sendall = snapshot.eips.find(e => e.number === 4758);
   assert.equal(sendall.document_status, "Draft");
   assert.deepEqual(sendall.fork, { name: "Hegotá", assignment: "scheduled", source_ref: transcript.id });
@@ -297,4 +301,18 @@ test("ACDC #194 decisions have a pinned source independent of meta-EIPs and netw
   assert.throws(() => assertProtocolContext(mutate(data => {
     data.sources.find(s => s.id === transcript.id).url = "https://github.com/ethereum/pm/issues/2346";
   }), registry), /source/);
+});
+
+test("the dated gossip review covers both upstream changes without moving Gloas", async () => {
+  const home = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
+  const note = home.match(/<article[^>]+id="epbs-gossip"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.match(note, /verified fork choice/);
+  assert.match(note, /block that received the vote/);
+  const spec = snapshot.sources.find(source => source.id === "gloas-gossip-dec28");
+  assert.ok(note.includes(spec.url));
+  const review = await readFile(new URL(`../docs/${snapshot.review_path}`, import.meta.url), "utf8");
+  for (const ref of [spec.url, "/pull/6103", "/pull/6108"]) assert.ok(review.includes(ref));
+  const fork = snapshot.forks.find(f => f.name === "Glamsterdam");
+  assert.equal(fork.activations.find(a => a.network === "Mainnet").epoch, 505600);
+  assert.equal(fork.activations.find(a => a.network === "Hoodi").epoch, 143616);
 });
