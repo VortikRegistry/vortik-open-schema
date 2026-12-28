@@ -1,7 +1,7 @@
 {
   "baseline_version": "1.0.0",
-  "reviewed_through": "2026-12-24",
-  "note": "Review in docs/research/protocol-watch-alert-192-review-2026-12-24.md. EIP-8560 uses a per-network epoch before Gloas on Mainnet. The Gloas schedule and ePBS rules are unchanged.",
+  "reviewed_through": "2026-12-28",
+  "note": "Review in docs/research/protocol-watch-alert-192-review-2026-12-28.md. EIP-7773 lists EIP-8560 with separate network epochs. Gloas gossip now checks verified parent payloads and the committees of the attested block.",
   "sources": [
     {
       "id": "eip-7732",
@@ -10,7 +10,7 @@
     },
     {
       "id": "eip-7773-glamsterdam-meta",
-      "fingerprint": "937c8bd90f16f4cd140de5fa32a5913ff966dbc7",
+      "fingerprint": "e3a82a638ea200487674aa7cd2ac1b228b975344",
       "status": "Last Call"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "id": "consensus-gloas-p2p",
-      "fingerprint": "fc3762e596a7317c5a01da7cf87fcf8b2baeab55"
+      "fingerprint": "4fa80bc5238df2ddaee849ac313647ff284c66f7"
     },
     {
       "id": "glamsterdam-devnets-head",
@@ -60,7 +60,7 @@
     },
     {
       "id": "hoodi-consensus-config",
-      "fingerprint": "d15db761fe9aee84966afe1068b67150d4f86645"
+      "fingerprint": "b05a3cf9803e321ad8045ff7684aaf515d722d94"
     }
   ]
 }

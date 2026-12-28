@@ -1,14 +1,14 @@
 {
   "$schema": "https://vortikregistry.github.io/vortik-open-schema/protocol-context.schema.json",
   "contract": "vortik.protocol-context/1.0.0",
-  "reviewed_at": "2026-12-24",
-  "scope": "Mainnet schedules EIP-8560 for 7 January 2027 at 06:27:35 UTC (epoch 501248), independently of Gloas on 26 January (epoch 505600). EIP-8560 remains in Last Call through 6 January. Its fork field is null because each network sets a separate start epoch. ACDC #194 records the earlier Glamsterdam decision and the EIP-4758 assignment to Hegotá. Neither Mainnet event has been observed in this review.",
+  "reviewed_at": "2026-12-28",
+  "scope": "EIP-7773 lists EIP-8560 for Glamsterdam. Its temporary rule has separate starts on 7 January 2027 at 06:27:35 UTC on Mainnet (epoch 501248) and 06:30:48 UTC on Hoodi (epoch 148672). Last Call for EIP-8560 ends on 6 January. The Mainnet Gloas schedule remains 26 January (epoch 505600). These are configured times. The Gloas networking review covers bid parents and attestation committees. ACDC #194 documents the separate EIP-4758 assignment to Hegotá.",
   "registry": {
     "version": "0.6.5",
     "last_updated": "2026-09-13",
     "path": "registry.json"
   },
-  "review_path": "research/protocol-watch-alert-192-review-2026-12-24.md",
+  "review_path": "research/protocol-watch-alert-192-review-2026-12-28.md",
   "anchors": [
     {
       "id": "epbs",
@@ -364,7 +364,11 @@
       "number": 8560,
       "title": "Temporarily Disable Attester Slashings",
       "document_status": "Last Call",
-      "fork": null,
+      "fork": {
+        "name": "Glamsterdam",
+        "assignment": "scheduled",
+        "source_ref": "glamsterdam-meta"
+      },
       "source_ref": "eip-8560"
     }
   ],
@@ -389,7 +393,9 @@
         "gloas-attester-rules",
         "acdc-194",
         "mainnet-config-dec22",
-        "fulu-attester-rules"
+        "fulu-attester-rules",
+        "hoodi-attester-config",
+        "gloas-gossip-dec28"
       ],
       "activations": [
         {
@@ -634,6 +640,16 @@
       "id": "fulu-attester-rules",
       "title": "Fulu gossip · EIP-8560 before Gloas",
       "url": "https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/specs/fulu/p2p-interface.md"
+    },
+    {
+      "id": "hoodi-attester-config",
+      "title": "Hoodi · EIP-8560 start epoch",
+      "url": "https://github.com/eth-clients/hoodi/blob/766d69ecc412b969d036535df8ef88e30e175113/metadata/config.yaml"
+    },
+    {
+      "id": "gloas-gossip-dec28",
+      "title": "Gloas · bid parents and attestation committees",
+      "url": "https://github.com/ethereum/consensus-specs/blob/42b5c82bcd57cf2389b2232025c243144b9fa9b0/specs/gloas/p2p-interface.md"
     }
   ]
 }

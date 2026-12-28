@@ -12,6 +12,8 @@ They are not Ethereum protocol specifications.
 
 ## Current source review
 
+[28 December 2026 — Gloas gossip and separate network epochs](./research/protocol-watch-alert-192-review-2026-12-28.md)
+
 [24 December 2026 — EIP-8560 before Gloas](./research/protocol-watch-alert-192-review-2026-12-24.md)
 
 [23 December 2026 — Gloas gossip and EIP-8560 Last Call](./research/protocol-watch-alert-192-review-2026-12-23.md) · [Catalog changes](./ethereum-catalog.md#december-23-update).

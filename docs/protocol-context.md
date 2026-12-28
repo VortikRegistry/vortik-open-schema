@@ -31,9 +31,9 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 ## Independent facts
 
-| Field | Meaning | Example in the December 24 snapshot |
+| Field | Meaning | Example in the December 28 snapshot |
 | --- | --- | --- |
-| `reviewed_at` | Date of this editorial source review | `2026-12-24` |
+| `reviewed_at` | Date of this editorial source review | `2026-12-28` |
 | `registry.last_updated` | Date of the referenced canonical registry | `2026-09-13` |
 | `anchors[].context_kind` | Vortik's description of the source context | `protocol`, `research`, `application`, or `editorial` |
 | `eips[].document_status` | Status on the EIP document | FOCIL: `Draft` |
@@ -43,7 +43,7 @@ console.log(result.related_eips); // EIP-8025: Draft; Hegotá assignment: declin
 
 Sepolia is `active` because the Foundation reported the transition. Hoodi is `active` because the [December 15 check](research/protocol-freshness-2026-12-15.md) identified the finalized Gloas block at the activation slot. Mainnet is `scheduled` in the [v1.7.3 configuration](https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml), although the separately maintained EIP-7773 row was still blank at review. The calendar alone never promotes a network to `active`.
 
-[EIP-8560](research/protocol-watch-alert-192-review-2026-12-24.md) remains in Last Call through 6 January 2027. The [Mainnet configuration](https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml) schedules its temporary rule for 7 January at 06:27:35 UTC, epoch 501248. The [ACDC #194 transcript](https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt) records the earlier Glamsterdam decision and the separate EIP-4758 assignment to Hegotá. EIP-4758 remains Draft.
+[EIP-8560](research/protocol-watch-alert-192-review-2026-12-28.md) remains in Last Call through 6 January 2027. The [Mainnet configuration](https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml) schedules its temporary rule for 7 January at 06:27:35 UTC, epoch 501248. The [ACDC #194 transcript](https://github.com/ethereum/pm/blob/8428d91c87aaf53e2e32ba4697b5e805cd0812bd/.github/ACDbot/artifacts/acdc/2026-12-22_194/transcript_corrected.vtt) records the earlier Glamsterdam decision and the separate EIP-4758 assignment to Hegotá. EIP-4758 remains Draft.
 
 An EIP being `Draft` does not determine whether it is scheduled. A scheduled fork feature is not automatically active on mainnet. An anchor's `eip_refs` are contextual references: a related EIP does not standardize an entire umbrella term or assign a fork status to an ENS name. `getAnchorContext` preserves the names `related_eips` and `related_forks` for this reason.
 
@@ -51,7 +51,8 @@ The source review remains separate from canonical classifications in `registry.j
 
 ## Null and missing information
 
-- `eips[].fork: null` means this dataset does not review a fork assignment for that EIP. EIP-1559 uses this value for historical coverage. EIP-8560 uses it because activation follows a per-network epoch. See `scope` and the cited EIP for that schedule. Do not infer the EIP start from a fork activation row.
+- `eips[].fork: null` means this dataset does not review a fork assignment for that EIP. EIP-1559 uses this value for historical coverage.
+- EIP-7773 now lists EIP-8560 as scheduled for Glamsterdam. Its [Hoodi start](https://github.com/eth-clients/hoodi/blob/766d69ecc412b969d036535df8ef88e30e175113/metadata/config.yaml) is 7 January 2027 at 06:30:48 UTC, epoch 148672. See `scope` and the cited EIP for that schedule. Do not infer the EIP start from a fork activation row.
 - `not_scheduled` means the reviewed source leaves that network's activation schedule unset.
 - `unverified` means this dataset cannot establish that network's activation state. It is different from `not_scheduled`.
 - Both values require explicit `null` time, epoch, and slot fields. Required fields may not be omitted.

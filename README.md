@@ -34,9 +34,9 @@ The website uses static artifacts from this repository. Searching and comparing 
 
 The [protocol context contract](docs/protocol-context.md) keeps these concepts separate. A source review date is also separate from the canonical registry's last-change date.
 
-## Protocol source follow-up — EIP-8560 and the Glamsterdam schedule (2026-12-24)
+## Protocol source follow-up — EIP-8560 and the Glamsterdam schedule (2026-12-28)
 
-[EIP-8560 has its own start epoch](docs/research/protocol-watch-alert-192-review-2026-12-24.md). Mainnet schedules the temporary attester slashing rule for **7 January 2027 at 06:27:35 UTC**, epoch **501248**. Last Call ends on 6 January. The ePBS rules and the Gloas schedule remain unchanged.
+[EIP-8560 has its own start epoch](docs/research/protocol-watch-alert-192-review-2026-12-28.md). Mainnet schedules the temporary attester slashing rule for **7 January 2027 at 06:27:35 UTC**, epoch **501248**. Last Call ends on 6 January. EIP-7773 now lists the proposal for Glamsterdam. Hoodi schedules the rule for 7 January at 06:30:48 UTC. Gloas networking checks use verified bid parents and the committees of the attested block.
 
 Glamsterdam activated on Hoodi on **15 December 2026 at 19:12:24 UTC**. The first Gloas block at [slot 4595712](https://dora.hoodi.ethpandaops.io/slot/4595712) was finalized. The Foundation reports that Sepolia activated on 6 October. The [v1.7.3 Mainnet consensus configuration](https://github.com/ethereum/consensus-specs/blob/f6c5571616b2e22b1975a7da6757a026f909c49b/configs/mainnet.yaml) schedules Gloas for **26 January 2027 at 14:40:23 UTC**, epoch **505600** (slot **16179200**). This is a schedule, not observed Mainnet activation. [EIP-8081](https://eips.ethereum.org/EIPS/eip-8081#declined-for-inclusion) records FOCIL as declined for Hegotá; Frame Transaction remains scheduled separately.
 

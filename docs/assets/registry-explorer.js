@@ -126,12 +126,11 @@
     return ({ scheduled: "Scheduled for inclusion", proposed: "Proposed for inclusion", considered: "Considered for inclusion", declined: "Declined for inclusion" })[assignment];
   }
   function forkAssignment(eip) {
-    if (!eip.fork && eip.number === 8560) {
-      return link(sourceUrl(getSource(eip.source_ref).url + "#activation-and-end"), "Per-network epoch · before Gloas on Mainnet");
-    }
     if (!eip.fork) return "Fork history not reviewed here";
     const source = getSource(eip.fork.source_ref);
-    return `${escape(assignmentLabel(eip.fork.assignment))} · ${link(sourceUrl(source.url), eip.fork.name)}`;
+    const label = `${escape(assignmentLabel(eip.fork.assignment))} · ${link(sourceUrl(source.url), eip.fork.name)}`;
+    if (eip.number !== 8560) return label;
+    return label + "<br>" + link("./#eip-8560", "Separate start on 7 January 2027 · Mainnet and Hoodi");
   }
   function dateTime(iso) {
     return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC", hourCycle: "h23" }).format(new Date(iso)) + " UTC";
